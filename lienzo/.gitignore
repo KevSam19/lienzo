@@ -1,0 +1,11 @@
+# Build y copias generadas
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+.DS_Store
+
+# Carpeta copiada por la tarea syncWeb (se genera en cada build)
+app/src/main/assets/www/
