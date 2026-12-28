@@ -40,6 +40,11 @@
     flipV: '<path d="M3 12h18"/><path d="M7 8l5-5 5 5H7zM7 16l5 5 5-5H7z"/>',
     reset: '<path d="M4 12a8 8 0 108-8"/><path d="M4 4v5h5"/>',
     star: '<path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.1L12 17l-5.6 3 1.2-6.1L3 9.6l6.3-.8L12 3z"/>',
+    more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+    chart: '<path d="M4 20h16"/><rect x="6" y="11" width="3" height="9" rx="1"/><rect x="11" y="6" width="3" height="14" rx="1"/><rect x="16" y="9" width="3" height="11" rx="1"/>',
+    save: '<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3"/><rect x="8" y="14" width="8" height="7"/>',
+    share: '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>',
+    center: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 8v8M8 12h8"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'
   };
   app.ICONS = ICONS;
@@ -48,7 +53,7 @@
   };
 
   app.state = {
-    view: 'home', project: null, pageIndex: 0, selectedId: null, tab: 'add',
+    view: 'home', project: null, pageIndex: 0, selectedId: null, tab: 'elements', sheetOpen: false,
     zoom: 1, manualZoom: false, guides: [], clipboard: null,
     history: [], hIndex: -1, saveTimer: null,
     drag: null, pointers: new Map(), pinch: null, suppressPointer: false,
@@ -214,7 +219,8 @@
     var project = LZ.normalizeProject(record);
     st.project = project;
     st.pageIndex = LZ.clamp(project.activePage || 0, 0, project.pages.length - 1);
-    st.selectedId = null; st.tab = 'add'; st.history = []; st.hIndex = -1;
+    st.selectedId = null; st.tab = 'elements'; st.sheetOpen = false;
+    st.history = []; st.hIndex = -1;
     st.guides = []; st.manualZoom = false; st.zoom = 1; st.drag = null; st.pinch = null;
     st.pointers = new Map(); st.suppressPointer = false; st.lastTap = null; st.clipboard = null;
     app.$('proj-name').value = project.name;
@@ -524,6 +530,44 @@
     }).then(function () {
       st.exporting = false;
       if (st.modalOpen && app.$('ex-status')) app.$('ex-status').textContent = '';
+    });
+  };
+
+  /* ---------- menú "Más" ---------- */
+  app.openMoreMenu = function () {
+    function opt(action, iconName, label) {
+      return '<button class="tile wide" type="button" data-more="' + action + '">' + app.icon(iconName) + '<span>' + label + '</span></button>';
+    }
+    var html = '<button class="modal-close" type="button" data-modal-close aria-label="Cerrar">' + app.icon('close') + '</button>' +
+      '<h2>Más opciones</h2><p class="sub">Guarda, exporta y gestiona tu diseño.</p>' +
+      '<div class="grid-btns" style="grid-template-columns:repeat(2,minmax(0,1fr))">' +
+      opt('save', 'save', 'Guardar ahora') +
+      opt('export', 'download', 'Exportar imagen') +
+      opt('json', 'pages', 'Exportar proyecto') +
+      opt('newPage', 'plus', 'Nueva página') +
+      opt('diag', 'info', 'Diagnóstico') +
+      opt('about', 'sparkles', 'Acerca de') +
+      '</div>';
+    app.openModal(html, function (ev, type) {
+      if (type !== 'click') return;
+      var b = ev.target.closest ? ev.target.closest('[data-more]') : null;
+      if (!b) return;
+      var a = b.dataset.more;
+      app.closeModal();
+      if (a === 'save') {
+        LZ.workspace.saveNow().then(function () { app.toast('Diseño guardado', 'ok'); });
+      } else if (a === 'export' || a === 'json') {
+        app.openExportModal();
+      } else if (a === 'newPage' && LZ.actions && LZ.actions.newPage) {
+        LZ.actions.newPage();
+      } else if (a === 'diag') {
+        app.openDiagnostics();
+      } else if (a === 'about') {
+        app.openModal('<button class="modal-close" type="button" data-modal-close aria-label="Cerrar">' + app.icon('close') + '</button>' +
+          '<h2>Lienzo</h2><p class="sub">Editor de diseño gráfico gratuito, sin cuentas, sin marcas de agua y 100 % sin conexión.</p>' +
+          '<p class="hint">Todo se guarda en este dispositivo. Puedes exportar tantas imágenes como quieras en PNG, JPG o WebP.</p>' +
+          '<div class="modal-actions"><button class="btn primary block" type="button" data-modal-close>Entendido</button></div>');
+      }
     });
   };
 
