@@ -172,6 +172,20 @@
         add('Utilidades de color', ok14, rgba);
       });
 
+      /* 15. gráficas SVG incrustadas y panel de pestañas */
+      try {
+        var ws = LZ.workspace || {};
+        var svg = ws.buildChartSvg ? ws.buildChartSvg('bars', { title: 'Prueba', data: '20,50,80' }) : '';
+        var okSvg = /^data:image\/svg\+xml/.test(svg) && svg.indexOf('%3Csvg') >= 0;
+        var pie = ws.buildChartSvg ? ws.buildChartSvg('pie', { data: '10,20' }) : '';
+        var recSvg = LZ.newProject({ width: 200, height: 200 });
+        recSvg.assets.a1 = svg;
+        recSvg.pages[0].elements.push(LZ.newImage({ assetId: 'a1', x: 0, y: 0, w: 100, h: 100 }));
+        var norm = LZ.normalizeProject(JSON.parse(JSON.stringify(recSvg)));
+        add('Gráficas SVG y assets incrustados', okSvg && /%3Cpath|%3Ccircle/.test(pie) && norm.assets.a1 === svg,
+          svg.length + ' caracteres, ' + Object.keys(norm.assets).length + ' asset');
+      } catch (e) { add('Gráficas SVG y assets incrustados', false, String(e.message || e)); }
+
       return chain.then(function () { return results; });
     }
   };
