@@ -1,5 +1,5 @@
 /* Lienzo — service worker: caché offline primero para la app. */
-var CACHE = 'lienzo-v1';
+var CACHE = 'lienzo-v2';
 var ASSETS = [
   './', './index.html', './css/app.css', './manifest.webmanifest', './icon.svg',
   './js/core.js', './js/model.js', './js/editor.js', './js/workspace.js',
