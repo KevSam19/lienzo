@@ -9,12 +9,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-h1X0xAMaU0FogmfRMYX949ykffFrtv3Nz1/9JmNgcDU=' 'sha256-2RjOSsejw+py0JVruuOfrw46+pcj5Wn7r0cxhF5nMDU='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src data: blob:; connect-src 'self' https://api.openverse.org https://api.unsplash.com https://images.unsplash.com https://api.pexels.com https://images.pexels.com https://api.anthropic.com https://api.openai.com https://generativelanguage.googleapis.com http://localhost:11434 http://127.0.0.1:11434 https://cdn.jsdelivr.net/npm/@rmbg/model-u2netp@0.0.1/u2netp.onnx; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fUkbCyYpbnVp0m2ir0Zgf0yKNj2OUAoTx60cOgCovyU=' 'sha256-f5B2XP/0IGoOUspmGTI0s1GOpe2oOTnume6TpWl6BHM='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src data: blob:; connect-src 'self' https://api.openverse.org https://api.unsplash.com https://images.unsplash.com https://api.pexels.com https://images.pexels.com https://api.anthropic.com https://api.openai.com https://generativelanguage.googleapis.com http://localhost:11434 http://127.0.0.1:11434 https://cdn.jsdelivr.net/npm/@rmbg/model-u2netp@0.0.1/u2netp.onnx; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Lienzo: design without the paywall</title>
 <meta name="description" content="Make posters, social posts, invitations and slides. Free, open source, no account, no watermark. Runs entirely on your device.">
-<meta name="theme-color" content="#f25c2a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='14.5' y='16' width='3' height='14' rx='1.5' fill='%2316161d'/%3E%3Crect x='3' y='3' width='26' height='17' rx='3' fill='%23f25c2a' transform='rotate(-6 16 11)'/%3E%3Crect x='8' y='9' width='12' height='2.6' rx='1.3' fill='%23fff' transform='rotate(-6 16 11)'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#4338ca">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1a4b'/%3E%3Cpath d='M11 7.5v13a2.8 2.8 0 0 0 2.8 2.8H22' fill='none' stroke='%232dd4bf' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='22' cy='9.3' r='2.5' fill='%23fb7185'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta property="og:title" content="Lienzo: design anything, free and offline">
@@ -23,107 +23,141 @@
 <meta property="og:image" content="https://example.invalid/lienzo/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-/* Lienzo. Warm paper, ink, and one vermilion accent. */
+/* Lienzo. Studio indigo, cool mist, teal and coral sparks. */
 
 :root {
-  --paper: #f7f4ef;
+  --paper: #f4f6fc;
   --panel: #ffffff;
-  --panel-2: #f3f0ea;
-  --ink: #16161d;
-  --muted: #6b6b7b;
-  --line: #e6e1d8;
-  --accent: #f25c2a;
+  --panel-2: #eef2fa;
+  --ink: #0f172a;
+  --muted: #566077;
+  --line: #dbe3f1;
+  --accent: #4f46e5;
   /* Accent text and buttons with words on them: AA contrast (4.5:1) on paper and white. */
-  --accent-2: #c43d12;
-  --accent-btn: #c43d12;
-  --accent-btn-hover: #a5320e;
+  --accent-2: #4338ca;
+  --accent-btn: #4338ca;
+  --accent-btn-hover: #3730a3;
   --accent-ink: #ffffff;
-  --sel: #2f6fed;
-  --stage: #e9e5de;
-  --danger: #d92d20;
-  --radius: 10px;
-  --shadow: 0 1px 2px rgba(22, 22, 29, 0.06), 0 8px 24px rgba(22, 22, 29, 0.08);
+  --accent-soft: #e7e9fc;
+  --sel: #4338ca;
+  --stage: #e4e9f5;
+  --dot: rgba(15, 23, 42, 0.10);
+  --danger: #b91c1c;
+  --danger-ink: #b91c1c;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 10px 30px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 2px 6px rgba(15, 23, 42, 0.08), 0 24px 60px rgba(15, 23, 42, 0.16);
+  --glow-a: rgba(99, 102, 241, 0.16);
+  --glow-b: rgba(20, 184, 166, 0.13);
   --font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #121217; --panel: #1b1b22; --panel-2: #23232c; --ink: #ececf1; --muted: #9a9aab;
-    --line: #2e2e39; --stage: #0c0c10; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
-    --accent-2: #ff8b5e; --sel: #6f9bff;
+    --paper: #090e1a; --panel: #121a2c; --panel-2: #1a243a; --ink: #eef2ff; --muted: #a7b4d0;
+    --line: #27344f; --accent: #818cf8; --accent-2: #a5b4fc; --accent-soft: #232a5c;
+    --sel: #93c5fd; --stage: #050912; --dot: rgba(238, 242, 255, 0.12);
+    --danger-ink: #fca5a5;
+    --shadow: 0 1px 2px rgba(0,0,0,.45), 0 10px 30px rgba(0,0,0,.4);
+    --shadow-lg: 0 2px 6px rgba(0,0,0,.5), 0 24px 60px rgba(0,0,0,.45);
+    --glow-a: rgba(129, 140, 248, 0.16); --glow-b: rgba(45, 212, 191, 0.10);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #121217; --panel: #1b1b22; --panel-2: #23232c; --ink: #ececf1; --muted: #9a9aab;
-  --line: #2e2e39; --stage: #0c0c10; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
-  --accent-2: #ff8b5e; --sel: #6f9bff;
+  --paper: #090e1a; --panel: #121a2c; --panel-2: #1a243a; --ink: #eef2ff; --muted: #a7b4d0;
+  --line: #27344f; --accent: #818cf8; --accent-2: #a5b4fc; --accent-soft: #232a5c;
+  --sel: #93c5fd; --stage: #050912; --dot: rgba(238, 242, 255, 0.12);
+  --danger-ink: #fca5a5;
+  --shadow: 0 1px 2px rgba(0,0,0,.45), 0 10px 30px rgba(0,0,0,.4);
+  --shadow-lg: 0 2px 6px rgba(0,0,0,.5), 0 24px 60px rgba(0,0,0,.45);
+  --glow-a: rgba(129, 140, 248, 0.16); --glow-b: rgba(45, 212, 191, 0.10);
   color-scheme: dark;
 }
+
+/* Accent choices (src/app/appearance.js). Keep these values in step with ACCENTS. */
+:root[data-accent="teal"] { --accent: #0d9488; --accent-2: #0f766e; --accent-btn: #0f766e; --accent-btn-hover: #115e59; --accent-soft: #e4f7f4; }
+:root[data-accent="rose"] { --accent: #e11d48; --accent-2: #be123c; --accent-btn: #be123c; --accent-btn-hover: #9f1239; --accent-soft: #fde8ee; }
+:root[data-accent="amber"] { --accent: #d97706; --accent-2: #b45309; --accent-btn: #b45309; --accent-btn-hover: #92400e; --accent-soft: #fef5e4; }
+:root[data-accent="violet"] { --accent: #7c3aed; --accent-2: #6d28d9; --accent-btn: #6d28d9; --accent-btn-hover: #5b21b6; --accent-soft: #ede6fd; }
+:root[data-accent="forest"] { --accent: #16a34a; --accent-2: #15803d; --accent-btn: #15803d; --accent-btn-hover: #166534; --accent-soft: #eaf8ef; }
+@media (prefers-color-scheme: dark) {
+  :root[data-accent="teal"]:not([data-theme="light"]) { --accent: #2dd4bf; --accent-2: #5eead4; --accent-soft: #0f3a38; }
+  :root[data-accent="rose"]:not([data-theme="light"]) { --accent: #fb7185; --accent-2: #fda4af; --accent-soft: #47182a; }
+  :root[data-accent="amber"]:not([data-theme="light"]) { --accent: #fbbf24; --accent-2: #fcd34d; --accent-soft: #3d2a10; }
+  :root[data-accent="violet"]:not([data-theme="light"]) { --accent: #a78bfa; --accent-2: #c4b5fd; --accent-soft: #2e1f5e; }
+  :root[data-accent="forest"]:not([data-theme="light"]) { --accent: #4ade80; --accent-2: #86efac; --accent-soft: #12351f; }
+}
+:root[data-accent="teal"][data-theme="dark"] { --accent: #2dd4bf; --accent-2: #5eead4; --accent-soft: #0f3a38; }
+:root[data-accent="rose"][data-theme="dark"] { --accent: #fb7185; --accent-2: #fda4af; --accent-soft: #47182a; }
+:root[data-accent="amber"][data-theme="dark"] { --accent: #fbbf24; --accent-2: #fcd34d; --accent-soft: #3d2a10; }
+:root[data-accent="violet"][data-theme="dark"] { --accent: #a78bfa; --accent-2: #c4b5fd; --accent-soft: #2e1f5e; }
+:root[data-accent="forest"][data-theme="dark"] { --accent: #4ade80; --accent-2: #86efac; --accent-soft: #12351f; }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { margin: 0; height: 100%; }
-body { background: var(--paper); color: var(--ink); font: 14px/1.45 var(--font); -webkit-font-smoothing: antialiased; }
+body {
+  background-color: var(--paper);
+  background-image: radial-gradient(1000px 520px at 88% -8%, var(--glow-a), transparent 62%), radial-gradient(820px 460px at -8% 4%, var(--glow-b), transparent 58%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font: 14px/1.45 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
 button, input, select, textarea { font: inherit; color: inherit; }
 a { color: var(--accent-2); }
 h1, h2, h3 { margin: 0; line-height: 1.15; }
-/* ---------- boot screen: a little design assembles itself while the app arrives ---------- */
-/* Pure CSS, first in the body, so it runs from the first bytes; main.js fades it out once the app is ready. */
+
+/* ---------- boot screen: the Lienzo mark draws itself while the app arrives ---------- */
 #boot { position: fixed; inset: 0; z-index: 50; display: grid; place-content: center; justify-items: center; gap: 14px; background: var(--paper); color: var(--muted); transition: opacity .35s ease; }
 body.ready #boot { opacity: 0; pointer-events: none; }
 body.ready #app { animation: boot-in .4s ease both; }
-.boot-scene { width: 132px; height: 168px; perspective: 600px; margin-bottom: 10px; }
-.boot-page { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 10px; background: var(--panel); box-shadow: 0 1px 2px rgba(22,22,29,.08), 0 18px 40px rgba(22,22,29,.14); transform-origin: 50% 60%; animation: boot-page 3.6s cubic-bezier(.2,.8,.2,1) infinite; }
-.boot-wash { position: absolute; inset: 0 0 52% 0; background: linear-gradient(135deg, #f25c2a, #ffb37a); transform-origin: top; animation: boot-wash 3.6s ease infinite; }
-.boot-line { position: absolute; left: 14px; height: 10px; border-radius: 5px; background: var(--ink); transform-origin: left; animation: boot-line 3.6s cubic-bezier(.2,.8,.2,1) infinite; }
-.boot-line-a { top: 92px; width: 78px; }
-.boot-line-b { top: 110px; width: 56px; animation-delay: .12s; }
-.boot-line-c { top: 134px; width: 40px; height: 6px; background: var(--muted); opacity: .55; animation-delay: .22s; }
-.boot-dot { position: absolute; right: 14px; top: 86px; width: 26px; height: 26px; border-radius: 50%; background: #2f6fed; animation: boot-pop 3.6s cubic-bezier(.34,1.56,.64,1) infinite; }
-.boot-sticker { position: absolute; left: 18px; top: 22px; width: 34px; height: 34px; border-radius: 8px; background: #ffd166; box-shadow: 0 4px 10px rgba(22,22,29,.18); animation: boot-sticker 3.6s cubic-bezier(.34,1.56,.64,1) infinite; }
-.boot-sticker::after { content: ""; position: absolute; inset: 8px; background: #16161d; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+.boot-scene { position: relative; width: 148px; height: 148px; display: grid; place-items: center; margin-bottom: 6px; }
+.boot-mark { width: 112px; height: 112px; filter: drop-shadow(0 16px 30px rgba(15, 23, 42, .22)); animation: boot-float 3.2s ease-in-out infinite; }
+.boot-mark svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.boot-tile { fill: #1b1a4b; }
+.boot-l { fill: none; stroke: #2dd4bf; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 62; stroke-dashoffset: 62; animation: boot-draw 3.2s cubic-bezier(.2, .8, .2, 1) infinite; }
+.boot-spark { fill: #fb7185; transform-origin: 43px 19px; animation: boot-pop 3.2s cubic-bezier(.34, 1.56, .64, 1) infinite; }
+.boot-chip { position: absolute; width: 18px; height: 18px; border-radius: 6px; box-shadow: 0 4px 10px rgba(15, 23, 42, .18); }
+.boot-chip-a { background: #6366f1; top: 4px; left: 6px; animation: boot-chip 3.2s ease infinite; }
+.boot-chip-b { background: #14b8a6; right: 0; top: 62px; animation: boot-chip 3.2s ease .15s infinite; }
+.boot-chip-c { background: #f59e0b; left: 18px; bottom: 2px; animation: boot-chip 3.2s ease .3s infinite; }
 #boot .brand { font-size: 22px; }
 .boot-text { margin: 0; font-size: 13px; }
 .boot-bar { width: 120px; height: 3px; border-radius: 2px; background: var(--line); overflow: hidden; }
 .boot-bar i { display: block; width: 40%; height: 100%; border-radius: 2px; background: var(--accent); animation: boot-bar 1.4s ease-in-out infinite; }
 @keyframes boot-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-@keyframes boot-page {
-  0% { transform: translateY(26px) rotate(-6deg) scale(.86); opacity: 0; }
-  10%, 84% { transform: none; opacity: 1; }
-  96%, 100% { transform: translateY(-20px) scale(.96); opacity: 0; }
-}
-@keyframes boot-wash { 0%, 12% { transform: scaleY(0); } 26%, 100% { transform: scaleY(1); } }
-@keyframes boot-line { 0%, 28% { transform: scaleX(0); } 44%, 100% { transform: scaleX(1); } }
-@keyframes boot-pop { 0%, 46% { transform: scale(0); } 58%, 100% { transform: scale(1); } }
-@keyframes boot-sticker { 0%, 58% { transform: translateY(-80px) rotate(-30deg); opacity: 0; } 62% { opacity: 1; } 72%, 100% { transform: translateY(0) rotate(-8deg); opacity: 1; } }
+@keyframes boot-draw { 0%, 8% { stroke-dashoffset: 62; } 42%, 88% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 62; } }
+@keyframes boot-pop { 0%, 30% { transform: scale(0); } 46%, 88% { transform: scale(1); } 100% { transform: scale(0); } }
+@keyframes boot-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes boot-chip { 0%, 12% { opacity: 0; transform: translateY(8px) scale(.6); } 30%, 86% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-6px) scale(.7); } }
 @keyframes boot-bar { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
 @media (prefers-reduced-motion: reduce) {
-  .boot-page, .boot-wash, .boot-line, .boot-dot, .boot-sticker, .boot-bar i { animation: none; }
-  .boot-wash { transform: none; } .boot-line { transform: none; } .boot-dot { transform: none; } .boot-sticker { transform: rotate(-8deg); opacity: 1; }
+  .boot-mark, .boot-l, .boot-spark, .boot-chip, .boot-bar i { animation: none; }
+  .boot-l { stroke-dashoffset: 0; } .boot-spark { transform: scale(1); } .boot-chip { opacity: 1; }
   .boot-bar i { width: 100%; opacity: .5; }
   body.ready #app { animation: none; }
 }
 
 /* ---------- logo ---------- */
-.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 21px; letter-spacing: -0.03em; color: var(--ink); text-decoration: none; }
 .brand.small { font-size: 16px; }
-.logo { width: 28px; height: 28px; display: inline-block; background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='14.5' y='16' width='3' height='14' rx='1.5' fill='%2316161d'/%3E%3Crect x='3' y='3' width='26' height='17' rx='3' fill='%23f25c2a' transform='rotate(-6 16 11)'/%3E%3Crect x='8' y='9' width='12' height='2.6' rx='1.3' fill='%23fff' transform='rotate(-6 16 11)'/%3E%3C/svg%3E"); }
-:root[data-theme="dark"] .logo { filter: brightness(1.05); }
+.logo { width: 30px; height: 30px; display: inline-block; background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1a4b'/%3E%3Cpath d='M11 7.5v13a2.8 2.8 0 0 0 2.8 2.8H22' fill='none' stroke='%232dd4bf' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='22' cy='9.3' r='2.5' fill='%23fb7185'/%3E%3C/svg%3E"); }
 
 /* ---------- buttons ---------- */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 8px 16px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-.btn:hover { border-color: var(--muted); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 9px 16px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background .15s, border-color .15s, box-shadow .15s, transform .15s; }
+.btn:hover { border-color: var(--muted); box-shadow: 0 2px 8px rgba(15, 23, 42, .08); }
 .btn.primary { background: var(--accent-btn); border-color: var(--accent-btn); color: var(--accent-ink); }
-.btn.primary:hover { background: var(--accent-btn-hover); }
+.btn.primary:hover { background: var(--accent-btn-hover); border-color: var(--accent-btn-hover); box-shadow: 0 4px 14px rgba(15, 23, 42, .18); }
 .btn.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
-.btn.small { padding: 6px 10px; font-size: 13px; border-radius: 8px; }
-.btn.big { padding: 12px 22px; font-size: 16px; }
+.btn.small { padding: 6px 10px; font-size: 13px; border-radius: 9px; }
+.btn.big { padding: 12px 22px; font-size: 16px; border-radius: 14px; }
 .btn.wide { width: 100%; }
-.btn.on { border-color: var(--sel); color: var(--sel); }
+.btn.on { border-color: var(--sel); color: var(--sel); box-shadow: 0 0 0 1px var(--sel) inset; }
 .btn:disabled { opacity: 0.5; cursor: default; }
-.icon-btn { display: inline-grid; place-items: center; width: 34px; height: 34px; border: 0; background: transparent; border-radius: 8px; cursor: pointer; color: var(--ink); }
+.icon-btn { display: inline-grid; place-items: center; width: 34px; height: 34px; border: 0; background: transparent; border-radius: 10px; cursor: pointer; color: var(--ink); transition: background .15s; }
 .icon-btn:hover { background: var(--panel-2); }
 .icon-btn:disabled { opacity: 0.35; cursor: default; background: transparent; }
 .link-btn { border: 0; background: none; color: var(--accent-2); padding: 2px 0; cursor: pointer; font-size: 13px; text-align: start; }
@@ -137,28 +171,52 @@ body.ready #app { animation: boot-in .4s ease both; }
 .search:focus-within { outline: 2px solid var(--sel); outline-offset: 2px; }
 
 /* ---------- home ---------- */
-.home-top { display: flex; align-items: center; justify-content: space-between; padding: 16px max(16px, 4vw); }
+.home-top { position: sticky; top: 0; z-index: 25; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px max(16px, 4vw); background: var(--paper); border-bottom: 1px solid var(--line); }
 .home-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.palette-open { gap: 7px; }
 .lang-pick { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
-.lang-select { padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); font: inherit; font-size: 13px; }
+.lang-select { padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); font: inherit; font-size: 13px; }
 .home { max-width: 1200px; margin: 0 auto; padding: 0 max(16px, 4vw) 48px; }
-.hero { padding: 40px 0 24px; }
-.hero h1 { font-size: clamp(36px, 6vw, 68px); letter-spacing: -0.02em; font-weight: 700; }
-.hero h1 em { font-style: normal; color: var(--accent); }
-.lead { font-size: 18px; color: var(--muted); max-width: 640px; margin: 16px 0 0; }
-.block { margin-top: 40px; }
-.block h2 { font-size: 22px; margin-bottom: 16px; letter-spacing: -0.01em; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 36px; align-items: center; padding: 44px 0 20px; }
+.hero-copy { min-width: 0; }
+.hero-kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 6px 12px; border: 1px solid var(--line); background: var(--panel); border-radius: 999px; color: var(--accent-2); font-weight: 600; font-size: 13px; }
+.hero h1 { font-size: clamp(38px, 5.4vw, 66px); letter-spacing: -0.035em; font-weight: 800; line-height: 1.04; }
+.hero h1 em { font-style: normal; color: var(--accent-2); }
+.lead { font-size: 18px; color: var(--muted); max-width: 600px; margin: 16px 0 0; line-height: 1.55; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.hero-points { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; }
+.hero-points li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); color: var(--muted); font-size: 12px; font-weight: 600; }
+.hero-points .ic { color: var(--accent-2); }
+.hero-art { position: relative; height: 340px; min-width: 0; }
+.hero-art::before { content: ""; position: absolute; inset: 6% 2% 8% 8%; border-radius: 36px; background: radial-gradient(circle at 72% 18%, var(--glow-a), transparent 62%), radial-gradient(circle at 18% 82%, var(--glow-b), transparent 58%); }
+.art-board { position: absolute; border-radius: 18px; box-shadow: var(--shadow-lg); overflow: hidden; }
+.art-board-a { width: 54%; height: 76%; left: 8%; top: 8%; background: linear-gradient(150deg, #312e81, #1e1b4b 55%, #0f766e); transform: rotate(-4deg); animation: hero-float 7s ease-in-out infinite; }
+.art-sun { position: absolute; width: 36%; aspect-ratio: 1; border-radius: 50%; right: 10%; top: 12%; background: linear-gradient(135deg, #fbbf24, #fb7185); }
+.art-arch { position: absolute; width: 46%; height: 52%; left: 8%; bottom: -6%; border-radius: 999px 999px 0 0; background: rgba(255, 255, 255, .9); }
+.art-bar { position: absolute; height: 10px; border-radius: 999px; background: rgba(255, 255, 255, .85); left: 12%; }
+.art-bar-a { bottom: 34%; width: 46%; }
+.art-bar-b { bottom: 26%; width: 32%; opacity: .65; }
+.art-board-b { width: 38%; height: 60%; right: 2%; bottom: 4%; background: linear-gradient(160deg, #0d9488, #0f766e 60%, #115e59); transform: rotate(5deg); animation: hero-float 7s ease-in-out -3s infinite; }
+.art-dot { position: absolute; width: 34%; aspect-ratio: 1; border-radius: 50%; right: 12%; top: 14%; background: #fef3c7; }
+.art-ripple { position: absolute; width: 56%; aspect-ratio: 1; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .45); left: -12%; bottom: 10%; }
+.art-bar-c { bottom: 16%; width: 44%; height: 8px; left: 14%; background: rgba(255, 255, 255, .8); }
+.art-palette { position: absolute; left: 4%; bottom: 2%; display: flex; gap: 6px; padding: 8px 10px; border-radius: 999px; background: var(--panel); box-shadow: var(--shadow); border: 1px solid var(--line); }
+.art-palette span { width: 18px; height: 18px; border-radius: 50%; background: var(--c); }
+@keyframes hero-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+@media (prefers-reduced-motion: reduce) { .art-board-a, .art-board-b { animation: none; } }
+.block { margin-top: 42px; }
+.block h2 { font-size: 23px; margin-bottom: 16px; letter-spacing: -0.02em; }
 .block-head { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 12px; }
 .block-head h2 { margin: 0; }
-.preset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
-.preset { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; border: 1px solid var(--line); background: var(--panel); border-radius: var(--radius); padding: 12px; cursor: pointer; text-align: start; min-height: 120px; }
-.preset:hover { border-color: var(--accent); box-shadow: var(--shadow); }
-.preset-shape { display: block; height: 48px; max-width: 100%; box-sizing: border-box; border: 1.5px solid var(--muted); border-radius: 3px; margin-bottom: 8px; }
+.preset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 12px; }
+.preset { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; border: 1px solid var(--line); background: var(--panel); border-radius: 14px; padding: 13px; cursor: pointer; text-align: start; min-height: 124px; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.preset:hover { border-color: var(--accent); box-shadow: var(--shadow); transform: translateY(-2px); }
+.preset-shape { display: block; height: 48px; max-width: 100%; box-sizing: border-box; border: 1.5px solid var(--muted); border-radius: 4px; margin-bottom: 8px; }
 .preset:hover .preset-shape { border-color: var(--accent); }
 .preset small { color: var(--muted); }
 .custom-size { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 16px; }
 .custom-size .label { font-weight: 600; margin-inline-end: 4px; }
-.custom-size input, .custom-size select { width: 96px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.custom-size input, .custom-size select { width: 96px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
 .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 12px; }
 .chip { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 5px 12px; cursor: pointer; font-size: 13px; }
 .chip.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
@@ -167,8 +225,8 @@ body.ready #app { animation: boot-in .4s ease both; }
 .tpl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; align-items: start; }
 .tpl-grid.wide { grid-template-columns: repeat(auto-fill, minmax(min(150px, 40vw), 1fr)); gap: 16px; }
 .tpl { display: flex; flex-direction: column; gap: 6px; border: 0; background: none; padding: 0; cursor: pointer; text-align: start; }
-.tpl-img { display: block; width: 100%; border-radius: 6px; overflow: hidden; box-shadow: var(--shadow); background: #fff; transition: transform .15s; }
-.tpl-frame { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 5; padding: 10px; border-radius: var(--radius); background: var(--panel-2); overflow: hidden; }
+.tpl-img { display: block; width: 100%; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); background: #fff; transition: transform .15s; }
+.tpl-frame { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 5; padding: 10px; border-radius: 14px; background: var(--panel-2); overflow: hidden; }
 .tpl-frame.tall .tpl-img { width: auto; height: 100%; }
 .tpl-img svg { display: block; width: 100%; height: 100%; }
 .tpl:hover .tpl-img { transform: translateY(-2px); }
@@ -185,7 +243,8 @@ body.ready #app { animation: boot-in .4s ease both; }
 .btn.more { display: block; margin: 16px auto 0; }
 .btn.more[hidden] { display: none; }
 .design-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
-.design-card { border: 1px solid var(--line); background: var(--panel); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.design-card { border: 1px solid var(--line); background: var(--panel); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: box-shadow .15s, border-color .15s; }
+.design-card:hover { box-shadow: var(--shadow); border-color: #c7d2e6; }
 .design-open { border: 0; padding: 12px; background: var(--panel-2); cursor: pointer; display: grid; place-items: center; height: 170px; }
 .design-img { display: grid; place-items: center; max-height: 146px; max-width: 100%; height: 100%; background: #fff; box-shadow: var(--shadow); color: var(--muted); }
 .design-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
@@ -198,10 +257,32 @@ body.ready #app { animation: boot-in .4s ease both; }
 .home-foot p { display: flex; align-items: center; gap: 6px; margin: 4px 0; flex-wrap: wrap; }
 .fine { color: var(--muted); font-size: 12px; }
 
+/* accent picker */
+.accent-pop { width: 236px; }
+.accent-title { margin: 0; font-size: 12px; font-weight: 700; color: var(--muted); }
+.accent-options { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.accent-options:not(.labeled) { grid-template-columns: repeat(3, 1fr); }
+.accent-option { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink); border-radius: 10px; padding: 6px 8px; cursor: pointer; font-size: 12px; font-weight: 600; text-align: start; min-width: 0; }
+.accent-option:hover { border-color: var(--muted); }
+.accent-option.on { border-color: var(--accent); background: var(--panel); box-shadow: 0 0 0 1px var(--accent) inset; }
+.accent-dot { width: 16px; height: 16px; flex: none; border-radius: 50%; background: var(--swatch); box-shadow: 0 0 0 1px rgba(15, 23, 42, .14) inset; }
+.accent-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* command palette */
+.cmd-palette { gap: 10px; }
+.cmd-search { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); }
+.cmd-search:focus { outline: 2px solid var(--sel); outline-offset: 1px; }
+.cmd-list { display: flex; flex-direction: column; gap: 4px; max-height: min(48vh, 380px); overflow-y: auto; }
+.cmd-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; border: 1px solid transparent; background: transparent; color: var(--ink); border-radius: 10px; padding: 8px 10px; cursor: pointer; text-align: start; }
+.cmd-item:hover, .cmd-item.on { background: var(--accent-soft); border-color: var(--accent); }
+.cmd-label { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cmd-meta { font-size: 11px; color: var(--muted); flex: none; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cmd-hint { margin: 0; }
+
 /* ---------- editor layout ---------- */
 .editor { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); height: 100vh; height: 100dvh; overflow: hidden; }
 .topbar { display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: var(--panel); border-bottom: 1px solid var(--line); min-width: 0; }
-.doc-name { border: 1px solid transparent; background: transparent; border-radius: 8px; padding: 6px 10px; font-weight: 600; min-width: 80px; width: min(320px, 30vw); }
+.doc-name { border: 1px solid transparent; background: transparent; border-radius: 9px; padding: 6px 10px; font-weight: 600; min-width: 80px; width: min(320px, 30vw); }
 .doc-name:hover, .doc-name:focus { border-color: var(--line); outline: 0; background: var(--panel-2); }
 .doc-name:focus-visible { outline: 2px solid var(--sel); outline-offset: 2px; }
 .top-group { display: flex; align-items: center; gap: 2px; }
@@ -211,9 +292,9 @@ body.ready #app { animation: boot-in .4s ease both; }
 /* left: insert */
 .insert { display: flex; min-height: 0; border-inline-end: 1px solid var(--line); background: var(--panel); }
 .rail { display: flex; flex-direction: column; gap: 2px; padding: 8px 6px; border-inline-end: 1px solid var(--line); overflow-y: auto; }
-.rail button { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 64px; padding: 8px 2px; border: 0; background: transparent; border-radius: 10px; cursor: pointer; font-size: 11px; color: var(--muted); }
+.rail button { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 64px; padding: 8px 2px; border: 0; background: transparent; border-radius: 12px; cursor: pointer; font-size: 11px; color: var(--muted); }
 .rail button:hover { background: var(--panel-2); color: var(--ink); }
-.rail button[aria-current="true"] { background: var(--panel-2); color: var(--accent-2); }
+.rail button[aria-current="true"] { background: var(--accent-soft); color: var(--accent-2); }
 .insert-panel { width: 300px; overflow-y: auto; padding: 14px; }
 .insert.collapsed .insert-panel { display: none; }
 .insert-body { display: flex; flex-direction: column; gap: 12px; }
@@ -221,26 +302,26 @@ body.ready #app { animation: boot-in .4s ease both; }
 .panel-section:last-child { border-bottom: 0; }
 .panel-section h3 { font-size: 13px; font-weight: 700; color: var(--muted); }
 .hint { color: var(--muted); font-size: 12px; margin: 0; }
-.text-add { border: 1px solid var(--line); background: var(--panel-2); border-radius: 8px; padding: 10px 12px; text-align: start; cursor: pointer; }
+.text-add { border: 1px solid var(--line); background: var(--panel-2); border-radius: 10px; padding: 10px 12px; text-align: start; cursor: pointer; }
 .text-add.heading { font-size: 24px; font-weight: 800; }
 .text-add.subheading { font-size: 18px; font-weight: 600; }
 .text-add.body { font-size: 14px; }
 .text-add:hover, .pair:hover, .thumb:hover { border-color: var(--accent); }
 .pair-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.pair { display: flex; flex-direction: column; gap: 2px; border: 1px solid var(--line); background: var(--panel-2); border-radius: 8px; padding: 10px; cursor: pointer; text-align: start; }
+.pair { display: flex; flex-direction: column; gap: 2px; border: 1px solid var(--line); background: var(--panel-2); border-radius: 10px; padding: 10px; cursor: pointer; text-align: start; }
 .pair b { font-size: 18px; }
 .pair small { color: var(--muted); font-size: 11px; }
 .thumb-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .thumb-grid.small { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .thumb-grid.two { grid-template-columns: 1fr 1fr; }
 .thumb.wide { aspect-ratio: 3 / 2; background: #fff; }
-.thumb { aspect-ratio: 1; border: 1px solid var(--line); background: var(--panel-2); border-radius: 8px; cursor: pointer; padding: 8px; min-width: 0; min-height: 0; display: grid; place-items: center; color: var(--ink); }
+.thumb { aspect-ratio: 1; border: 1px solid var(--line); background: var(--panel-2); border-radius: 10px; cursor: pointer; padding: 8px; min-width: 0; min-height: 0; display: grid; place-items: center; color: var(--ink); }
 .thumb svg { width: 100%; height: 100%; max-width: 100%; max-height: 100%; min-width: 0; overflow: visible; }
 .upload-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .upload { position: relative; }
 .upload .icon-btn { position: absolute; top: 4px; inset-inline-end: 4px; background: var(--panel); width: 28px; height: 28px; opacity: 0; }
 .upload:hover .icon-btn { opacity: 1; }
-.upload-img { width: 100%; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; padding: 0; cursor: pointer; background: var(--panel-2); }
+.upload-img { width: 100%; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; padding: 0; cursor: pointer; background: var(--panel-2); }
 .upload-sound { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 100%; padding: 6px; color: var(--muted); }
 .upload-sound small { font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
 .upload-play { position: absolute; inset-inline-start: 6px; top: 6px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(0,0,0,.55); color: #fff; pointer-events: none; }
@@ -258,7 +339,7 @@ body.ready #app { animation: boot-in .4s ease both; }
 
 /* center: stage */
 /* The page is laid out left to right in every language (its own text says which way it reads). */
-.stage { position: relative; overflow: auto; background: var(--stage); outline: 0; overscroll-behavior: contain; direction: ltr; }
+.stage { position: relative; overflow: auto; background-color: var(--stage); background-image: radial-gradient(var(--dot) 1px, transparent 1px); background-size: 18px 18px; outline: 0; overscroll-behavior: contain; direction: ltr; }
 .stage.dropping { box-shadow: inset 0 0 0 3px var(--sel); }
 .stage:focus-visible { box-shadow: inset 0 0 0 3px var(--sel); }
 .board { position: relative; }
@@ -301,9 +382,9 @@ body.ready #app { animation: boot-in .4s ease both; }
 .field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
 .field > span { font-weight: 600; }
 .field.inline { flex-direction: row; align-items: center; gap: 10px; }
-.field select, .field input[type="text"], .field input[type="url"], .field textarea, .stack input { padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); width: 100%; }
+.field select, .field input[type="text"], .field input[type="url"], .field textarea, .stack input { padding: 7px 9px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); color: var(--ink); width: 100%; }
 .field.num { flex-direction: row; align-items: center; gap: 6px; }
-.field.num input { width: 100%; min-width: 0; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); }
+.field.num input { width: 100%; min-width: 0; padding: 6px 8px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); color: var(--ink); }
 .field.num > span { min-width: 14px; }
 .geo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
@@ -312,38 +393,38 @@ body.ready #app { animation: boot-in .4s ease both; }
 .sub { display: flex; flex-direction: column; gap: 10px; padding-inline-start: 10px; border-inline-start: 2px solid var(--line); }
 .slider-row { display: flex; align-items: center; gap: 8px; }
 .slider-row input[type="range"] { flex: 1; accent-color: var(--accent); min-width: 0; }
-.slider-row input[type="number"] { width: 64px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); }
-.segmented { display: flex; background: var(--panel-2); border-radius: 8px; padding: 3px; gap: 2px; }
-.segmented button { flex: 1; border: 0; background: transparent; border-radius: 6px; padding: 6px 4px; cursor: pointer; font-size: 12px; font-weight: 600; color: var(--muted); display: grid; place-items: center; }
+.slider-row input[type="number"] { width: 64px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); color: var(--ink); }
+.segmented { display: flex; background: var(--panel-2); border-radius: 9px; padding: 3px; gap: 2px; }
+.segmented button { flex: 1; border: 0; background: transparent; border-radius: 7px; padding: 6px 4px; cursor: pointer; font-size: 12px; font-weight: 600; color: var(--muted); display: grid; place-items: center; }
 .segmented button.on, .segmented button[aria-pressed="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
 .toggle { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; }
 .toggle input { accent-color: var(--accent); width: 16px; height: 16px; }
 .meta { margin: 0; font-weight: 600; }
 .layers { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
-.layer { display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 6px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; background: var(--panel); }
+.layer { display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 6px; border: 1px solid var(--line); border-radius: 9px; cursor: pointer; background: var(--panel); }
 .layer.on { border-color: var(--sel); box-shadow: inset 0 0 0 1px var(--sel); }
 .layer.hidden { opacity: 0.5; }
 .layer .icon-btn { width: 28px; height: 28px; }
-.layer-thumb { width: 36px; height: 36px; flex: none; display: grid; place-items: center; background: repeating-conic-gradient(var(--panel-2) 0 25%, var(--panel) 0 50%) 0 0 / 10px 10px; border-radius: 6px; overflow: hidden; }
+.layer-thumb { width: 36px; height: 36px; flex: none; display: grid; place-items: center; background: repeating-conic-gradient(var(--panel-2) 0 25%, var(--panel) 0 50%) 0 0 / 10px 10px; border-radius: 7px; overflow: hidden; }
 .layer-thumb svg { max-width: 32px; max-height: 32px; overflow: visible; }
 .layer-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; border: 0; background: none; padding: 4px 2px; color: inherit; text-align: start; cursor: pointer; border-radius: 4px; }
 
 /* swatches and popovers */
-.swatch-btn { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); cursor: pointer; background: linear-gradient(var(--swatch), var(--swatch)), repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0 / 10px 10px; flex: none; }
+.swatch-btn { width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--line); cursor: pointer; background: linear-gradient(var(--swatch), var(--swatch)), repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0 / 10px 10px; flex: none; }
 .swatch-btn.empty { background: linear-gradient(135deg, transparent 46%, var(--danger) 47% 53%, transparent 54%), var(--panel); }
-.popover { position: fixed; z-index: 60; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 12px; width: 260px; max-height: 70vh; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.popover { position: fixed; z-index: 60; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-lg); padding: 12px; width: 260px; max-height: 70vh; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
 .color-top { display: flex; gap: 8px; align-items: center; }
-.color-top input[type="color"] { width: 44px; height: 36px; border: 1px solid var(--line); border-radius: 8px; padding: 2px; background: var(--panel); cursor: pointer; }
-.color-top .hex { flex: 1; min-width: 0; padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); font-family: ui-monospace, monospace; }
+.color-top input[type="color"] { width: 44px; height: 36px; border: 1px solid var(--line); border-radius: 9px; padding: 2px; background: var(--panel); cursor: pointer; }
+.color-top .hex { flex: 1; min-width: 0; padding: 7px 9px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); font-family: ui-monospace, monospace; }
 .swatch-group p { margin: 0 0 6px; font-size: 11px; color: var(--muted); font-weight: 600; }
 .swatches { display: flex; flex-wrap: wrap; gap: 6px; }
-.swatch { width: 24px; height: 24px; border-radius: 6px; border: 1px solid rgba(0,0,0,.12); background: var(--swatch); cursor: pointer; padding: 0; }
+.swatch { width: 24px; height: 24px; border-radius: 7px; border: 1px solid rgba(0,0,0,.12); background: var(--swatch); cursor: pointer; padding: 0; }
 
 /* bottom: pages */
 .pages-bar { display: flex; align-items: center; gap: 8px; padding: 6px 12px; background: var(--panel); border-top: 1px solid var(--line); min-width: 0; }
 .page-list { display: flex; gap: 8px; list-style: none; margin: 0; padding: 4px; overflow-x: auto; flex: 1; min-width: 0; }
 .page-list li { flex: none; }
-.page-thumb { position: relative; display: block; border: 2px solid transparent; border-radius: 8px; padding: 2px; background: none; cursor: pointer; }
+.page-thumb { position: relative; display: block; border: 2px solid transparent; border-radius: 9px; padding: 2px; background: none; cursor: pointer; }
 .page-list li.on .page-thumb { border-color: var(--accent); }
 .page-img { display: block; height: 52px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.15); border-radius: 3px; overflow: hidden; }
 .page-img svg { display: block; width: 100%; height: 100%; }
@@ -352,8 +433,8 @@ body.ready #app { animation: boot-in .4s ease both; }
 .zoom-label { border: 0; background: transparent; min-width: 56px; font-weight: 600; cursor: pointer; color: var(--ink); }
 
 /* dialogs and toasts */
-.backdrop { position: fixed; inset: 0; background: rgba(12, 12, 16, 0.45); display: grid; place-items: center; z-index: 50; padding: 16px; }
-.dialog { background: var(--panel); border-radius: 16px; box-shadow: var(--shadow); width: min(480px, 100%); max-height: 90vh; display: flex; flex-direction: column; }
+.backdrop { position: fixed; inset: 0; background: rgba(9, 14, 26, 0.5); display: grid; place-items: center; z-index: 50; padding: 16px; }
+.dialog { background: var(--panel); border-radius: 18px; box-shadow: var(--shadow-lg); width: min(480px, 100%); max-height: 90vh; display: flex; flex-direction: column; }
 .dialog.wide { width: min(820px, 100%); }
 .dialog header { display: flex; align-items: center; justify-content: space-between; padding-block: 14px 8px; padding-inline: 20px 16px; }
 .dialog h2 { font-size: 18px; }
@@ -370,7 +451,7 @@ body.ready #app { animation: boot-in .4s ease both; }
 .shortcuts td:last-child { text-align: end; }
 kbd { font: 12px ui-monospace, monospace; background: var(--panel-2); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 2px 6px; }
 #toasts { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; gap: 8px; z-index: 70; pointer-events: none; align-items: center; }
-.toast { background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 10px; box-shadow: var(--shadow); transition: opacity .3s, transform .3s; max-width: min(520px, 90vw); text-align: center; }
+.toast { background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 12px; box-shadow: var(--shadow); transition: opacity .3s, transform .3s; max-width: min(520px, 90vw); text-align: center; }
 .toast.error { background: var(--danger); color: #fff; }
 .toast.out { opacity: 0; transform: translateY(6px); }
 
@@ -381,7 +462,7 @@ kbd { font: 12px ui-monospace, monospace; background: var(--panel-2); border: 1p
 .slide-video { width: 100%; height: 100%; object-fit: fill; display: block; }
 .slide-video-box { position: absolute; overflow: hidden; }
 .slide-video-box .slide-video { position: absolute; }
-.presenter-view { position: fixed; inset: 0; z-index: 80; background: #15151c; color: #eee; display: grid; grid-template-rows: auto 1fr auto; gap: 12px; padding: 16px; outline: 0; }
+.presenter-view { position: fixed; inset: 0; z-index: 80; background: #0c1220; color: #eee; display: grid; grid-template-rows: auto 1fr auto; gap: 12px; padding: 16px; outline: 0; }
 .presenter-view header, .presenter-view footer { display: flex; align-items: center; gap: 12px; }
 .presenter-view footer { justify-content: flex-end; }
 .pv-timer { font: 600 28px/1 ui-monospace, monospace; letter-spacing: .02em; }
@@ -393,11 +474,11 @@ kbd { font: 12px ui-monospace, monospace; background: var(--panel-2); border: 1p
 .pv-slide svg { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; background: #fff; }
 .pv-slide.small { max-height: 30vh; }
 .pv-end { color: #999; }
-.pv-notes { flex: 1; overflow: auto; font-size: 20px; line-height: 1.45; white-space: pre-wrap; background: #1f1f29; border-radius: 8px; padding: 12px 14px; }
+.pv-notes { flex: 1; overflow: auto; font-size: 20px; line-height: 1.45; white-space: pre-wrap; background: #1a2234; border-radius: 10px; padding: 12px 14px; }
 .pv-notes.empty { color: #888; font-size: 15px; }
 textarea.notes { width: 100%; resize: vertical; font: inherit; }
 .note-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
-.note-swatch { aspect-ratio: 1; border: 0; border-radius: 6px; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,.15); }
+.note-swatch { aspect-ratio: 1; border: 0; border-radius: 7px; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,.15); }
 .note-swatch:hover { transform: translateY(-1px); }
 .note-swatch.on { outline: 2px solid var(--sel); outline-offset: 2px; }
 .slide-count { position: fixed; bottom: 16px; inset-inline-end: 20px; color: #999; font-size: 13px; }
@@ -414,6 +495,8 @@ textarea.notes { width: 100%; resize: vertical; font: inherit; }
 /* ---------- small screens: one sheet at a time ---------- */
 .sheet-close { display: none; }
 @media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding-top: 28px; gap: 24px; }
+  .hero-art { height: 250px; max-width: 440px; width: 100%; margin: 0 auto; }
   .topbar { gap: 6px; padding: 6px 8px; }
   .doc-name { flex: 1; min-width: 0; width: auto; padding: 6px; }
   .brand-word { display: none; }
@@ -437,51 +520,56 @@ textarea.notes { width: 100%; resize: vertical; font: inherit; }
   .page-img { height: 40px; }
   .search { min-width: 0; }
 }
+@media (max-width: 620px) {
+  .home-top { flex-wrap: wrap; }
+  .home-actions { justify-content: flex-start; }
+  .hero-art { display: none; }
+}
 
 /* font picker */
-.font-btn { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); font-size: 17px; cursor: pointer; text-align: start; }
+.font-btn { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); color: var(--ink); font-size: 17px; cursor: pointer; text-align: start; }
 .font-btn .ic { font-family: var(--font); color: var(--muted); }
 .popover.font-pop { width: 300px; max-height: none; overflow: visible; }
 .font-list { display: flex; flex-direction: column; overflow-y: auto; max-height: min(50vh, 420px); margin: 0 -6px; }
-.font-item { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; border: 0; background: none; padding: 8px 10px; font-size: 19px; text-align: start; cursor: pointer; border-radius: 6px; color: var(--ink); }
+.font-item { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; border: 0; background: none; padding: 8px 10px; font-size: 19px; text-align: start; cursor: pointer; border-radius: 7px; color: var(--ink); }
 .font-item small { font: 11px var(--font); color: var(--muted); flex: none; }
 .font-item:hover { background: var(--panel-2); }
 .font-item.on { background: var(--panel-2); box-shadow: inset 3px 0 0 var(--accent); }
 [dir="rtl"] .font-item.on { box-shadow: inset -3px 0 0 var(--accent); }
 .chips.small { margin: 0; gap: 4px; }
 .chips.small .chip { padding: 3px 9px; font-size: 12px; }
-.font-pop input[type="search"] { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); }
+.font-pop input[type="search"] { padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); color: var(--ink); }
 
 /* Text effect picker */
 .fx-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
-.fx { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 2px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); cursor: pointer; }
+.fx { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 2px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); color: var(--ink); cursor: pointer; }
 .fx.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
-.fx-img { display: block; width: 100%; aspect-ratio: 64 / 44; border-radius: 6px; background: #f3f0ea; overflow: hidden; }
+.fx-img { display: block; width: 100%; aspect-ratio: 64 / 44; border-radius: 7px; background: #f3f0ea; overflow: hidden; }
 .fx-img svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .fx small { font-size: 11px; color: var(--muted); }
 
 /* Text combinations */
 .combo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-.combo { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; }
+.combo { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; cursor: pointer; }
 .combo:hover { border-color: var(--accent); }
 .combo svg { display: block; max-width: 100%; max-height: 100%; overflow: visible; }
 
 /* Gradient editor */
 .grad-editor { display: grid; gap: 8px; }
-.grad-bar { height: 18px; border-radius: 6px; border: 1px solid var(--line); }
+.grad-bar { height: 18px; border-radius: 7px; border: 1px solid var(--line); }
 .grad-stop { display: grid; grid-template-columns: auto 1fr 28px; gap: 8px; align-items: center; }
 .grad-stop input[type="range"] { width: 100%; min-width: 0; accent-color: var(--accent); }
 .grad-spacer { width: 28px; }
 .grad-presets { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
-.grad-preset { aspect-ratio: 1; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+.grad-preset { aspect-ratio: 1; border: 1px solid var(--line); border-radius: 7px; cursor: pointer; }
 .grad-preset:hover { outline: 2px solid var(--accent); }
 
 /* Duotone */
 .anim-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
-.anim { padding: 7px 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); font: 12px var(--font); cursor: pointer; }
+.anim { padding: 7px 4px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); color: var(--ink); font: 12px var(--font); cursor: pointer; }
 .anim.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
 .duo-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
-.duo { aspect-ratio: 1; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--muted); font-size: 11px; cursor: pointer; padding: 0; }
+.duo { aspect-ratio: 1; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); color: var(--muted); font-size: 11px; cursor: pointer; padding: 0; }
 .duo.on { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 /* Drawing */
@@ -489,7 +577,7 @@ textarea.notes { width: 100%; resize: vertical; font: inherit; }
 /* A stroke can start beside the page too: don't let the browser pan instead. */
 .stage.drawing { touch-action: none; }
 .tool-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
-.tool { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); cursor: pointer; font-size: 12px; }
+.tool { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); cursor: pointer; font-size: 12px; }
 .tool.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
 .tool-tip { display: block; width: 10px; height: 28px; border-radius: 3px 3px 6px 6px; border: 1px solid rgba(0, 0, 0, .15); }
 .tool-tip.marker { width: 16px; }
@@ -535,11 +623,11 @@ textarea.notes { width: 100%; resize: vertical; font: inherit; }
 .pg-open .page-img svg { display: block; width: 100%; height: 100%; }
 .pg-meta { display: flex; align-items: center; gap: 6px; font-size: 13px; }
 .pg-meta span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
-.pg-meta small { color: var(--danger); }
+.pg-meta small { color: var(--danger-ink); }
 
 /* Version history */
 .versions { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.version { display: grid; grid-template-columns: 72px 1fr auto; gap: 12px; align-items: center; padding: 8px; border: 1px solid var(--line); border-radius: 10px; }
+.version { display: grid; grid-template-columns: 72px 1fr auto; gap: 12px; align-items: center; padding: 8px; border: 1px solid var(--line); border-radius: 12px; }
 .version-img { display: block; width: 72px; max-height: 96px; border-radius: 4px; overflow: hidden; background: #fff; box-shadow: var(--shadow); }
 .version-img svg, .version-img img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .version-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
@@ -552,8 +640,8 @@ textarea.notes { width: 100%; resize: vertical; font: inherit; }
 
 /* AI writing and AI design (online extras) */
 .ai-writing, .ai-menu, .ai-setup { display: flex; flex-direction: column; gap: 8px; }
-.ai-setup { padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); }
-.ai-setup input[type="text"], .ai-setup input[type="password"], .ai-setup select, .ai-line input, .ai-line select { width: 100%; min-width: 0; padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); }
+.ai-setup { padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); }
+.ai-setup input[type="text"], .ai-setup input[type="password"], .ai-setup select, .ai-line input, .ai-line select { width: 100%; min-width: 0; padding: 7px 9px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); color: var(--ink); }
 .ai-line { display: flex; gap: 6px; align-items: center; }
 .ai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
 .ai-grid.three { grid-template-columns: repeat(3, 1fr); }
@@ -563,21 +651,21 @@ textarea.notes { width: 100%; resize: vertical; font: inherit; }
 .ai-spinner { width: 14px; height: 14px; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: ai-spin 0.8s linear infinite; }
 @keyframes ai-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .ai-spinner { animation: none; } }
-.ai-error { color: var(--danger); font-size: 13px; margin: 0; }
+.ai-error { color: var(--danger-ink); font-size: 13px; margin: 0; }
 .ai-design-form { display: flex; flex-direction: column; gap: 10px; max-width: 720px; }
 .ai-paste { display: grid; gap: 8px; max-width: 720px; }
 .ai-paste textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--ink); font: inherit; resize: vertical; }
 .ai-paste .ai-chat-prompt { font: 12px/1.5 ui-monospace, monospace; color: var(--muted); }
-.ai-design-form textarea { width: 100%; resize: vertical; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
-.ai-design-form select { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.ai-design-form textarea { width: 100%; resize: vertical; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.ai-design-form select { padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); }
 .ai-status { display: flex; flex-direction: column; gap: 10px; max-width: 720px; margin-top: 10px; }
 .ai-status:empty { display: none; }
 .ai-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .ai-choice { display: flex; flex-direction: column; gap: 6px; border: 0; padding: 0; background: none; cursor: pointer; text-align: start; }
-.ai-choice-img { display: block; width: 100%; border-radius: 6px; overflow: hidden; box-shadow: var(--shadow); background: #fff; }
+.ai-choice-img { display: block; width: 100%; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); background: #fff; }
 .ai-choice-img svg { display: block; width: 100%; height: 100%; }
-.share input[type="text"] { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); font: 12px/1.4 ui-monospace, monospace; }
-.share-preview { display: block; max-width: 100%; max-height: 50vh; margin: 0 auto; border-radius: 6px; overflow: hidden; box-shadow: var(--shadow); background: #fff; }
+.share input[type="text"] { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); color: var(--ink); font: 12px/1.4 ui-monospace, monospace; }
+.share-preview { display: block; max-width: 100%; max-height: 50vh; margin: 0 auto; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow); background: #fff; }
 .share-preview svg { display: block; width: 100%; height: 100%; }
 .share-name { margin: 0; font-weight: 700; }
 .ai-choice small { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -586,7 +674,7 @@ textarea.notes { width: 100%; resize: vertical; font: inherit; }
    (A design's animations play as designed: they're the work, not the UI.) */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
-  .tpl:hover .tpl-img, .note-swatch:hover { transform: none; }
+  .tpl:hover .tpl-img, .note-swatch:hover, .preset:hover, .btn:hover { transform: none; }
 }
 
 </style>
@@ -594,14 +682,16 @@ textarea.notes { width: 100%; resize: vertical; font: inherit; }
 <body>
 <div id="boot" role="status">
   <div class="boot-scene" aria-hidden="true">
-    <div class="boot-page">
-      <span class="boot-wash"></span>
-      <span class="boot-line boot-line-a"></span>
-      <span class="boot-line boot-line-b"></span>
-      <span class="boot-line boot-line-c"></span>
-      <span class="boot-dot"></span>
-      <span class="boot-sticker"></span>
+    <div class="boot-mark">
+      <svg viewBox="0 0 64 64">
+        <rect class="boot-tile" x="2" y="2" width="60" height="60" rx="15"/>
+        <path class="boot-l" d="M20 15v25a6 6 0 0 0 6 6h18"/>
+        <circle class="boot-spark" cx="43" cy="19" r="5.2"/>
+      </svg>
     </div>
+    <span class="boot-chip boot-chip-a"></span>
+    <span class="boot-chip boot-chip-b"></span>
+    <span class="boot-chip boot-chip-c"></span>
   </div>
   <div class="brand" aria-hidden="true"><span class="logo"></span>Lienzo</div>
   <p class="boot-text">Lienzo is loading…</p>
@@ -610,7 +700,7 @@ textarea.notes { width: 100%; resize: vertical; font: inherit; }
 <div id="app"></div>
 <noscript>Lienzo needs JavaScript. Everything runs on your device; nothing is sent anywhere.</noscript>
 <script>globalThis.LIENZO_FONTS = "fonts/";
-globalThis.LIENZO_VERSION = "0.8.1";
+globalThis.LIENZO_VERSION = "0.9.0";
 globalThis.LIENZO_SW = "sw.js";
 </script>
 <script>(() => {
@@ -1616,6 +1706,39 @@ const en = {
   'a11y.locked': '{name} (locked)',
   'a11y.page': 'Page {n} of {total}',
   'a11y.skip': 'Skip to the canvas',
+  'home.kicker': 'Free design studio',
+  'home.inspire': 'Inspire me',
+  'home.pointPrivate': 'Private by default',
+  'home.pointFree': 'Free, no account',
+  'home.pointOwn': 'Your work is yours',
+  'appearance.accent': 'Accent colour',
+  'accent.indigo': 'Indigo',
+  'accent.teal': 'Teal',
+  'accent.rose': 'Rose',
+  'accent.amber': 'Amber',
+  'accent.violet': 'Violet',
+  'accent.forest': 'Forest',
+  'palette.title': 'Commands',
+  'palette.open': 'Commands',
+  'palette.search': 'Search commands',
+  'palette.none': 'No matching commands',
+  'palette.hint': '↑↓ to move · Enter to run · Esc to close',
+  'palette.groupDesign': 'Design',
+  'palette.groupView': 'View',
+  'palette.groupAppearance': 'Appearance',
+  'palette.groupApp': 'App',
+  'palette.newDesign': 'New: {name}',
+  'palette.inspire': 'Inspire me',
+  'palette.toggleTheme': 'Switch light / dark',
+  'palette.accent': 'Accent: {name}',
+  'palette.rulers': 'Toggle rulers',
+  'palette.addText': 'Add text',
+  'palette.addRect': 'Add rectangle',
+  'palette.addEllipse': 'Add circle',
+  'palette.addLine': 'Add line',
+  'palette.addPage': 'Add page',
+  'palette.duplicatePage': 'Duplicate page',
+  'palette.goHome': 'Back to designs',
 };
 
 return { en };
@@ -2618,6 +2741,39 @@ const es = {
   'a11y.locked': "{name} (bloqueado)",
   'a11y.page': "Página {n} de {total}",
   'a11y.skip': "Saltar al lienzo",
+  'home.kicker': "Estudio de diseño gratis",
+  'home.inspire': "Inspírame",
+  'home.pointPrivate': "Privado por defecto",
+  'home.pointFree': "Gratis, sin cuenta",
+  'home.pointOwn': "Tu trabajo es tuyo",
+  'appearance.accent': "Color de acento",
+  'accent.indigo': "Índigo",
+  'accent.teal': "Turquesa",
+  'accent.rose': "Rosa",
+  'accent.amber': "Ámbar",
+  'accent.violet': "Violeta",
+  'accent.forest': "Bosque",
+  'palette.title': "Comandos",
+  'palette.open': "Comandos",
+  'palette.search': "Buscar comandos",
+  'palette.none': "No hay comandos que coincidan",
+  'palette.hint': "↑↓ para moverte · Intro para ejecutar · Esc para cerrar",
+  'palette.groupDesign': "Diseño",
+  'palette.groupView': "Vista",
+  'palette.groupAppearance': "Apariencia",
+  'palette.groupApp': "Aplicación",
+  'palette.newDesign': "Nuevo: {name}",
+  'palette.inspire': "Inspírame",
+  'palette.toggleTheme': "Cambiar claro / oscuro",
+  'palette.accent': "Acento: {name}",
+  'palette.rulers': "Mostrar u ocultar reglas",
+  'palette.addText': "Añadir texto",
+  'palette.addRect': "Añadir rectángulo",
+  'palette.addEllipse': "Añadir círculo",
+  'palette.addLine': "Añadir línea",
+  'palette.addPage': "Añadir página",
+  'palette.duplicatePage': "Duplicar página",
+  'palette.goHome': "Volver a los diseños",
 };
 
 return { es };
@@ -3620,6 +3776,39 @@ const fr = {
   'a11y.locked': "{name} (verrouillé)",
   'a11y.page': "Page {n} sur {total}",
   'a11y.skip': "Aller à la zone de travail",
+  'home.kicker': "Studio de création gratuit",
+  'home.inspire': "Inspire-moi",
+  'home.pointPrivate': "Privé par défaut",
+  'home.pointFree': "Gratuit, sans compte",
+  'home.pointOwn': "Votre travail reste à vous",
+  'appearance.accent': "Couleur d’accent",
+  'accent.indigo': "Indigo",
+  'accent.teal': "Sarcelle",
+  'accent.rose': "Rose",
+  'accent.amber': "Ambre",
+  'accent.violet': "Violet",
+  'accent.forest': "Forêt",
+  'palette.title': "Commandes",
+  'palette.open': "Commandes",
+  'palette.search': "Rechercher une commande",
+  'palette.none': "Aucune commande correspondante",
+  'palette.hint': "↑↓ pour naviguer · Entrée pour exécuter · Échap pour fermer",
+  'palette.groupDesign': "Design",
+  'palette.groupView': "Vue",
+  'palette.groupAppearance': "Apparence",
+  'palette.groupApp': "Application",
+  'palette.newDesign': "Nouveau : {name}",
+  'palette.inspire': "Inspire-moi",
+  'palette.toggleTheme': "Basculer clair / sombre",
+  'palette.accent': "Accent : {name}",
+  'palette.rulers': "Afficher ou masquer les règles",
+  'palette.addText': "Ajouter du texte",
+  'palette.addRect': "Ajouter un rectangle",
+  'palette.addEllipse': "Ajouter un cercle",
+  'palette.addLine': "Ajouter une ligne",
+  'palette.addPage': "Ajouter une page",
+  'palette.duplicatePage': "Dupliquer la page",
+  'palette.goHome': "Retour aux designs",
 };
 
 return { fr };
@@ -4622,6 +4811,39 @@ const de = {
   'a11y.locked': "{name} (gesperrt)",
   'a11y.page': "Seite {n} von {total}",
   'a11y.skip': "Zur Seitenfläche springen",
+  'home.kicker': "Kostenloses Designstudio",
+  'home.inspire': "Inspirier mich",
+  'home.pointPrivate': "Standardmäßig privat",
+  'home.pointFree': "Kostenlos, kein Konto",
+  'home.pointOwn': "Deine Arbeit gehört dir",
+  'appearance.accent': "Akzentfarbe",
+  'accent.indigo': "Indigo",
+  'accent.teal': "Petrol",
+  'accent.rose': "Rosé",
+  'accent.amber': "Bernstein",
+  'accent.violet': "Violett",
+  'accent.forest': "Wald",
+  'palette.title': "Befehle",
+  'palette.open': "Befehle",
+  'palette.search': "Befehle suchen",
+  'palette.none': "Keine passenden Befehle",
+  'palette.hint': "↑↓ zum Bewegen · Eingabe zum Ausführen · Esc zum Schließen",
+  'palette.groupDesign': "Design",
+  'palette.groupView': "Ansicht",
+  'palette.groupAppearance': "Darstellung",
+  'palette.groupApp': "App",
+  'palette.newDesign': "Neu: {name}",
+  'palette.inspire': "Inspirier mich",
+  'palette.toggleTheme': "Hell / Dunkel wechseln",
+  'palette.accent': "Akzent: {name}",
+  'palette.rulers': "Lineale ein-/ausblenden",
+  'palette.addText': "Text hinzufügen",
+  'palette.addRect': "Rechteck hinzufügen",
+  'palette.addEllipse': "Kreis hinzufügen",
+  'palette.addLine': "Linie hinzufügen",
+  'palette.addPage': "Seite hinzufügen",
+  'palette.duplicatePage': "Seite duplizieren",
+  'palette.goHome': "Zurück zu den Designs",
 };
 
 return { de };
@@ -5625,6 +5847,39 @@ const ptBR = {
   'a11y.locked': "{name} (bloqueado)",
   'a11y.page': "Página {n} de {total}",
   'a11y.skip': "Ir para a área de trabalho",
+  'home.kicker': "Estúdio de design grátis",
+  'home.inspire': "Inspire-me",
+  'home.pointPrivate': "Privado por padrão",
+  'home.pointFree': "Grátis, sem conta",
+  'home.pointOwn': "Seu trabalho é seu",
+  'appearance.accent': "Cor de destaque",
+  'accent.indigo': "Índigo",
+  'accent.teal': "Verde-água",
+  'accent.rose': "Rosa",
+  'accent.amber': "Âmbar",
+  'accent.violet': "Violeta",
+  'accent.forest': "Floresta",
+  'palette.title': "Comandos",
+  'palette.open': "Comandos",
+  'palette.search': "Buscar comandos",
+  'palette.none': "Nenhum comando corresponde",
+  'palette.hint': "↑↓ para mover · Enter para executar · Esc para fechar",
+  'palette.groupDesign': "Design",
+  'palette.groupView': "Visualização",
+  'palette.groupAppearance': "Aparência",
+  'palette.groupApp': "Aplicativo",
+  'palette.newDesign': "Novo: {name}",
+  'palette.inspire': "Inspire-me",
+  'palette.toggleTheme': "Alternar claro / escuro",
+  'palette.accent': "Destaque: {name}",
+  'palette.rulers': "Mostrar ou ocultar réguas",
+  'palette.addText': "Adicionar texto",
+  'palette.addRect': "Adicionar retângulo",
+  'palette.addEllipse': "Adicionar círculo",
+  'palette.addLine': "Adicionar linha",
+  'palette.addPage': "Adicionar página",
+  'palette.duplicatePage': "Duplicar página",
+  'palette.goHome': "Voltar aos designs",
 };
 
 return { ptBR };
@@ -6627,6 +6882,39 @@ const hi = {
   'a11y.locked': "{name} (लॉक है)",
   'a11y.page': "पेज {n} / {total}",
   'a11y.skip': "कैनवास पर जाएँ",
+  'home.kicker': "मुफ़्त डिज़ाइन स्टूडियो",
+  'home.inspire': "प्रेरणा दो",
+  'home.pointPrivate': "डिफ़ॉल्ट रूप से निजी",
+  'home.pointFree': "मुफ़्त, कोई खाता नहीं",
+  'home.pointOwn': "आपका काम आपका है",
+  'appearance.accent': "एक्सेंट रंग",
+  'accent.indigo': "इंडिगो",
+  'accent.teal': "टील",
+  'accent.rose': "गुलाबी",
+  'accent.amber': "अंबर",
+  'accent.violet': "वायलेट",
+  'accent.forest': "फ़ॉरेस्ट",
+  'palette.title': "कमांड",
+  'palette.open': "कमांड",
+  'palette.search': "कमांड खोजें",
+  'palette.none': "कोई मेल खाता कमांड नहीं",
+  'palette.hint': "↑↓ से चलें · Enter से चलाएँ · Esc से बंद करें",
+  'palette.groupDesign': "डिज़ाइन",
+  'palette.groupView': "दृश्य",
+  'palette.groupAppearance': "रूप",
+  'palette.groupApp': "ऐप",
+  'palette.newDesign': "नया: {name}",
+  'palette.inspire': "प्रेरणा दो",
+  'palette.toggleTheme': "हल्का / गहरा बदलें",
+  'palette.accent': "एक्सेंट: {name}",
+  'palette.rulers': "रूलर दिखाएँ या छिपाएँ",
+  'palette.addText': "टेक्स्ट जोड़ें",
+  'palette.addRect': "आयत जोड़ें",
+  'palette.addEllipse': "वृत्त जोड़ें",
+  'palette.addLine': "रेखा जोड़ें",
+  'palette.addPage': "पेज जोड़ें",
+  'palette.duplicatePage': "पेज की प्रति बनाएँ",
+  'palette.goHome': "डिज़ाइन पर वापस जाएँ",
 };
 
 return { hi };
@@ -7630,6 +7918,39 @@ const ar = {
   'a11y.locked': "{name} (مقفل)",
   'a11y.page': "الصفحة {n} من {total}",
   'a11y.skip': "الانتقال إلى اللوحة",
+  'home.kicker': "استوديو تصميم مجاني",
+  'home.inspire': "ألهمني",
+  'home.pointPrivate': "خاص افتراضيًا",
+  'home.pointFree': "مجاني بلا حساب",
+  'home.pointOwn': "عملك ملكك",
+  'appearance.accent': "لون التمييز",
+  'accent.indigo': "نيلي",
+  'accent.teal': "أزرق مخضر",
+  'accent.rose': "وردي",
+  'accent.amber': "كهرماني",
+  'accent.violet': "بنفسجي",
+  'accent.forest': "غابي",
+  'palette.title': "الأوامر",
+  'palette.open': "الأوامر",
+  'palette.search': "ابحث في الأوامر",
+  'palette.none': "لا توجد أوامر مطابقة",
+  'palette.hint': "↑↓ للتنقل · Enter للتشغيل · Esc للإغلاق",
+  'palette.groupDesign': "التصميم",
+  'palette.groupView': "العرض",
+  'palette.groupAppearance': "المظهر",
+  'palette.groupApp': "التطبيق",
+  'palette.newDesign': "جديد: {name}",
+  'palette.inspire': "ألهمني",
+  'palette.toggleTheme': "تبديل الفاتح / الداكن",
+  'palette.accent': "التمييز: {name}",
+  'palette.rulers': "إظهار أو إخفاء المساطر",
+  'palette.addText': "إضافة نص",
+  'palette.addRect': "إضافة مستطيل",
+  'palette.addEllipse': "إضافة دائرة",
+  'palette.addLine': "إضافة خط",
+  'palette.addPage': "إضافة صفحة",
+  'palette.duplicatePage': "تكرار الصفحة",
+  'palette.goHome': "العودة إلى التصاميم",
 };
 
 return { ar };
@@ -8632,6 +8953,39 @@ const ja = {
   'a11y.locked': "{name}（ロック中）",
   'a11y.page': "ページ {n} / {total}",
   'a11y.skip': "キャンバスへ移動",
+  'home.kicker': "無料のデザインスタジオ",
+  'home.inspire': "インスピレーション",
+  'home.pointPrivate': "既定で非公開",
+  'home.pointFree': "無料・アカウント不要",
+  'home.pointOwn': "作品はあなたのもの",
+  'appearance.accent': "アクセントカラー",
+  'accent.indigo': "インディゴ",
+  'accent.teal': "ティール",
+  'accent.rose': "ローズ",
+  'accent.amber': "アンバー",
+  'accent.violet': "バイオレット",
+  'accent.forest': "フォレスト",
+  'palette.title': "コマンド",
+  'palette.open': "コマンド",
+  'palette.search': "コマンドを検索",
+  'palette.none': "一致するコマンドがありません",
+  'palette.hint': "↑↓ で移動 · Enter で実行 · Esc で閉じる",
+  'palette.groupDesign': "デザイン",
+  'palette.groupView': "表示",
+  'palette.groupAppearance': "外観",
+  'palette.groupApp': "アプリ",
+  'palette.newDesign': "新規: {name}",
+  'palette.inspire': "インスピレーション",
+  'palette.toggleTheme': "ライト / ダークを切り替え",
+  'palette.accent': "アクセント: {name}",
+  'palette.rulers': "定規の表示を切り替え",
+  'palette.addText': "テキストを追加",
+  'palette.addRect': "長方形を追加",
+  'palette.addEllipse': "円を追加",
+  'palette.addLine': "線を追加",
+  'palette.addPage': "ページを追加",
+  'palette.duplicatePage': "ページを複製",
+  'palette.goHome': "デザインに戻る",
 };
 
 return { ja };
@@ -9634,6 +9988,39 @@ const kn = {
   'a11y.locked': "{name} (ಲಾಕ್ ಆಗಿದೆ)",
   'a11y.page': "ಪುಟ {n} / {total}",
   'a11y.skip': "ಕ್ಯಾನ್ವಾಸ್‌ಗೆ ಹೋಗಿ",
+  'home.kicker': "ಉಚಿತ ಡಿಸೈನ್ ಸ್ಟುಡಿಯೋ",
+  'home.inspire': "ಸ್ಫೂರ್ತಿ ನೀಡಿ",
+  'home.pointPrivate': "ಡೀಫಾಲ್ಟ್ ಆಗಿ ಖಾಸಗಿ",
+  'home.pointFree': "ಉಚಿತ, ಖಾತೆ ಬೇಡ",
+  'home.pointOwn': "ನಿಮ್ಮ ಕೆಲಸ ನಿಮ್ಮದೇ",
+  'appearance.accent': "ಆಕ್ಸೆಂಟ್ ಬಣ್ಣ",
+  'accent.indigo': "ಇಂಡಿಗೊ",
+  'accent.teal': "ಟೀಲ್",
+  'accent.rose': "ಗುಲಾಬಿ",
+  'accent.amber': "ಆಂಬರ್",
+  'accent.violet': "ನೇರಳೆ",
+  'accent.forest': "ಅರಣ್ಯ",
+  'palette.title': "ಆದೇಶಗಳು",
+  'palette.open': "ಆದೇಶಗಳು",
+  'palette.search': "ಆದೇಶಗಳನ್ನು ಹುಡುಕಿ",
+  'palette.none': "ಹೊಂದುವ ಆದೇಶಗಳಿಲ್ಲ",
+  'palette.hint': "↑↓ ಚಲಿಸಲು · Enter ಚಲಾಯಿಸಲು · Esc ಮುಚ್ಚಲು",
+  'palette.groupDesign': "ವಿನ್ಯಾಸ",
+  'palette.groupView': "ವೀಕ್ಷಣೆ",
+  'palette.groupAppearance': "ರೂಪ",
+  'palette.groupApp': "ಆ್ಯಪ್",
+  'palette.newDesign': "ಹೊಸದು: {name}",
+  'palette.inspire': "ಸ್ಫೂರ್ತಿ ನೀಡಿ",
+  'palette.toggleTheme': "ತಿಳಿ / ಗಾಢ ಬದಲಿಸಿ",
+  'palette.accent': "ಆಕ್ಸೆಂಟ್: {name}",
+  'palette.rulers': "ಅಳತೆಗೋಲು ತೋರಿಸಿ ಅಥವಾ ಮರೆಮಾಡಿ",
+  'palette.addText': "ಪಠ್ಯ ಸೇರಿಸಿ",
+  'palette.addRect': "ಆಯತ ಸೇರಿಸಿ",
+  'palette.addEllipse': "ವೃತ್ತ ಸೇರಿಸಿ",
+  'palette.addLine': "ರೇಖೆ ಸೇರಿಸಿ",
+  'palette.addPage': "ಪುಟ ಸೇರಿಸಿ",
+  'palette.duplicatePage': "ಪುಟ ನಕಲಿಸಿ",
+  'palette.goHome': "ವಿನ್ಯಾಸಗಳಿಗೆ ಹಿಂತಿರುಗಿ",
 };
 
 return { kn };
@@ -9947,6 +10334,8 @@ const UI_ICONS = {
   search: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>',
   globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c-2.6 2.4-3.6 5.3-3.6 8.5s1 6.1 3.6 8.5M12 3.5c2.6 2.4 3.6 5.3 3.6 8.5s-1 6.1-3.6 8.5"/>',
   chart: '<path d="M4 20V4M4 20h16"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/>',
+  command: '<path d="M9 6.5A2.5 2.5 0 1 0 6.5 9H17a2.5 2.5 0 1 0-2.5-2.5v11a2.5 2.5 0 1 0 2.5-2.5H6.5A2.5 2.5 0 1 0 9 17.5z"/>',
+  sparkles: '<path d="M11 3.5l1.7 4.4 4.4 1.7-4.4 1.7L11 15.7l-1.7-4.4-4.4-1.7 4.4-1.7z"/><path d="M18.5 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
 };
 
 function icon(name, size = 20) {
@@ -18937,10 +19326,12 @@ function popoverOpen() {
   return !!openPopover;
 }
 
-document.addEventListener('pointerdown', (e) => {
-  // A popover's own button toggles it on click, so leave those clicks to it.
-  if (openPopover && !openPopover.contains(e.target) && !e.target.closest?.('.swatch-btn, .font-btn, .menu-btn')) closePopover();
-});
+if (typeof document !== 'undefined') {
+  document.addEventListener('pointerdown', (e) => {
+    // A popover's own button toggles it on click, so leave those clicks to it.
+    if (openPopover && !openPopover.contains(e.target) && !e.target.closest?.('.swatch-btn, .font-btn, .menu-btn, .accent-open')) closePopover();
+  });
+}
 
 /**
  * A color swatch button. Opening it shows a picker with hex input, this
@@ -19235,7 +19626,7 @@ function languagePicker({ testid, onChange }) {
   return sel;
 }
 
-return { PALETTES, closePopover, popoverOpen, colorButton, slider, numberField, selectField, segmented, toggle, section, fontPicker, GRADIENT_PRESETS, gradientEditor, menuButton, languagePicker };
+return { PALETTES, closePopover, showPopover, popoverOpen, colorButton, slider, numberField, selectField, segmented, toggle, section, fontPicker, GRADIENT_PRESETS, gradientEditor, menuButton, languagePicker };
 })();
 // src/app/online.js
 __m[41] = (() => {
@@ -33427,7 +33818,7 @@ const { saveProjectFile } = __m[81];
 const { h, dialog, toast } = __m[10];
 const { t } = __m[9];
 /** Where a link should point when Lienzo was opened from a file on disk. */
-const HOSTED = 'https://manoharys.github.io/paperwall/';
+const HOSTED = 'https://kevsam19.github.io/lienzo/';
 
 /** The Share dialog: the link to copy, or, for a design too big for one, a file instead. */
 function shareDialog(doc) {
@@ -33506,8 +33897,260 @@ async function offerSharedDesign(hash, { newDesign }) {
 
 return { shareDialog, offerSharedDesign };
 })();
-// src/app/ai-design.js
+// src/app/appearance.js
 __m[84] = (() => {
+// The app's accent colours: the studio's own palette, picked by the person and
+// kept with the theme. Every pair used for text meets WCAG AA in light and dark.
+
+const { h, iconButton } = __m[10];
+const { closePopover, showPopover } = __m[40];
+const { t } = __m[9];
+const ACCENTS = [
+  {
+    id: 'indigo', nameKey: 'accent.indigo', swatch: '#6366f1',
+    light: { strong: '#4338ca', hover: '#3730a3', vivid: '#4f46e5', soft: '#e7e9fc' },
+    dark: { strong: '#4338ca', hover: '#3730a3', link: '#a5b4fc', vivid: '#818cf8', soft: '#232a5c' },
+  },
+  {
+    id: 'teal', nameKey: 'accent.teal', swatch: '#14b8a6',
+    light: { strong: '#0f766e', hover: '#115e59', vivid: '#0d9488', soft: '#e4f7f4' },
+    dark: { strong: '#0f766e', hover: '#115e59', link: '#5eead4', vivid: '#2dd4bf', soft: '#0f3a38' },
+  },
+  {
+    id: 'rose', nameKey: 'accent.rose', swatch: '#f43f5e',
+    light: { strong: '#be123c', hover: '#9f1239', vivid: '#e11d48', soft: '#fde8ee' },
+    dark: { strong: '#be123c', hover: '#9f1239', link: '#fda4af', vivid: '#fb7185', soft: '#47182a' },
+  },
+  {
+    id: 'amber', nameKey: 'accent.amber', swatch: '#f59e0b',
+    light: { strong: '#b45309', hover: '#92400e', vivid: '#d97706', soft: '#fef5e4' },
+    dark: { strong: '#b45309', hover: '#92400e', link: '#fcd34d', vivid: '#fbbf24', soft: '#3d2a10' },
+  },
+  {
+    id: 'violet', nameKey: 'accent.violet', swatch: '#8b5cf6',
+    light: { strong: '#6d28d9', hover: '#5b21b6', vivid: '#7c3aed', soft: '#ede6fd' },
+    dark: { strong: '#6d28d9', hover: '#5b21b6', link: '#c4b5fd', vivid: '#a78bfa', soft: '#2e1f5e' },
+  },
+  {
+    id: 'forest', nameKey: 'accent.forest', swatch: '#22c55e',
+    light: { strong: '#15803d', hover: '#166534', vivid: '#16a34a', soft: '#eaf8ef' },
+    dark: { strong: '#15803d', hover: '#166534', link: '#86efac', vivid: '#4ade80', soft: '#12351f' },
+  },
+];
+
+const ACCENT_IDS = ACCENTS.map((a) => a.id);
+
+/** A known accent id, or indigo (the default). */
+function normalizeAccent(id) {
+  return ACCENT_IDS.includes(id) ? id : 'indigo';
+}
+
+/** The accent showing right now (read from the document, so it survives redraws). */
+function currentAccent() {
+  if (typeof document === 'undefined') return 'indigo';
+  return normalizeAccent(document.documentElement.dataset.accent);
+}
+
+/** Put an accent on the document; indigo is the default and carries no attribute. */
+function applyAccentTo(el, id) {
+  const clean = normalizeAccent(id);
+  if (clean === 'indigo') delete el.dataset.accent;
+  else el.dataset.accent = clean;
+  return clean;
+}
+
+/**
+ * The accent choices as a group of buttons. Picking one marks it pressed and
+ * calls onChange(id). `value` is the accent showing now.
+ */
+function accentSwatches({ value = currentAccent(), onChange, testid = 'accent', labels = true } = {}) {
+  const group = h('div', { class: `accent-options${labels ? ' labeled' : ''}`, role: 'group', 'aria-label': t('appearance.accent') });
+  for (const a of ACCENTS) {
+    const on = a.id === value;
+    const btn = h('button', {
+      type: 'button',
+      class: `accent-option${on ? ' on' : ''}`,
+      title: t(a.nameKey),
+      'aria-label': t(a.nameKey),
+      'aria-pressed': String(on),
+      'data-accent': a.id,
+      'data-testid': `${testid}-${a.id}`,
+      onClick: () => {
+        for (const b of group.querySelectorAll('.accent-option')) {
+          const pressed = b === btn;
+          b.classList.toggle('on', pressed);
+          b.setAttribute('aria-pressed', String(pressed));
+        }
+        onChange?.(a.id);
+      },
+    },
+    h('span', { class: 'accent-dot', 'aria-hidden': 'true', style: { '--swatch': a.swatch } }),
+    labels ? h('span', { class: 'accent-name' }, t(a.nameKey)) : null);
+    group.append(btn);
+  }
+  return group;
+}
+
+/** The header's accent button: opens a small popover with the six choices. */
+function accentButton({ onChange, testid = 'accent-btn' } = {}) {
+  const btn = iconButton('paint', t('appearance.accent'), () => {
+    // (Clicks on this button never count as "outside" the popover: see widgets.js.)
+    if (document.querySelector('.accent-pop')) return closePopover();
+    closePopover();
+    const pop = h('div', { class: 'popover accent-pop', 'data-for': 'accent', 'data-testid': 'accent-popover' },
+      h('p', { class: 'accent-title' }, t('appearance.accent')),
+      accentSwatches({
+        value: currentAccent(),
+        testid: 'accent-choice',
+        onChange: (id) => {
+          onChange?.(id);
+          closePopover();
+        },
+      }));
+    showPopover(pop, btn, { alignRight: true });
+    pop.querySelector('button')?.focus();
+  }, { class: 'icon-btn accent-open', 'data-testid': testid, 'aria-haspopup': 'true', 'aria-expanded': 'false' });
+  return btn;
+}
+
+return { ACCENTS, ACCENT_IDS, normalizeAccent, currentAccent, applyAccentTo, accentSwatches, accentButton };
+})();
+// src/app/commands.js
+__m[85] = (() => {
+// The command palette: every action in one searchable list (Ctrl/Cmd+K).
+// Filtering is a pure function so it can be tested without a browser.
+
+const { h, dialog, toast } = __m[10];
+const { t } = __m[9];
+function plain(s) {
+  return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+}
+
+/**
+ * Commands matching every word of `query`, in a sensible order: exact and
+ * prefix matches on the label first, then word starts, then words in the
+ * label, then matches only in the group or keywords. An empty query keeps
+ * the original order.
+ */
+function filterCommands(commands, query) {
+  const list = (commands || []).filter((c) => c && c.label && typeof c.run === 'function');
+  const q = plain(query);
+  if (!q) return list.slice();
+  const words = q.split(/\s+/).filter(Boolean);
+  return list
+    .map((c, i) => {
+      const label = plain(c.label);
+      const hay = plain([c.label, c.group, ...(c.keywords || [])].join(' '));
+      if (!words.every((w) => hay.includes(w))) return null;
+      let score = 5;
+      if (label === q) score = 100;
+      else if (label.startsWith(q)) score = 60;
+      else if (label.split(/\s+/).some((w) => w.startsWith(q))) score = 40;
+      else if (label.includes(q)) score = 20;
+      return { c, i, score };
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.score - a.score || a.i - b.i)
+    .map((x) => x.c);
+}
+
+/** Open the palette with `commands` ([{ id, label, group, hint?, keywords?, run }]). */
+function openCommandPalette(commands) {
+  const body = h('div', { class: 'stack cmd-palette' });
+  const search = h('input', {
+    type: 'search',
+    class: 'cmd-search',
+    placeholder: t('palette.search'),
+    'aria-label': t('palette.search'),
+    autocomplete: 'off',
+    spellcheck: 'false',
+    'data-testid': 'palette-search',
+  });
+  const list = h('div', { class: 'cmd-list', role: 'listbox', 'aria-label': t('palette.title'), 'data-testid': 'palette-list' });
+  const hint = h('p', { class: 'hint cmd-hint' }, t('palette.hint'));
+  let shown = [];
+  let active = 0;
+  const { close } = dialog(t('palette.title'), body, { testid: 'command-palette' });
+
+  const draw = () => {
+    shown = filterCommands(commands, search.value);
+    if (active >= shown.length) active = Math.max(0, shown.length - 1);
+    list.replaceChildren();
+    if (!shown.length) {
+      list.append(h('p', { class: 'empty-note' }, t('palette.none')));
+      return;
+    }
+    shown.forEach((c, i) => {
+      const item = h('button', {
+        type: 'button',
+        class: `cmd-item${i === active ? ' on' : ''}`,
+        role: 'option',
+        'aria-selected': String(i === active),
+        'data-testid': `cmd-${c.id}`,
+        onClick: () => run(c),
+      },
+      h('span', { class: 'cmd-label' }, c.label),
+      h('span', { class: 'cmd-meta' }, c.hint || c.group || ''));
+      list.append(item);
+    });
+    list.querySelector('.on')?.scrollIntoView({ block: 'nearest' });
+  };
+
+  const run = (c) => {
+    close();
+    try {
+      c.run();
+    } catch (e) {
+      toast(String(e?.message || e), 'error');
+    }
+  };
+
+  const move = (step) => {
+    if (!shown.length) return;
+    active = (active + step + shown.length) % shown.length;
+    const items = [...list.querySelectorAll('.cmd-item')];
+    items.forEach((el, i) => {
+      el.classList.toggle('on', i === active);
+      el.setAttribute('aria-selected', String(i === active));
+    });
+    items[active]?.scrollIntoView({ block: 'nearest' });
+  };
+
+  search.addEventListener('input', () => {
+    active = 0;
+    draw();
+  });
+  search.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      move(1);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      move(-1);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      active = 0;
+      draw();
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      active = Math.max(0, shown.length - 1);
+      draw();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (shown[active]) run(shown[active]);
+    }
+  });
+
+  body.append(search, list, hint);
+  draw();
+  search.focus();
+  return { close, search, list };
+}
+
+return { filterCommands, openCommandPalette };
+})();
+// src/app/ai-design.js
+__m[86] = (() => {
 // AI design (an online extra): describe a design in a sentence, pick a size,
 // and get a new, fully editable design (or three to pick from). The model
 // answers in a small schema (see src/model/ai.js), never the design format.
@@ -33622,26 +34265,42 @@ function aiDesignBlock({ newDesign }) {
 return { aiDesignBlock };
 })();
 // src/app/home.js
-__m[85] = (() => {
+__m[87] = (() => {
 // The home screen: start a design, pick a template, see your designs.
 
 const { h, icon, iconButton, clear, toast, pickFile, dialog, forget, download } = __m[10];
 const { PRESETS, DOC_STYLES, createDesign, createDesignFromPreset, toPx, uid, clone } = __m[16];
 const { templateBrowser } = __m[60];
 const { readyTemplate } = __m[58];
+const { TEMPLATES } = __m[56];
+const { accentButton, ACCENTS } = __m[84];
+const { openCommandPalette } = __m[85];
 const store = __m[35];
 const { readDesignFile } = __m[81];
 const { BACKUP_KIND, BACKUP_VERSION, backupFileName, planRestore } = __m[66];
 const { keptAssets } = __m[16];
-const { aiDesignBlock } = __m[84];
+const { aiDesignBlock } = __m[86];
 const { openOnlineSettings } = __m[44];
 const { isOn } = __m[41];
 const { languagePicker } = __m[40];
 const { t, tn, formatAgo } = __m[9];
 const { presetName, presetSize, sizeLabel } = __m[39];
-function renderHome(root, { openDesign, newDesign, toggleTheme, changeLanguage, installPrompt }) {
+function renderHome(root, { openDesign, newDesign, toggleTheme, changeAccent, changeLanguage, installPrompt }) {
   forget(root);
   clear(root);
+  let inspiring = false;
+  const inspire = async () => {
+    if (inspiring || !TEMPLATES.length) return;
+    inspiring = true;
+    try {
+      const tpl = TEMPLATES[Math.floor(Math.random() * TEMPLATES.length)];
+      const doc = await readyTemplate(tpl);
+      doc.name = tpl.name;
+      newDesign(doc, { fit: true });
+    } finally {
+      inspiring = false;
+    }
+  };
   const designsGrid = h('div', { class: 'design-grid', 'data-testid': 'my-designs' });
   const templates = templateBrowser({
     state: { query: '', category: 'All', format: 'All', shown: 30 },
@@ -33761,10 +34420,23 @@ function renderHome(root, { openDesign, newDesign, toggleTheme, changeLanguage, 
 
   const install = installPrompt() ? h('button', { type: 'button', class: 'btn', 'data-testid': 'install', onClick: () => installPrompt()?.prompt() }, icon('download'), t('home.install')) : null;
 
+  const homeCommands = () => {
+    const add = (id, label, group, run, extra = {}) => ({ id, label, group: t(group), run, ...extra });
+    return [
+      ...PRESETS.map((p) => add(`preset-${p.id}`, t('palette.newDesign', { name: presetName(p) }), 'palette.groupDesign', () => newBlank(p), { keywords: ['preset', p.id] })),
+      add('inspire', t('palette.inspire'), 'palette.groupDesign', inspire, { keywords: ['random', 'template', 'plantilla'] }),
+      add('toggle-theme', t('palette.toggleTheme'), 'palette.groupAppearance', () => toggleTheme()),
+      ...ACCENTS.map((a) => add(`accent-${a.id}`, t('palette.accent', { name: t(a.nameKey) }), 'palette.groupAppearance', () => changeAccent?.(a.id), { keywords: ['accent', 'color', a.id] })),
+      add('online', t('menu.online'), 'palette.groupApp', () => openOnlineSettings()),
+    ];
+  };
+  const openHomePalette = () => openCommandPalette(homeCommands());
+
   root.append(
     h('header', { class: 'home-top' },
       h('a', { class: 'brand', href: '#/' }, h('span', { class: 'logo', 'aria-hidden': 'true' }), 'Lienzo'),
       h('div', { class: 'home-actions' },
+        h('button', { type: 'button', class: 'btn palette-open', 'data-testid': 'palette-open', onClick: openHomePalette }, icon('command'), h('span', null, t('palette.open'))),
         h('button', { type: 'button', class: 'btn', 'data-testid': 'open-file', onClick: async () => {
           const [file] = await pickFile('.json,.lienzo,application/json');
           if (!file) return;
@@ -33783,11 +34455,33 @@ function renderHome(root, { openDesign, newDesign, toggleTheme, changeLanguage, 
         install,
         h('label', { class: 'lang-pick' }, icon('globe', 18), languagePicker({ testid: 'language-select', onChange: changeLanguage })),
         h('button', { type: 'button', class: 'btn', 'data-testid': 'home-online', onClick: () => openOnlineSettings() }, t('home.online')),
+        accentButton({ onChange: (id) => changeAccent?.(id), testid: 'accent-btn' }),
         iconButton('moon', t('common.darkMode'), toggleTheme, { 'data-testid': 'theme-toggle' }))),
     h('main', { class: 'home' },
       h('section', { class: 'hero' },
-        h('h1', null, t('home.heroA'), h('br'), h('em', null, t('home.heroB'))),
-        h('p', { class: 'lead' }, t('home.lead'))),
+        h('div', { class: 'hero-copy' },
+          h('p', { class: 'hero-kicker' }, icon('sparkles', 16), t('home.kicker')),
+          h('h1', null, t('home.heroA'), h('br'), h('em', null, t('home.heroB'))),
+          h('p', { class: 'lead' }, t('home.lead')),
+          h('div', { class: 'hero-cta' },
+            h('button', { type: 'button', class: 'btn primary big', 'data-testid': 'hero-create', onClick: () => {
+              root.querySelector('.preset-grid')?.scrollIntoView({ block: 'center' });
+              root.querySelector('[data-testid="preset-square"]')?.focus({ preventScroll: true });
+            } }, icon('plus'), t('home.create')),
+            h('button', { type: 'button', class: 'btn big', 'data-testid': 'inspire', onClick: () => inspire() }, icon('sparkles'), t('home.inspire'))),
+          h('ul', { class: 'hero-points' },
+            h('li', null, icon('lock', 15), t('home.pointPrivate')),
+            h('li', null, icon('sparkles', 15), t('home.pointFree')),
+            h('li', null, icon('save', 15), t('home.pointOwn')))),
+        h('div', { class: 'hero-art', 'aria-hidden': 'true' },
+          h('div', { class: 'art-board art-board-a' },
+            h('span', { class: 'art-sun' }), h('span', { class: 'art-arch' }),
+            h('span', { class: 'art-bar art-bar-a' }), h('span', { class: 'art-bar art-bar-b' })),
+          h('div', { class: 'art-board art-board-b' },
+            h('span', { class: 'art-dot' }), h('span', { class: 'art-ripple' }), h('span', { class: 'art-bar art-bar-c' })),
+          h('div', { class: 'art-palette' },
+            h('span', { style: { '--c': '#4338ca' } }), h('span', { style: { '--c': '#14b8a6' } }),
+            h('span', { style: { '--c': '#fb7185' } }), h('span', { style: { '--c': '#f59e0b' } })))),
       h('section', { class: 'block' },
         h('h2', null, t('home.create')),
         h('div', { class: 'preset-grid', 'data-testid': 'presets' }, PRESETS.map((p) => h('button', { type: 'button', class: 'preset', 'data-testid': `preset-${p.id}`, onClick: () => newBlank(p) },
@@ -33809,6 +34503,7 @@ function renderHome(root, { openDesign, newDesign, toggleTheme, changeLanguage, 
       h('p', null, ...tn('home.footer', { code: h('a', { href: 'https://github.com/manoharys/paperwall', rel: 'noopener', target: '_blank' }, t('home.code')) }))));
 
   fillDesigns();
+  return { openPalette: openHomePalette };
 }
 
 function customSizeForm(onCreate) {
@@ -33853,7 +34548,7 @@ function confirmDelete(row, after) {
 return { renderHome };
 })();
 // src/model/find.js
-__m[86] = (() => {
+__m[88] = (() => {
 // Find and replace across every page: text boxes (also inside groups),
 // table cells and chart labels.
 
@@ -34018,13 +34713,13 @@ function replaceText(doc, query, replacement, opts = {}) {
 return { countMatches, findText, replaceText, wordMatcher };
 })();
 // src/app/find.js
-__m[87] = (() => {
+__m[89] = (() => {
 // The Find and replace dialog: search every page, jump to each place, and
 // replace one at a time or all at once (one undo step).
 
 const { h, dialog, toast } = __m[10];
 const { toggle } = __m[40];
-const { findText, replaceText, countMatches } = __m[86];
+const { findText, replaceText, countMatches } = __m[88];
 const { t } = __m[9];
 function findDialog(editor) {
   const opts = { matchCase: false, wholeWord: false };
@@ -34117,7 +34812,7 @@ function findDialog(editor) {
 return { findDialog };
 })();
 // src/app/history.js
-__m[88] = (() => {
+__m[90] = (() => {
 // Version history: copies of this design kept on this device while you work.
 
 const { h, dialog, clear, toast, lazily, forget } = __m[10];
@@ -34201,7 +34896,7 @@ function historyDialog(editor) {
 return { historyDialog };
 })();
 // src/app/main.js
-__m[89] = (() => {
+__m[91] = (() => {
 // Lienzo: boot, routing between the home screen and the editor, and the
 // editor's top bar.
 
@@ -34214,14 +34909,16 @@ const { PageStrip, present, presenterView } = __m[61];
 const { bindShortcuts, cheatSheet } = __m[62];
 const { exportDialog, saveProjectFile, thumbnail, api: exportApi } = __m[81];
 const { shareDialog, offerSharedDesign } = __m[83];
-const { renderHome } = __m[85];
+const { renderHome } = __m[87];
 const { loadFonts, registerDesignFonts, ensureDesignFonts, clearMeasureCache } = __m[32];
 const store = __m[35];
 const { validateDesign, versionSnapshot, clone } = __m[16];
 const { fontsUsed } = __m[31];
 const { menuButton, toggle, segmented, closePopover, languagePicker } = __m[40];
-const { findDialog } = __m[87];
-const { historyDialog } = __m[88];
+const { ACCENTS, applyAccentTo, accentSwatches, currentAccent, normalizeAccent } = __m[84];
+const { openCommandPalette } = __m[85];
+const { findDialog } = __m[89];
+const { historyDialog } = __m[90];
 const { openOnlineSettings } = __m[44];
 const { api: cutoutApi, forgetCuts } = __m[52];
 const { withSmallPictures, VideoFrames } = __m[33];
@@ -34230,6 +34927,8 @@ const { t, setLanguage, pickLanguage } = __m[9];
 const root = document.getElementById('app');
 let current = null; // { editor, unbind }
 let deferredInstall = null;
+let paletteOpen = null; // opens the command palette for the screen showing now
+let editorCommands = null; // builds the editor's commands (while an editor is open)
 
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
@@ -34263,6 +34962,29 @@ async function toggleTheme() {
   document.documentElement.dataset.theme = next;
   quickTheme(next);
   await store.setSetting('theme', next);
+}
+
+// ---------- accent ----------
+
+function quickAccent(value) {
+  try {
+    if (value === undefined) return localStorage.getItem('lienzo-accent');
+    localStorage.setItem('lienzo-accent', value);
+  } catch {
+    /* storage can be blocked; IndexedDB still has it */
+  }
+  return null;
+}
+
+async function applyAccent() {
+  const accent = normalizeAccent(quickAccent() || (await store.getSetting('accent', null).catch(() => null)));
+  applyAccentTo(document.documentElement, accent);
+}
+
+async function changeAccent(id) {
+  const accent = applyAccentTo(document.documentElement, id);
+  quickAccent(accent);
+  await store.setSetting('accent', accent).catch(() => null);
 }
 
 // ---------- language ----------
@@ -34330,6 +35052,8 @@ async function closeEditor() {
   if (!current) return;
   const { editor, unbind } = current;
   current = null;
+  paletteOpen = null;
+  editorCommands = null;
   // A drag still going (leaving by a key or the back button) ends as if let go.
   editor.endDrag?.();
   editor.closed = true;
@@ -34351,13 +35075,15 @@ async function showHome(run) {
   if (stale(run)) return;
   forgetBlobUrls();
   document.title = t('app.title');
-  renderHome(root, {
+  const home = renderHome(root, {
     openDesign: (id) => (location.hash = `#/d/${id}`),
     newDesign: startDesign,
     toggleTheme,
+    changeAccent,
     changeLanguage: (code) => changeLanguage(code, { focus: 'language-select' }),
     installPrompt: () => deferredInstall,
   });
+  paletteOpen = home?.openPalette || null;
 }
 
 let pendingFit = false;
@@ -34437,6 +35163,10 @@ function firstLook(doc) {
  */
 function drawEditor(editor, view = null) {
   const canvas = new Canvas(editor);
+  const buildCommands = () => editorCommandList(editor, canvas);
+  const openPal = () => openCommandPalette(buildCommands());
+  editorCommands = buildCommands;
+  paletteOpen = openPal;
   const inspector = new Inspector(editor, canvas, { onResizeDesign: () => resizeDialog(editor), onPlay: (how) => present(editor, canvas, { autoplay: true, ...how }) });
   const insert = new InsertPanel(editor);
   const strip = new PageStrip(editor, canvas);
@@ -34463,6 +35193,7 @@ function drawEditor(editor, view = null) {
       iconButton('speaker', t('top.presenterView'), () => presenterView(editor, canvas), { 'data-testid': 'presenter-view-btn' }),
       iconButton('save', t('top.saveFile'), () => saveProjectFile(editor.doc), { 'data-testid': 'save-file' }),
       iconButton('link', t('top.share'), () => shareDialog(editor.doc), { 'data-testid': 'share-btn' }),
+      iconButton('command', t('palette.open'), openPal, { 'data-testid': 'palette-btn' }),
       iconButton('search', t('top.find'), () => findDialog(editor), { 'data-testid': 'find-btn' }),
       iconButton('history', t('top.history'), () => historyDialog(editor), { 'data-testid': 'history-btn' }),
       menuButton({ iconName: 'ruler', label: t('top.view'), testid: 'view', content: () => viewMenu(editor) }),
@@ -34543,6 +35274,8 @@ function drawEditor(editor, view = null) {
     offSay();
     for (const part of [canvas, inspector, insert, strip]) part.destroy();
     window.removeEventListener('resize', onResize);
+    if (paletteOpen === openPal) paletteOpen = null;
+    if (editorCommands === buildCommands) editorCommands = null;
   };
   unbind.view = () => ({
     left: canvas.el.scrollLeft,
@@ -34556,6 +35289,14 @@ function drawEditor(editor, view = null) {
 }
 
 window.addEventListener('hashchange', route);
+// Ctrl+K (Cmd+K on a Mac) opens the command palette for the screen showing now.
+window.addEventListener('keydown', (e) => {
+  if (!(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey) return;
+  if (e.key.toLowerCase() !== 'k') return;
+  if (!paletteOpen || document.querySelector('.backdrop')) return;
+  e.preventDefault();
+  paletteOpen();
+});
 window.addEventListener('lienzo:storage-outdated', () => toast(t('storage.outdated'), 'error'));
 window.addEventListener('lienzo:storage-blocked', () => toast(t('storage.blocked'), 'error'));
 window.addEventListener('beforeunload', () => current?.editor.flush());
@@ -34602,6 +35343,7 @@ async function boot() {
   liveRegions();
   try {
     await applyTheme();
+    await applyAccent();
     await applyLanguage();
     // The interface font is worth a short wait, not a long one: on a slow
     // connection the home screen opens in a fallback font and swaps when it lands.
@@ -34639,6 +35381,31 @@ function cacheFontsForOffline() {
 
 boot();
 
+/** The editor's commands, for the command palette. */
+function editorCommandList(editor, canvas) {
+  const add = (id, label, group, run, extra = {}) => ({ id, label, group: t(group), run, ...extra });
+  return [
+    add('download', t('common.download'), 'palette.groupDesign', () => exportDialog(editor), { hint: t('shortcut.download') }),
+    add('save-file', t('top.saveFile'), 'palette.groupDesign', () => saveProjectFile(editor.doc)),
+    add('share', t('top.share'), 'palette.groupDesign', () => shareDialog(editor.doc)),
+    add('present', t('top.present'), 'palette.groupView', () => present(editor, canvas)),
+    add('play', t('top.play'), 'palette.groupView', () => present(editor, canvas, { autoplay: true })),
+    add('find', t('top.find'), 'palette.groupView', () => findDialog(editor)),
+    add('history', t('top.history'), 'palette.groupView', () => historyDialog(editor)),
+    add('rulers', t('palette.rulers'), 'palette.groupView', () => editor.setView({ rulers: !editor.view.rulers })),
+    add('add-text', t('palette.addText'), 'palette.groupDesign', () => editor.addText('body')),
+    add('add-rect', t('palette.addRect'), 'palette.groupDesign', () => editor.addShape('rect')),
+    add('add-ellipse', t('palette.addEllipse'), 'palette.groupDesign', () => editor.addShape('ellipse')),
+    add('add-line', t('palette.addLine'), 'palette.groupDesign', () => editor.addLine()),
+    add('add-page', t('palette.addPage'), 'palette.groupDesign', () => editor.addPage()),
+    add('dup-page', t('palette.duplicatePage'), 'palette.groupDesign', () => editor.duplicatePage()),
+    add('toggle-theme', t('palette.toggleTheme'), 'palette.groupAppearance', () => toggleTheme()),
+    add('shortcuts', t('top.shortcuts'), 'palette.groupApp', () => cheatSheet()),
+    add('go-home', t('palette.goHome'), 'palette.groupApp', () => (location.hash = '#/')),
+    ...ACCENTS.map((a) => add(`accent-${a.id}`, t('palette.accent', { name: t(a.nameKey) }), 'palette.groupAppearance', () => changeAccent(a.id), { keywords: ['accent', 'color', a.id] })),
+  ];
+}
+
 /** The top bar's More menu: settings that aren't about this design. */
 function mainMenu() {
   const item = (label, testid, run) => h('button', { type: 'button', class: 'btn small wide', 'data-testid': testid, onClick: () => {
@@ -34646,6 +35413,9 @@ function mainMenu() {
     run();
   } }, label);
   return h('div', { class: 'stack' },
+    item(t('palette.open'), 'menu-palette', () => editorCommands && openCommandPalette(editorCommands())),
+    h('div', { class: 'field accent-field' }, h('span', null, t('appearance.accent')),
+      accentSwatches({ value: currentAccent(), onChange: (id) => changeAccent(id), testid: 'menu-accent' })),
     item(t('menu.online'), 'menu-online', () => openOnlineSettings()),
     h('label', { class: 'field' }, h('span', null, t('common.language')),
       languagePicker({ testid: 'menu-language', onChange: (code) => changeLanguage(code, { focus: 'main' }) })));

@@ -1,0 +1,52 @@
+# Comprobaciones de Lienzo (tools/verify.mjs)
+# fecha: 2026-12-28T10:53:06.165Z
+# resultado: 18/18 comprobaciones OK
+
+PASS LIC-01 — Aviso MIT original y atribución a Paperwall en LICENSE, CREDITS y HTML
+      LICENSE+CREDITS+web/{LICENSE,CREDITS.md}+banner en index/lienzo
+PASS LIC-02 — Licencias de fuentes e iconos presentes en el repo y en web/
+      92 licencias de fuentes + Lucide ISC en repo y web/
+PASS BLD-01 — Salida web/ completa: hosted, un-archivo, sw, manifest, iconos, fuentes, licencias
+      11 obligatorios + 152 woff2; manifest Lienzo
+PASS BLD-02 — web/ generado desde src/ por scripts/build.mjs (92 módulos, sin restos de v2)
+      92 módulos; 2202 KB index.html; 6.58 MB lienzo.html
+PASS BND-01 — index.html: CSP con hashes SHA-256 válidos, sin /src/, scripts parseables
+      CSP con 2 hashes verificados; sintaxis JS válida
+PASS BND-02 — lienzo.html autocontenido: 152 fuentes embebidas (92 familias) y sin LIENZO_FONTS externo
+      152 woff2 embebidos; 6.28 MB; sintaxis válida
+PASS SITE-01 — URL absoluta de vista previa (og:url/og:image) y configurable por LIENZO_SITE_URL
+      og:url=https://example.invalid/lienzo/, og:image=https://example.invalid/lienzo/og.png
+PASS BRD-01 — Marca Lienzo en título, boot, manifest, SW y textos; atribución conservada
+      Paperwall solo en banner + 2 URL de atribución; CACHE=lienzo-0.9.0
+PASS BRD-02 — Textos de interfaz en 9 idiomas con Lienzo y sin Paperwall en src/
+      9 idiomas: ar, de, en, es, fr, hi, ja, kn, pt-BR; 0 Paperwall en src/
+PASS PRT-01 — Matriz de funciones conservada: 185 funciones en 17 áreas, todas con prueba E2E
+      17 áreas, 185 funciones, 185 con id en test/e2e
+PASS PRT-02 — Suite E2E conservada: 17 archivos .test.js de navegador (no se ejecutó aquí)
+      17 archivos, 222 declaraciones test() (requieren Chromium: NO ejecutadas)
+PASS V4-01 — Identidad v4 Studio indigo: icono propio, paleta fría, arranque animado, PWA y Android
+      icon.svg + 192/512 RGBA + og 1200x630 + manifest + boot animado + Android (#1B1A4B/#2DD4BF/#FB7185)
+PASS V4-02 — Funciones nuevas v4: 6 acentos persistentes, paleta Ctrl/Cmd+K e Inspírame con pruebas
+      6 acentos + paleta de comandos (Ctrl/Cmd+K) + Inspírame + 9 idiomas + 2 archivos de prueba
+PASS WEB-01 — SW precachea index/manifest/iconos y 152 fuentes existentes; FILES existen
+      FILES=5 ok; FONTS=152 ok
+PASS WEB-02 — Servidor estático sirve index, lienzo.html, fuentes y manifest
+      http://127.0.0.1:46007 → 200 en /, /lienzo.html, /fonts/inter-400.woff2, /manifest.webmanifest
+PASS CI-01 — Flujos: CI ejecuta unit+E2E con Chromium; Pages compila y publica web; APK usa gradle -p lienzo
+      ci-lienzo.yml + deploy-lienzo-pages.yml + build-lienzo-apk.yml revisados
+PASS AND-01 — APK: syncWeb copia web/, MainActivity carga assets/www y el bundle usa LienzoAndroid.saveBase64
+      syncWeb → assets/www; MainActivity.saveBase64 presente; puente en ui.js y bundle
+PASS MOD-01 — Documentación de entrega coherente: docs, evidencias review/3 y review/4 y RUN-LEDGER con iteraciones 3 y 4
+      22 archivos de entrega/evidencia; RUN-LEDGER entries 4-5 y 9-10; doble revisión v3/v4 referenciada
+
+## SHA-256 de artefactos clave
+c7ac1ba56343c5272c1126d89adf8970c84b252e67c57c6fcde25f0da19d942d  web/index.html
+9f9afe0c9ed6fdb7d467c53e1db032c829f551846a2664a831eaa7a936a3d56f  web/lienzo.html
+ddbf2a567ba9dd20749d26cc01972225f2401e44d4bf575e8d93aaa6620cc4a9  web/sw.js
+b817c624a4c7b7d57ef83e23ee6b417eb2ebceef636174151e86631e569d21ac  web/manifest.webmanifest
+ce29a62030ea871e47835ba5426b25acb1976229fb4ad5d2a5343a9bc3a5f8f2  web/LICENSE
+be0974cc3ac904e321136cf86b02137bdeb00b1ae7b4c9b5152dbf3bf37259a4  src/app/main.js
+6db95a665fef4ba9eb8016b49a0c9e6c72ef07ff0b3e5267432b45df3690ae0e  scripts/build.mjs
+56b249649d33775299b2fde5ac103593f27ffd9b3a94bc2552d0e19ba99b8cda  features.json
+ce29a62030ea871e47835ba5426b25acb1976229fb4ad5d2a5343a9bc3a5f8f2  LICENSE
+ab0062e4efacdd2d76dabb07fb68649a8a6f6323545ca5b59c8a3eb168866001  CREDITS.md

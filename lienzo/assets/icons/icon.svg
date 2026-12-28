@@ -1,9 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#f25c2a"/>
-  <rect x="241" y="262" width="30" height="150" rx="15" fill="#16161d"/>
-  <g transform="rotate(-6 256 200)">
-    <rect x="116" y="110" width="280" height="180" rx="30" fill="#ffffff"/>
-    <rect x="164" y="168" width="150" height="26" rx="13" fill="#f25c2a"/>
-    <rect x="164" y="214" width="96" height="22" rx="11" fill="#16161d"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Lienzo">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1a4b"/>
+      <stop offset="1" stop-color="#2f2a7a"/>
+    </linearGradient>
+    <linearGradient id="stroke" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2dd4bf"/>
+      <stop offset="1" stop-color="#5eead4"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.8" cy="0.15" r="0.7">
+      <stop offset="0" stop-color="#818cf8" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#818cf8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#tile)"/>
+  <rect width="512" height="512" rx="112" fill="url(#glow)"/>
+  <rect x="38" y="38" width="436" height="436" rx="92" fill="none" stroke="#ffffff" stroke-opacity="0.1" stroke-width="4"/>
+  <path d="M156 126V322A46 46 0 0 0 202 368H336" fill="none" stroke="url(#stroke)" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="342" cy="154" r="42" fill="#fb7185"/>
+  <circle cx="342" cy="272" r="21" fill="#818cf8"/>
 </svg>

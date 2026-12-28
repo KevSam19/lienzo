@@ -11,7 +11,7 @@ import { h, dialog, toast } from './ui.js';
 import { t } from './i18n.js';
 
 /** Where a link should point when Lienzo was opened from a file on disk. */
-const HOSTED = 'https://manoharys.github.io/paperwall/';
+const HOSTED = 'https://kevsam19.github.io/lienzo/';
 
 /** The Share dialog: the link to copy, or, for a design too big for one, a file instead. */
 export function shareDialog(doc) {

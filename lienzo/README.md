@@ -5,16 +5,24 @@ pósteres, redes, invitaciones, presentaciones, documentos y pizarras. Hecho com
 HTML/CSS/JS sin dependencias, con un envoltorio Android mínimo (WebView) y publicación por
 GitHub Pages.
 
-> **Estado (iteración 3, 2026-12-28):** reconstruido sobre la **base MIT autorizada de
-> Paperwall 0.8.1** (paridad funcional total, marca Lienzo y atribución conservada),
-> publicado en <https://kevsam19.github.io/lienzo/> y <https://github.com/KevSam19/lienzo>.
-> Las **244 pruebas unitarias** pasan (3 omitidas por falta de `ffmpeg`) y la suite
-> **E2E de 222 pruebas pasa en Chromium real** en GitHub Actions (`Lienzo tests`), igual que
-> la compilación del APK y la publicación de Pages. Detalles en `PARITY.md`,
-> `review/3/` (incluido `github-publish.txt`) y `RUN-LEDGER.md`.
+> **Estado (iteración 4, 2026-12-28):** Lienzo **0.9.0**, identidad visual propia
+> **«Studio indigo»** con icono nuevo, acentos seleccionables, paleta de comandos
+> (`Ctrl/Cmd+K`) e «Inspírame». Sigue siendo el **derivado MIT autorizado de Paperwall
+> 0.8.1** con las 185 funciones de paridad y la atribución conservada. En el teléfono pasan
+> **254 pruebas unitarias** (3 omitidas por falta de `ffmpeg`, 257 en 16 archivos); la suite
+> **E2E de 222 pruebas** y la compilación del APK quedan pendientes de CI al publicar v4.
+> La v3 (iteración 3) quedó publicada en <https://kevsam19.github.io/lienzo/> y
+> <https://github.com/KevSam19/lienzo> con CI en verde. Detalles en `PARITY.md`,
+> `review/4/`, `review/3/github-publish.txt` y `RUN-LEDGER.md`.
 
 ## Qué incluye
 
+- **Novedades v4 (0.9.0)**: identidad **Studio indigo** (paleta fría índigo/turquesa/coral,
+  pantalla de arranque con la L animada e **icono propio** en web, PWA y Android); selector
+  de **6 colores de acento** (índigo, turquesa, rosa, ámbar, violeta y bosque) persistente y
+  con contraste AA; **paleta de comandos** con `Ctrl/Cmd+K` para portada y editor;
+  **«Inspírame»** abre una plantilla al azar; portada nueva con tarjeta de presentación y
+  arte decorativo; 33 claves nuevas traducidas a los 9 idiomas.
 - **Inicio**: 16 tamaños listos (redes, presentación, impresión, logo), **397 plantillas**
   originales en 44 categorías con búsqueda y filtros, diseños guardados con miniaturas,
   importar/abrir archivos, copia de todos los diseños, tema claro/oscuro e interfaz en
@@ -41,8 +49,9 @@ GitHub Pages.
 
 Lienzo es un derivado autorizado de **Paperwall** (MIT, © 2026 Manohar,
 https://github.com/manoharys/paperwall). El nombre visible, el empaquetado `web/`, el aviso
-de atribución en el HTML y el puente de guardado Android son cambios de Lienzo; las
-funciones, el formato y el diseño visual no se alteraron. Ver **`CREDITS.md`** y
+de atribución en el HTML y el puente de guardado Android son cambios de Lienzo desde v3;
+en v4 se añadieron identidad visual propia, icono nuevo, acentos, paleta de comandos e
+«Inspírame» sin retirar ninguna de las 185 funciones de paridad. Ver **`CREDITS.md`** y
 **`LICENSE`**.
 
 - Código: MIT (se conserva el aviso de copyright original).
@@ -78,7 +87,7 @@ dependencias de ejecución.
 
 ```bash
 cd lienzo
-npm test            # 247 pruebas unitarias: 244 pasan, 3 omitidas (node --test)
+npm test            # 257 pruebas unitarias: 254 pasan, 3 omitidas (node --test)
 npm run build       # compila src/ + assets/ -> web/ (index.html y lienzo.html)
 npm run dev         # servidor local en http://127.0.0.1:5173
 npm run test:e2e    # compila y ejecuta las pruebas de navegador (requiere Chromium)
@@ -98,13 +107,13 @@ lienzo/
   src/templates/  397 plantillas generadas por código (CC0)
   assets/         92 familias de fuentes (152 woff2 + licencias), iconos, og.png
   scripts/        build.mjs (empaqueta a web/), serve.mjs, scoreboard.mjs, demo
-  test/unit/      14 archivos, 247 pruebas (244 pasan, 3 omitidas; node:test)
+  test/unit/      16 archivos, 257 pruebas (254 pasan, 3 omitidas; node:test)
   test/e2e/       17 archivos .test.js + 2 auxiliares (Playwright)
   web/            SALIDA COMPILADA: index.html, lienzo.html, fonts/, icons/, sw.js,
                   manifest.webmanifest, og.png, LICENSE, CREDITS.md
   app/            envoltorio Android (WebView + puente saveBase64)
-  review/         revisiones por iteración; review/3 = esta iteración
-  tools/          comprobaciones estáticas
+  review/         revisiones por iteración; review/4 = esta iteración (review/3 = v3)
+  tools/          comprobaciones estáticas y make-icons.mjs (rasteriza los iconos v4)
   PARITY.md       lista de paridad y puntuación
   DESIGN.md       decisiones de diseño y cambios respecto al original
   RUN-LEDGER.md   registro append-only con hashes
@@ -116,11 +125,12 @@ La copia histórica de la web v2 (recreación anterior a ciegas) está en
 
 ## Límites conocidos de esta iteración
 
-- Las pruebas E2E de navegador no se ejecutaron aquí (sin Chromium en Android); se
-  ejecutarán en CI o en escritorio con `npm run test:e2e`. Ver `PARITY.md`.
-- El APK no se compiló aquí (sin Android SDK/Gradle); el flujo de Actions lo compila.
+- Las pruebas E2E de navegador (v4) no se ejecutaron aquí (sin Chromium en Android); la
+  suite heredada de 222 pruebas pasa en CI para v3 y se re-ejecutará al publicar v4.
+  Ver `PARITY.md` y `review/4/`.
+- El APK no se compiló aquí (sin Android SDK/Gradle); el flujo de Actions lo compila con
+  el icono v4.
 - La app usa la misma arquitectura de Paperwall: sin colaboración en tiempo real, sin nube
   ni banco de fotos propio; los extras en línea son opcionales y usan claves del usuario.
-- En la app de un solo archivo (`web/lienzo.html`), compartir un enlace usa el host de
-  Paperwall como destino (el formato de enlace es compatible); al publicar Lienzo en HTTPS
-  se usa el origen propio.
+- En la app de un solo archivo (`web/lienzo.html`), compartir un enlace usa el sitio de
+  Lienzo (`https://kevsam19.github.io/lienzo/`) como destino cuando no hay origen HTTPS.

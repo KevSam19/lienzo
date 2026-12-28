@@ -4,6 +4,9 @@ import { h, icon, iconButton, clear, toast, pickFile, dialog, forget, download }
 import { PRESETS, DOC_STYLES, createDesign, createDesignFromPreset, toPx, uid, clone } from '../model/doc.js';
 import { templateBrowser } from './insert.js';
 import { readyTemplate } from './templates.js';
+import { TEMPLATES } from '../templates/index.js';
+import { accentButton, ACCENTS } from './appearance.js';
+import { openCommandPalette } from './commands.js';
 import * as store from './store.js';
 import { readDesignFile } from './export.js';
 import { BACKUP_KIND, BACKUP_VERSION, backupFileName, planRestore } from '../model/backup.js';
@@ -15,9 +18,22 @@ import { languagePicker } from './widgets.js';
 import { t, tn, formatAgo } from './i18n.js';
 import { presetName, presetSize, sizeLabel } from './names.js';
 
-export function renderHome(root, { openDesign, newDesign, toggleTheme, changeLanguage, installPrompt }) {
+export function renderHome(root, { openDesign, newDesign, toggleTheme, changeAccent, changeLanguage, installPrompt }) {
   forget(root);
   clear(root);
+  let inspiring = false;
+  const inspire = async () => {
+    if (inspiring || !TEMPLATES.length) return;
+    inspiring = true;
+    try {
+      const tpl = TEMPLATES[Math.floor(Math.random() * TEMPLATES.length)];
+      const doc = await readyTemplate(tpl);
+      doc.name = tpl.name;
+      newDesign(doc, { fit: true });
+    } finally {
+      inspiring = false;
+    }
+  };
   const designsGrid = h('div', { class: 'design-grid', 'data-testid': 'my-designs' });
   const templates = templateBrowser({
     state: { query: '', category: 'All', format: 'All', shown: 30 },
@@ -137,10 +153,23 @@ export function renderHome(root, { openDesign, newDesign, toggleTheme, changeLan
 
   const install = installPrompt() ? h('button', { type: 'button', class: 'btn', 'data-testid': 'install', onClick: () => installPrompt()?.prompt() }, icon('download'), t('home.install')) : null;
 
+  const homeCommands = () => {
+    const add = (id, label, group, run, extra = {}) => ({ id, label, group: t(group), run, ...extra });
+    return [
+      ...PRESETS.map((p) => add(`preset-${p.id}`, t('palette.newDesign', { name: presetName(p) }), 'palette.groupDesign', () => newBlank(p), { keywords: ['preset', p.id] })),
+      add('inspire', t('palette.inspire'), 'palette.groupDesign', inspire, { keywords: ['random', 'template', 'plantilla'] }),
+      add('toggle-theme', t('palette.toggleTheme'), 'palette.groupAppearance', () => toggleTheme()),
+      ...ACCENTS.map((a) => add(`accent-${a.id}`, t('palette.accent', { name: t(a.nameKey) }), 'palette.groupAppearance', () => changeAccent?.(a.id), { keywords: ['accent', 'color', a.id] })),
+      add('online', t('menu.online'), 'palette.groupApp', () => openOnlineSettings()),
+    ];
+  };
+  const openHomePalette = () => openCommandPalette(homeCommands());
+
   root.append(
     h('header', { class: 'home-top' },
       h('a', { class: 'brand', href: '#/' }, h('span', { class: 'logo', 'aria-hidden': 'true' }), 'Lienzo'),
       h('div', { class: 'home-actions' },
+        h('button', { type: 'button', class: 'btn palette-open', 'data-testid': 'palette-open', onClick: openHomePalette }, icon('command'), h('span', null, t('palette.open'))),
         h('button', { type: 'button', class: 'btn', 'data-testid': 'open-file', onClick: async () => {
           const [file] = await pickFile('.json,.lienzo,application/json');
           if (!file) return;
@@ -159,11 +188,33 @@ export function renderHome(root, { openDesign, newDesign, toggleTheme, changeLan
         install,
         h('label', { class: 'lang-pick' }, icon('globe', 18), languagePicker({ testid: 'language-select', onChange: changeLanguage })),
         h('button', { type: 'button', class: 'btn', 'data-testid': 'home-online', onClick: () => openOnlineSettings() }, t('home.online')),
+        accentButton({ onChange: (id) => changeAccent?.(id), testid: 'accent-btn' }),
         iconButton('moon', t('common.darkMode'), toggleTheme, { 'data-testid': 'theme-toggle' }))),
     h('main', { class: 'home' },
       h('section', { class: 'hero' },
-        h('h1', null, t('home.heroA'), h('br'), h('em', null, t('home.heroB'))),
-        h('p', { class: 'lead' }, t('home.lead'))),
+        h('div', { class: 'hero-copy' },
+          h('p', { class: 'hero-kicker' }, icon('sparkles', 16), t('home.kicker')),
+          h('h1', null, t('home.heroA'), h('br'), h('em', null, t('home.heroB'))),
+          h('p', { class: 'lead' }, t('home.lead')),
+          h('div', { class: 'hero-cta' },
+            h('button', { type: 'button', class: 'btn primary big', 'data-testid': 'hero-create', onClick: () => {
+              root.querySelector('.preset-grid')?.scrollIntoView({ block: 'center' });
+              root.querySelector('[data-testid="preset-square"]')?.focus({ preventScroll: true });
+            } }, icon('plus'), t('home.create')),
+            h('button', { type: 'button', class: 'btn big', 'data-testid': 'inspire', onClick: () => inspire() }, icon('sparkles'), t('home.inspire'))),
+          h('ul', { class: 'hero-points' },
+            h('li', null, icon('lock', 15), t('home.pointPrivate')),
+            h('li', null, icon('sparkles', 15), t('home.pointFree')),
+            h('li', null, icon('save', 15), t('home.pointOwn')))),
+        h('div', { class: 'hero-art', 'aria-hidden': 'true' },
+          h('div', { class: 'art-board art-board-a' },
+            h('span', { class: 'art-sun' }), h('span', { class: 'art-arch' }),
+            h('span', { class: 'art-bar art-bar-a' }), h('span', { class: 'art-bar art-bar-b' })),
+          h('div', { class: 'art-board art-board-b' },
+            h('span', { class: 'art-dot' }), h('span', { class: 'art-ripple' }), h('span', { class: 'art-bar art-bar-c' })),
+          h('div', { class: 'art-palette' },
+            h('span', { style: { '--c': '#4338ca' } }), h('span', { style: { '--c': '#14b8a6' } }),
+            h('span', { style: { '--c': '#fb7185' } }), h('span', { style: { '--c': '#f59e0b' } })))),
       h('section', { class: 'block' },
         h('h2', null, t('home.create')),
         h('div', { class: 'preset-grid', 'data-testid': 'presets' }, PRESETS.map((p) => h('button', { type: 'button', class: 'preset', 'data-testid': `preset-${p.id}`, onClick: () => newBlank(p) },
@@ -185,6 +236,7 @@ export function renderHome(root, { openDesign, newDesign, toggleTheme, changeLan
       h('p', null, ...tn('home.footer', { code: h('a', { href: 'https://github.com/manoharys/paperwall', rel: 'noopener', target: '_blank' }, t('home.code')) }))));
 
   fillDesigns();
+  return { openPalette: openHomePalette };
 }
 
 function customSizeForm(onCreate) {

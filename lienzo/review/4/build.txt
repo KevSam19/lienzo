@@ -1,0 +1,41 @@
+# build check (entorno por defecto, sin LIENZO_SITE_URL)
+# fecha: 2026-12-28
+$ bun scripts/build.mjs
+Bundled 92 modules. web/lienzo.html is 6544 KB.
+rc=0
+
+## Tamaños (bytes)
+2370563  web/index.html
+6700582  web/lienzo.html
+6685  web/sw.js
+540  web/manifest.webmanifest
+95508  web/og.png
+17379  web/icons/icon-192.png
+49946  web/icons/icon-512.png
+
+## Recuentos
+woff2 en web/fonts: 152
+licencias .LICENSE.txt en web/fonts: 92
+archivos totales en web/: 255
+módulos en web/index.html (__m[]): 92
+fuentes embebidas en web/lienzo.html ("data:font/woff2;base64,): 152
+service worker cache: lienzo-0.9.0
+manifest: name Lienzo, background_color #f4f6fc, theme_color #4338ca
+
+## SHA-256
+c7ac1ba56343c5272c1126d89adf8970c84b252e67c57c6fcde25f0da19d942d  web/index.html
+9f9afe0c9ed6fdb7d467c53e1db032c829f551846a2664a831eaa7a936a3d56f  web/lienzo.html
+ddbf2a567ba9dd20749d26cc01972225f2401e44d4bf575e8d93aaa6620cc4a9  web/sw.js
+b817c624a4c7b7d57ef83e23ee6b417eb2ebceef636174151e86631e569d21ac  web/manifest.webmanifest
+7dd45b0a2745eb9a74832f52ec6b5119753a5be29416eccb7424238491d334ea  web/og.png
+df42a9ff1393bb1bf6934841a925b8a829d2b68a068e1dd219e4eaf6de3f19c1  web/icons/icon-192.png
+4763c62a83879d89004f11ec1af3c1ce7d71804bafe7c6fb21f6f1502692a2c5  web/icons/icon-512.png
+ed82e89a82e3e7b567ae3697e86756e738fb7c00d20a32c3df0e210cf468bc65  assets/icons/icon.svg
+
+## Árboles (sha256 de la salida ordenada de sha256sum de todos los archivos)
+f7433cbac788d08ed9e308eebf77d04e60d367613be96befd8cd6685c84644d9  web/ (255 archivos)
+baf32040d3e3da6b0a81ed7603f9d6a50ba12163862de050074cbb619bdb7477  src/ (95 archivos)
+ba6675a0e23d5dd504be544a51efc53e8e82999e725b54c73cb2b241cd5a51c7  scripts/ (8 archivos)
+309b606a641d228532709a248579539dca0164ec3a134a11bb80ac96c0550114  test/ (40 archivos)
+d0d9fe80a0ae66772d66a9456bae722f80f93b56d555dd0aa4e723c5e61872b9  assets/ (250 archivos)
+89199b01385b458a5de9f12c875f90cd2de6ad4ee03a3e6ca514b0f7c56c1ad1  app/ (9 archivos)

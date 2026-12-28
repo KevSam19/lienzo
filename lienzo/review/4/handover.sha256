@@ -1,0 +1,53 @@
+# Lienzo iteración 4 — hand-over set (SHA-256)
+# Fecha: 2026-12-28 (cierre local tras Entries 9–11; v4 pendiente de publicar)
+# Método árbol: sha256 de la salida ordenada de sha256sum de todos los archivos del árbol, ejecutado desde lienzo/.
+# RUN-LEDGER.md se incluye con su hash final tras Entry 11; handover.sha256 no se lista a sí mismo.
+
+ce29a62030ea871e47835ba5426b25acb1976229fb4ad5d2a5343a9bc3a5f8f2  LICENSE
+ab0062e4efacdd2d76dabb07fb68649a8a6f6323545ca5b59c8a3eb168866001  CREDITS.md
+ea3167380335efedf2522eec92840acc55e3b75fbee5b2cc03c819222204a95f  README.md
+4d200848a4dccb003cdcc1224cc558bcab50f07603dff2d557383c18ee0ab302  DESIGN.md
+fd38b451de71391ed3e93fe055dd7f0842bb1d36861258b80873c3845d702a27  PARITY.md
+ac7525e4be8e76331e5b66ed5900b8f37db6aedb5e8c70a2d4d6a6c4886fd6ba  RUN-LEDGER.md
+56b249649d33775299b2fde5ac103593f27ffd9b3a94bc2552d0e19ba99b8cda  features.json
+fb1927cc687161f3ed18afb288b96a3034e712a4447ce9d75bafc71a5ce32c19  package.json
+22591faf4c8f8bc3bd67b45ded83d393f50042f13e72afc61a681eca0b4a0494  package-lock.json
+48f7c9d13c50fa379dce0a2b7c028bcffe60d428eada35b12cfb8af28b31c962  build.gradle.kts
+03d2b5c1816cda0c689e283a22b4eac129302bd795fe473ff60e29faeabbb6be  settings.gradle.kts
+5ff4359bb22b9436ec644207f9240f4e47b9a733fe03ba402c77944a05283574  gradle.properties
+8aea327a46298cc2c5035b48608d143fb18dfcbe0ceaa508c2b825e992386b3f  tools/verify.mjs
+e4616884bef77a828279e11139e1d61c339e796812fa7dda6f56a8ffc0d6045d  tools/make-icons.mjs
+be0974cc3ac904e321136cf86b02137bdeb00b1ae7b4c9b5152dbf3bf37259a4  src/app/main.js
+33af5ae50c02640fdaeabef15839c85d0eda457277a2deba25c80dd636156578  src/app/styles.css
+076d6de605c753a376c694a0465d38e39eecefb477ea6eac93e6a23932c13eb4  src/app/appearance.js
+27508d797ac3a080afbedf9602399223bfd30f1fabb3b4a442ff9bac673c3461  src/app/commands.js
+abfe22080c768d5baa0cfe9c6ddedbc1c3b14dd5c21caa8c98192cb55cc675c4  src/app/home.js
+0a42e6d49603ec1017ce10596c0d6e6a3ca6f5ff41f8c188f9ab0a3355fa5ef5  src/app/index.html
+ed82e89a82e3e7b567ae3697e86756e738fb7c00d20a32c3df0e210cf468bc65  assets/icons/icon.svg
+df42a9ff1393bb1bf6934841a925b8a829d2b68a068e1dd219e4eaf6de3f19c1  assets/icons/icon-192.png
+4763c62a83879d89004f11ec1af3c1ce7d71804bafe7c6fb21f6f1502692a2c5  assets/icons/icon-512.png
+7dd45b0a2745eb9a74832f52ec6b5119753a5be29416eccb7424238491d334ea  assets/icons/og.png
+d5c41433ca9177271a5674bf8ada4866058af4b54d6528f0f237981125f400d7  review/4/iteration-plan-4.md
+e1ebe061f80d0342a445f0fb3979d52983dfd141a7246b085e775303da1374a4  review/4/iteration-notes.md
+5e10a9ca8236e615b0feea25ba39b4f3f21400fdd19b4eaeb10e62c74bcf10b4  review/4/gap-report.md
+ff05722ef89ba03d43e7bdac7c9e8fea0018f86236418db904f3599fb2d66f47  review/4/review-1.md
+d5127ef9f5ed55207934bb606941786d2eedb0cffc9b17e0aaebeb644e40dffb  review/4/review-2.md
+66507d94a66dcaa1552e584e25e28dc4fd4babe763a77f6b07b99a539cc0d6ee  review/4/score.txt
+c0c2b2b6604f2157eb3b663deba824c223cbaf357dd52f81afc90b5252f37b77  review/4/build.txt
+6346196880b110dded93067ea2f48b3ff8e66f954f4c060c6b7c46050cf4850a  review/4/unit-tests.txt
+88725aec79f6c7ea375983bf5f89abb4bdc91de539174944c10ea80a3a1275d5  review/4/static-checks.txt
+c7ac1ba56343c5272c1126d89adf8970c84b252e67c57c6fcde25f0da19d942d  web/index.html
+9f9afe0c9ed6fdb7d467c53e1db032c829f551846a2664a831eaa7a936a3d56f  web/lienzo.html
+ddbf2a567ba9dd20749d26cc01972225f2401e44d4bf575e8d93aaa6620cc4a9  web/sw.js
+b817c624a4c7b7d57ef83e23ee6b417eb2ebceef636174151e86631e569d21ac  web/manifest.webmanifest
+7dd45b0a2745eb9a74832f52ec6b5119753a5be29416eccb7424238491d334ea  web/og.png
+df42a9ff1393bb1bf6934841a925b8a829d2b68a068e1dd219e4eaf6de3f19c1  web/icons/icon-192.png
+4763c62a83879d89004f11ec1af3c1ce7d71804bafe7c6fb21f6f1502692a2c5  web/icons/icon-512.png
+
+f7433cbac788d08ed9e308eebf77d04e60d367613be96befd8cd6685c84644d9  web/ (árbol, 255 archivos)
+baf32040d3e3da6b0a81ed7603f9d6a50ba12163862de050074cbb619bdb7477  src/ (árbol, 95 archivos)
+ba6675a0e23d5dd504be544a51efc53e8e82999e725b54c73cb2b241cd5a51c7  scripts/ (árbol, 8 archivos)
+309b606a641d228532709a248579539dca0164ec3a134a11bb80ac96c0550114  test/ (árbol, 40 archivos)
+d0d9fe80a0ae66772d66a9456bae722f80f93b56d555dd0aa4e723c5e61872b9  assets/ (árbol, 250 archivos)
+89199b01385b458a5de9f12c875f90cd2de6ad4ee03a3e6ca514b0f7c56c1ad1  app/ (árbol, 9 archivos)
+d0dff04350551b4739e8af1e83471bea3832fd1548f959053848c4ec1a507739  ../.github/workflows (árbol, 4 archivos)

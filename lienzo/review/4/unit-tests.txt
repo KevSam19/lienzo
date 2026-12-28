@@ -1,0 +1,11 @@
+$ bun test test/unit/*.test.js
+bun test v1.4.4 (38afee6c8)
+
+ 254 pass
+ 3 skip
+ 0 fail
+Ran 257 tests across 16 files. [3.69s]
+
+Nota: los 3 skip son las pruebas de contenedores que requieren ffmpeg (no instalado en el
+teléfono). Archivos nuevos v4: test/unit/appearance.test.js (4 pruebas) y
+test/unit/commands.test.js (6 pruebas).

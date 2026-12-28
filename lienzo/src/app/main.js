@@ -16,6 +16,8 @@ import * as store from './store.js';
 import { validateDesign, versionSnapshot, clone } from '../model/doc.js';
 import { fontsUsed } from '../model/fonts.js';
 import { menuButton, toggle, segmented, closePopover, languagePicker } from './widgets.js';
+import { ACCENTS, applyAccentTo, accentSwatches, currentAccent, normalizeAccent } from './appearance.js';
+import { openCommandPalette } from './commands.js';
 import { findDialog } from './find.js';
 import { historyDialog } from './history.js';
 import { openOnlineSettings } from './online-settings.js';
@@ -27,6 +29,8 @@ import { t, setLanguage, pickLanguage } from './i18n.js';
 const root = document.getElementById('app');
 let current = null; // { editor, unbind }
 let deferredInstall = null;
+let paletteOpen = null; // opens the command palette for the screen showing now
+let editorCommands = null; // builds the editor's commands (while an editor is open)
 
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
@@ -60,6 +64,29 @@ async function toggleTheme() {
   document.documentElement.dataset.theme = next;
   quickTheme(next);
   await store.setSetting('theme', next);
+}
+
+// ---------- accent ----------
+
+function quickAccent(value) {
+  try {
+    if (value === undefined) return localStorage.getItem('lienzo-accent');
+    localStorage.setItem('lienzo-accent', value);
+  } catch {
+    /* storage can be blocked; IndexedDB still has it */
+  }
+  return null;
+}
+
+async function applyAccent() {
+  const accent = normalizeAccent(quickAccent() || (await store.getSetting('accent', null).catch(() => null)));
+  applyAccentTo(document.documentElement, accent);
+}
+
+async function changeAccent(id) {
+  const accent = applyAccentTo(document.documentElement, id);
+  quickAccent(accent);
+  await store.setSetting('accent', accent).catch(() => null);
 }
 
 // ---------- language ----------
@@ -127,6 +154,8 @@ async function closeEditor() {
   if (!current) return;
   const { editor, unbind } = current;
   current = null;
+  paletteOpen = null;
+  editorCommands = null;
   // A drag still going (leaving by a key or the back button) ends as if let go.
   editor.endDrag?.();
   editor.closed = true;
@@ -148,13 +177,15 @@ async function showHome(run) {
   if (stale(run)) return;
   forgetBlobUrls();
   document.title = t('app.title');
-  renderHome(root, {
+  const home = renderHome(root, {
     openDesign: (id) => (location.hash = `#/d/${id}`),
     newDesign: startDesign,
     toggleTheme,
+    changeAccent,
     changeLanguage: (code) => changeLanguage(code, { focus: 'language-select' }),
     installPrompt: () => deferredInstall,
   });
+  paletteOpen = home?.openPalette || null;
 }
 
 let pendingFit = false;
@@ -234,6 +265,10 @@ function firstLook(doc) {
  */
 function drawEditor(editor, view = null) {
   const canvas = new Canvas(editor);
+  const buildCommands = () => editorCommandList(editor, canvas);
+  const openPal = () => openCommandPalette(buildCommands());
+  editorCommands = buildCommands;
+  paletteOpen = openPal;
   const inspector = new Inspector(editor, canvas, { onResizeDesign: () => resizeDialog(editor), onPlay: (how) => present(editor, canvas, { autoplay: true, ...how }) });
   const insert = new InsertPanel(editor);
   const strip = new PageStrip(editor, canvas);
@@ -260,6 +295,7 @@ function drawEditor(editor, view = null) {
       iconButton('speaker', t('top.presenterView'), () => presenterView(editor, canvas), { 'data-testid': 'presenter-view-btn' }),
       iconButton('save', t('top.saveFile'), () => saveProjectFile(editor.doc), { 'data-testid': 'save-file' }),
       iconButton('link', t('top.share'), () => shareDialog(editor.doc), { 'data-testid': 'share-btn' }),
+      iconButton('command', t('palette.open'), openPal, { 'data-testid': 'palette-btn' }),
       iconButton('search', t('top.find'), () => findDialog(editor), { 'data-testid': 'find-btn' }),
       iconButton('history', t('top.history'), () => historyDialog(editor), { 'data-testid': 'history-btn' }),
       menuButton({ iconName: 'ruler', label: t('top.view'), testid: 'view', content: () => viewMenu(editor) }),
@@ -340,6 +376,8 @@ function drawEditor(editor, view = null) {
     offSay();
     for (const part of [canvas, inspector, insert, strip]) part.destroy();
     window.removeEventListener('resize', onResize);
+    if (paletteOpen === openPal) paletteOpen = null;
+    if (editorCommands === buildCommands) editorCommands = null;
   };
   unbind.view = () => ({
     left: canvas.el.scrollLeft,
@@ -353,6 +391,14 @@ function drawEditor(editor, view = null) {
 }
 
 window.addEventListener('hashchange', route);
+// Ctrl+K (Cmd+K on a Mac) opens the command palette for the screen showing now.
+window.addEventListener('keydown', (e) => {
+  if (!(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey) return;
+  if (e.key.toLowerCase() !== 'k') return;
+  if (!paletteOpen || document.querySelector('.backdrop')) return;
+  e.preventDefault();
+  paletteOpen();
+});
 window.addEventListener('lienzo:storage-outdated', () => toast(t('storage.outdated'), 'error'));
 window.addEventListener('lienzo:storage-blocked', () => toast(t('storage.blocked'), 'error'));
 window.addEventListener('beforeunload', () => current?.editor.flush());
@@ -399,6 +445,7 @@ async function boot() {
   liveRegions();
   try {
     await applyTheme();
+    await applyAccent();
     await applyLanguage();
     // The interface font is worth a short wait, not a long one: on a slow
     // connection the home screen opens in a fallback font and swaps when it lands.
@@ -436,6 +483,31 @@ function cacheFontsForOffline() {
 
 boot();
 
+/** The editor's commands, for the command palette. */
+function editorCommandList(editor, canvas) {
+  const add = (id, label, group, run, extra = {}) => ({ id, label, group: t(group), run, ...extra });
+  return [
+    add('download', t('common.download'), 'palette.groupDesign', () => exportDialog(editor), { hint: t('shortcut.download') }),
+    add('save-file', t('top.saveFile'), 'palette.groupDesign', () => saveProjectFile(editor.doc)),
+    add('share', t('top.share'), 'palette.groupDesign', () => shareDialog(editor.doc)),
+    add('present', t('top.present'), 'palette.groupView', () => present(editor, canvas)),
+    add('play', t('top.play'), 'palette.groupView', () => present(editor, canvas, { autoplay: true })),
+    add('find', t('top.find'), 'palette.groupView', () => findDialog(editor)),
+    add('history', t('top.history'), 'palette.groupView', () => historyDialog(editor)),
+    add('rulers', t('palette.rulers'), 'palette.groupView', () => editor.setView({ rulers: !editor.view.rulers })),
+    add('add-text', t('palette.addText'), 'palette.groupDesign', () => editor.addText('body')),
+    add('add-rect', t('palette.addRect'), 'palette.groupDesign', () => editor.addShape('rect')),
+    add('add-ellipse', t('palette.addEllipse'), 'palette.groupDesign', () => editor.addShape('ellipse')),
+    add('add-line', t('palette.addLine'), 'palette.groupDesign', () => editor.addLine()),
+    add('add-page', t('palette.addPage'), 'palette.groupDesign', () => editor.addPage()),
+    add('dup-page', t('palette.duplicatePage'), 'palette.groupDesign', () => editor.duplicatePage()),
+    add('toggle-theme', t('palette.toggleTheme'), 'palette.groupAppearance', () => toggleTheme()),
+    add('shortcuts', t('top.shortcuts'), 'palette.groupApp', () => cheatSheet()),
+    add('go-home', t('palette.goHome'), 'palette.groupApp', () => (location.hash = '#/')),
+    ...ACCENTS.map((a) => add(`accent-${a.id}`, t('palette.accent', { name: t(a.nameKey) }), 'palette.groupAppearance', () => changeAccent(a.id), { keywords: ['accent', 'color', a.id] })),
+  ];
+}
+
 /** The top bar's More menu: settings that aren't about this design. */
 function mainMenu() {
   const item = (label, testid, run) => h('button', { type: 'button', class: 'btn small wide', 'data-testid': testid, onClick: () => {
@@ -443,6 +515,9 @@ function mainMenu() {
     run();
   } }, label);
   return h('div', { class: 'stack' },
+    item(t('palette.open'), 'menu-palette', () => editorCommands && openCommandPalette(editorCommands())),
+    h('div', { class: 'field accent-field' }, h('span', null, t('appearance.accent')),
+      accentSwatches({ value: currentAccent(), onChange: (id) => changeAccent(id), testid: 'menu-accent' })),
     item(t('menu.online'), 'menu-online', () => openOnlineSettings()),
     h('label', { class: 'field' }, h('span', null, t('common.language')),
       languagePicker({ testid: 'menu-language', onChange: (code) => changeLanguage(code, { focus: 'main' }) })));

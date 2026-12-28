@@ -1,20 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <!-- Lienzo v4 mark: a rounded L brush stroke with one coral spark. -->
     <path
-        android:fillColor="#7C5CFF"
-        android:pathData="M32,22h44a10,10 0,0 1,10 10v44a10,10 0,0 1,-10 10h-44a10,10 0,0 1,-10 -10v-44a10,10 0,0 1,10 -10z" />
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M40,35h18a5,5 0,0 1,5 5v12a5,5 0,0 1,-5 5h-18a5,5 0,0 1,-5 -5v-12a5,5 0,0 1,5 -5z" />
-    <path
-        android:fillColor="#FFD166"
-        android:pathData="M57,69a13,13 0,1 0,26 0a13,13 0,1 0,-26 0z" />
-    <path
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="5"
+        android:strokeColor="#2DD4BF"
+        android:strokeWidth="10"
         android:strokeLineCap="round"
-        android:pathData="M40,73 L61,52" />
+        android:strokeLineJoin="round"
+        android:pathData="M41,34 L41,62 A9,9 0 0 0 50,71 L73,71" />
+    <path
+        android:fillColor="#FB7185"
+        android:pathData="M78.5,39.5a6.5,6.5 0 1 0 -13,0a6.5,6.5 0 1 0 13,0Z" />
+    <path
+        android:fillColor="#818CF8"
+        android:pathData="M70.5,59.5a3.5,3.5 0 1 0 -7,0a3.5,3.5 0 1 0 7,0Z" />
 </vector>

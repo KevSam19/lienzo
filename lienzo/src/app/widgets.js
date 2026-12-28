@@ -32,7 +32,7 @@ export function closePopover() {
  * Show a popover under the button that opened it, kept on screen. Escape
  * closes it and puts focus back on the button.
  */
-function showPopover(pop, btn, { alignRight = false } = {}) {
+export function showPopover(pop, btn, { alignRight = false } = {}) {
   pop.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       e.stopPropagation();
@@ -57,10 +57,12 @@ export function popoverOpen() {
   return !!openPopover;
 }
 
-document.addEventListener('pointerdown', (e) => {
-  // A popover's own button toggles it on click, so leave those clicks to it.
-  if (openPopover && !openPopover.contains(e.target) && !e.target.closest?.('.swatch-btn, .font-btn, .menu-btn')) closePopover();
-});
+if (typeof document !== 'undefined') {
+  document.addEventListener('pointerdown', (e) => {
+    // A popover's own button toggles it on click, so leave those clicks to it.
+    if (openPopover && !openPopover.contains(e.target) && !e.target.closest?.('.swatch-btn, .font-btn, .menu-btn, .accent-open')) closePopover();
+  });
+}
 
 /**
  * A color swatch button. Opening it shows a picker with hex input, this

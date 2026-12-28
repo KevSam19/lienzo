@@ -96,3 +96,80 @@ original fue aceptado por el operador.
   Archivada en `review/2/PARITY-v2.md`.
 - v3 (2026-12-28): **aprobada por el operador en el chat**; 17 must, 5 should, 4 out;
   objetivo = Paperwall 0.8.1 (MIT); build = Lienzo sobre base MIT con atribución.
+
+---
+
+# Iteración 4 — Lienzo v4 (0.9.0) «Studio indigo»
+
+Origen: encargo del operador en el chat el 2026-12-28 tras publicar v3:
+**«mejora la app, tooodoo, que no se note que salio de una pagina copiada, mejora y agrega
+funciones, diseño, y todoo y el icono de la app que sea diferente»**. Extiende la lista v3
+sin retirar ninguno de sus 17 must-haves; levanta el antiguo X-01 (no añadir funciones) para
+esta iteración y mantiene la base MIT, la atribución a Paperwall y la paridad funcional
+heredada (185 funciones, 9 idiomas, 397 plantillas, 1.956 iconos, 198 pegatinas, 92 familias
+de fuentes/152 woff2, 17 archivos E2E con 222 `test()`).
+
+- **Build:** árbol `lienzo/` sin repositorio git; `web/` reconstruido desde `src/` con Bun
+  1.4.4 (92 módulos, 255 archivos, `CACHE=lienzo-0.9.0`). `$W` =
+  `/data/user/0/com.androidcode.app/cache/tmp/pw-work` (fuera del workspace).
+- **Hecho (done):** todos los must pasan en dos revisiones consecutivas (hecho en
+  `review/4/review-1.md` y `review/4/review-2.md`) y el operador acepta el residual. Los
+  `should` no bloquean; los `not testable` no se cuentan como `pass`.
+
+## Must-haves v4 (19 = 18 checks estáticos + UNIT-01)
+
+Cada uno se verifica con `node tools/verify.mjs` (o su equivalente Bun) y la suite unitaria.
+
+| id | área | comportamiento v4 | verificación | evidencia | resultado |
+|---|---|---|---|---|---|
+| LIC-01 | licencia | Se conserva el aviso MIT original y la atribución a Paperwall en LICENSE, CREDITS y HTML | verify LIC-01 | `review/4/static-checks.txt` | pass |
+| LIC-02 | licencia | Las 92 licencias de fuentes y la de Lucide están en repo y `web/` | verify LIC-02 | `review/4/static-checks.txt` | pass |
+| BLD-01 | build | `web/` contiene hosted, un-archivo, sw, manifest, iconos v4, 152 woff2 y licencias | verify BLD-01 | `review/4/static-checks.txt` | pass |
+| BLD-02 | build | `scripts/build.mjs` compila **92 módulos** desde `src/` a `web/` sin restos de v2/v3 | verify BLD-02 + build | `review/4/static-checks.txt`, `review/4/build.txt` | pass |
+| BND-01 | seguridad | `web/index.html` CSP `default-src 'none'` con 2 hashes SHA-256 válidos, sin `/src/`, JS parseable | verify BND-01 | `review/4/static-checks.txt` | pass |
+| BND-02 | offline | `web/lienzo.html` autocontenido: 152 fuentes embebidas, sin `fonts/` externo, JS parseable | verify BND-02 | `review/4/static-checks.txt` | pass |
+| SITE-01 | publicación | `og:url` y `og:image` absolutas y derivadas de `LIENZO_SITE_URL` | verify SITE-01 | `review/4/static-checks.txt` | pass |
+| BRD-01 | marca | Marca Lienzo en título, boot, manifest, SW y textos; 1 «Paperwall» (banner) y 2 URL de atribución | verify BRD-01 | `review/4/static-checks.txt` | pass |
+| BRD-02 | i18n | 9 idiomas con Lienzo y 0 «Paperwall» en `src/` | verify BRD-02 + test i18n | `review/4/static-checks.txt`, `review/4/unit-tests.txt` | pass |
+| PRT-01 | paridad | `features.json`: 185 funciones en 17 áreas, todas con id en `test/e2e` | verify PRT-01 | `review/4/static-checks.txt` | pass |
+| PRT-02 | paridad | Suite E2E conservada: 17 archivos `.test.js` (222 `test()`) | verify PRT-02 | `review/4/static-checks.txt` | pass |
+| WEB-01 | offline | El SW precachea FILES existentes y las 152 fuentes listadas | verify WEB-01 | `review/4/static-checks.txt` | pass |
+| WEB-02 | servidor | `scripts/serve.mjs` sirve `/`, `/lienzo.html`, fuentes woff2 y manifest (200) | verify WEB-02 | `review/4/static-checks.txt` | pass |
+| CI-01 | CI | `ci-lienzo.yml` ejecuta unit + Playwright E2E; Pages compila y sube `lienzo/web`; APK usa `gradle -p lienzo` | verify CI-01 | `review/4/static-checks.txt` | pass |
+| AND-01 | Android | `syncWeb` copia `web/` → `assets/www`; MainActivity guarda con `saveBase64`; `ui.js` usa el puente | verify AND-01 | `review/4/static-checks.txt` | pass |
+| MOD-01 | entrega | README, DESIGN, PARITY, RUN-LEDGER, CREDITS y `review/4/` documentan la iteración 4 | verify MOD-01 | `review/4/static-checks.txt` | pass |
+| V4-01 | identidad | Icono propio «L + chispa» SVG/PNG RGBA/OG 1200×630, paleta Studio indigo, arranque animado, manifest y Android v4; iconos copiados a `web/` | verify V4-01 | `review/4/static-checks.txt` | pass |
+| V4-02 | funciones | 6 acentos persistentes con contraste AA, paleta de comandos `Ctrl/Cmd+K`, «Inspírame», 9 idiomas con claves v4, 2 archivos de prueba nuevos, host `kevsam19.github.io/lienzo` y versión `0.9.0` | verify V4-02 + tests appearance/commands | `review/4/static-checks.txt`, `review/4/unit-tests.txt` | pass |
+| UNIT-01 | calidad | Pruebas unitarias: **254 pasan**, 0 fallan, 3 omitidas (257 en 16 archivos) | `test test/unit` (Bun 1.4.4 / Node) | `review/4/unit-tests.txt` | pass |
+
+**Puntuación must-haves v4: 19 / 19 (100 %)** en las dos revisiones consecutivas
+(`review/4/review-1.md`, `review/4/review-2.md`).
+
+## Should-haves v4 (requieren CI/escritorio/Android)
+
+| id | área | comportamiento | verificación | resultado |
+|---|---|---|---|---|
+| SH-01 | paridad funcional | Las 185 funciones y los 222 tests E2E heredados pasan en Chromium real con la interfaz v4 | CI `Lienzo tests` | pendiente de CI al publicar v4 (v3 pasó 222/222 en run 52266171753) |
+| SH-02 | PWA | PWA v4 instalable y offline con el nuevo icono/manifest | test E2E `APP-06` en CI | pendiente de CI al publicar v4 |
+| SH-03 | accesibilidad y aspecto | Auditoría WCAG/teclado/contraste, `access.test.js` y `look.test.js` (IBM Plex Sans, sin mayúsculas forzadas, `.preset-shape` sin fondo) siguen en verde con v4 | CI `Lienzo tests` | pendiente de CI al publicar v4 (compatibilidad revisada por inspección) |
+| SH-04 | Android | APK v4 compila en CI con el icono/tema nuevos y guarda en Galería/Descargas | `Build Lienzo APK` + prueba en teléfono | pendiente de recompilar en CI al publicar v4 |
+| SH-05 | comparación visual | Captura lado a lado para confirmar que la identidad v4 ya no parece Paperwall | revisión visual manual/CI | pendiente |
+
+Resultado should-haves v4: **0 / 5 verificados aquí; 5 / 5 pendientes de CI/escritorio**.
+
+## Out of scope v4
+
+| id | comportamiento | motivo |
+|---|---|---|
+| X-01 | Conservar la restricción v3 de no añadir funciones | Levantada para v4 por el encargo explícito del operador; en v4 se añaden acentos, paleta de comandos e «Inspírame» |
+| X-02 | Cambiar la base MIT o retirar la atribución a Paperwall | La licencia MIT obliga a conservar aviso y atribución |
+| X-03 | Play Store / iOS / firma de release | Sin herramientas ni cuentas en el teléfono |
+| X-04 | Rediseñar el modelo de documentos o los formatos de archivo | Se conserva la paridad de los 185 features |
+
+## Cierre v4
+
+El operador pidió una mejora integral y un icono distinto; la entrega v4 es local y está
+lista para publicar. La verificación en navegador real, PWA offline, accesibilidad y APK v4
+requiere reautorizar GitHub y ejecutar los flujos de CI (como se hizo con v3 en Entry 8).
+Los must-haves v4 (19/19) se verificaron localmente con `tools/verify.mjs` y la suite
+unitaria; el residual de should-haves v4 queda a la espera de CI.

@@ -7,22 +7,24 @@
 <meta name="referrer" content="no-referrer">
 <title>Lienzo: design without the paywall</title>
 <meta name="description" content="Make posters, social posts, invitations and slides. Free, open source, no account, no watermark. Runs entirely on your device.">
-<meta name="theme-color" content="#f25c2a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='14.5' y='16' width='3' height='14' rx='1.5' fill='%2316161d'/%3E%3Crect x='3' y='3' width='26' height='17' rx='3' fill='%23f25c2a' transform='rotate(-6 16 11)'/%3E%3Crect x='8' y='9' width='12' height='2.6' rx='1.3' fill='%23fff' transform='rotate(-6 16 11)'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#4338ca">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1a4b'/%3E%3Cpath d='M11 7.5v13a2.8 2.8 0 0 0 2.8 2.8H22' fill='none' stroke='%232dd4bf' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='22' cy='9.3' r='2.5' fill='%23fb7185'/%3E%3C/svg%3E">
 <!--HEAD-->
 <link rel="stylesheet" href="/src/app/styles.css">
 </head>
 <body>
 <div id="boot" role="status">
   <div class="boot-scene" aria-hidden="true">
-    <div class="boot-page">
-      <span class="boot-wash"></span>
-      <span class="boot-line boot-line-a"></span>
-      <span class="boot-line boot-line-b"></span>
-      <span class="boot-line boot-line-c"></span>
-      <span class="boot-dot"></span>
-      <span class="boot-sticker"></span>
+    <div class="boot-mark">
+      <svg viewBox="0 0 64 64">
+        <rect class="boot-tile" x="2" y="2" width="60" height="60" rx="15"/>
+        <path class="boot-l" d="M20 15v25a6 6 0 0 0 6 6h18"/>
+        <circle class="boot-spark" cx="43" cy="19" r="5.2"/>
+      </svg>
     </div>
+    <span class="boot-chip boot-chip-a"></span>
+    <span class="boot-chip boot-chip-b"></span>
+    <span class="boot-chip boot-chip-c"></span>
   </div>
   <div class="brand" aria-hidden="true"><span class="logo"></span>Lienzo</div>
   <p class="boot-text">Lienzo is loading…</p>
