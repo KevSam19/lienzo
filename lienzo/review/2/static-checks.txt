@@ -1,0 +1,82 @@
+# Comprobaciones estáticas — Lienzo (generado por tools/static-checks.sh)
+# Host: teléfono Android (shell toybox), sin navegador/Node/Java/Gradle/ADB/Termux
+
+## Archivos web y Android (SHA-256)
+f46b9aa6c40ede336f1345517e3ed53e82537e5716cc1973b5203fe8a9c9c4ce  web/index.html
+d4beaaef248376e0bb638496b5b89557bcf79cb8caf8117005e8a3c442d53622  web/manifest.webmanifest
+af6aca419994d22ded655ce3196a5365b5394e71c1c1447b0d163a2316a2ac02  web/sw.js
+84818d489594f86ace8762445cf775c59193eb13fe42a2af1eea8f29a716e724  web/icon.svg
+817c4f7f1934e8eb6b5329e3aacbc136eea8ed8fe57b8a37d8f48f1fd7d3e001  web/css/app.css
+e6d29411ce5dabc876e145a1ec055401cdb92301329a8348bcf2a661470b5322  web/js/core.js
+148a8907de4ed0dfa79c2b6da63ef638bac702ce69b153ae6469fe86fc114dfe  web/js/model.js
+3955603f378d2ffd92607f188fc4144a0d064f2a4d2808e44a0d1929568994f9  web/js/editor.js
+19f966c681183a8c2ca462be03391a83fc4d491cc55608a634021b2143c1afed  web/js/workspace.js
+9c47c110aa24962cf72915cd84759d6674f887b6e01f555468a6fc5cd7439983  web/js/panels.js
+e37b11e439e4053f3584e9caa01f152f46ad24b5b3527a8daa1fae5bc71b210c  web/js/actions.js
+bc31a5ef7da761a7966fac70f848e84796be761a6b9c725f61f1a93dc36afc26  web/js/selftest.js
+583e7e80bec684064bf589b283b42fdbf01ba98e09479c9d6ea9e23016282e17  app/src/main/java/com/androidcode/lienzo/MainActivity.kt
+aa67154c6da4d53ec71fe9c0abcb480b5c5c9f7b83cf4fcc9efc2a754a7985cb  app/src/main/AndroidManifest.xml
+b0963054445f4e64f889e267698f479a9eba987bba035f753d28e1b74214c398  app/build.gradle.kts
+48f7c9d13c50fa379dce0a2b7c028bcffe60d428eada35b12cfb8af28b31c962  build.gradle.kts
+03d2b5c1816cda0c689e283a22b4eac129302bd795fe473ff60e29faeabbb6be  settings.gradle.kts
+5ff4359bb22b9436ec644207f9240f4e47b9a733fe03ba402c77944a05283574  gradle.properties
+
+## Flujos CI
+2ee064b9e6d9fe18d759a58260da1593fd0dc0b3bd37db3595b11ae6cdf96d30  ../.github/workflows/build-lienzo-apk.yml
+5aa58baaf74626daf0dcd4a1fb7d1ba19a8c978d462a98ed63573f26699abe2a  ../.github/workflows/deploy-lienzo-pages.yml
+../.github/workflows/build-lienzo-apk.yml:34:        run: gradle -p lienzo assembleDebug --stacktrace
+../.github/workflows/build-lienzo-apk.yml:39:          name: lienzo-apk
+../.github/workflows/build-lienzo-apk.yml:40:          path: lienzo/app/build/outputs/apk/debug/app-debug.apk
+../.github/workflows/deploy-lienzo-pages.yml:36:          path: 'lienzo/web'
+
+## Sin referencias a Canva (token completo)
+none
+
+## Sin URLs externas en runtime web
+none
+
+## Sin fetch/XHR/WebSocket en web/js
+none
+
+## Caché del service worker: rutas presentes
+OK web/index.html
+OK web/css/app.css
+OK web/manifest.webmanifest
+OK web/icon.svg
+OK web/js/core.js
+OK web/js/model.js
+OK web/js/editor.js
+OK web/js/workspace.js
+OK web/js/panels.js
+OK web/js/actions.js
+OK web/js/selftest.js
+
+## Equilibrio de delimitadores JS (tools/bcheck.awk)
+web/js/actions.js:667 mismatch ( vs }
+web/js/actions.js:667 mismatch { vs )
+web/js/actions.js unclosed: ({
+web/js/core.js OK
+web/js/editor.js OK
+web/js/model.js OK
+web/js/panels.js OK
+web/js/selftest.js OK
+web/js/workspace.js OK
+actions.js: la regex /^image\// tras return es un falso positivo del comprobador;
+con new RegExp("^image/") en copia temporal:
+/data/user/0/com.androidcode.app/cache/tmp/lienzo_actions_check.js OK
+
+## Llaves CSS
+open=235 close=235 diff=0
+
+## Líneas de código
+    135 web/index.html
+    446 web/css/app.css
+    667 web/js/actions.js
+    631 web/js/core.js
+    692 web/js/editor.js
+    508 web/js/model.js
+    627 web/js/panels.js
+    192 web/js/selftest.js
+    712 web/js/workspace.js
+    197 app/src/main/java/com/androidcode/lienzo/MainActivity.kt
+   4807 total
