@@ -4,17 +4,22 @@ Editor de diseño gráfico **gratuito, sin cuentas, sin marcas de agua y sin con
 proyecto original (clean-room) para móvil y escritorio: una PWA en HTML/CSS/JS sin dependencias y
 un envoltorio Android mínimo en Kotlin (WebView).
 
-> Estado: **v1.0, iteración 1**. Revisión estática superada; la verificación en dispositivo/CI
-> está pendiente (ver `PARITY.md` y `review/1/gap-report.md`). Puntuación honesta: **8 / 20
-> must-haves (40 %)**, porque 12 must-haves de comportamiento no son verificables sin ejecutar
-> la app.
+> Estado: **v2, iteración 2** (interfaz clara rediseñada). Revisión estática superada; la
+> verificación en dispositivo/CI sigue pendiente (ver `PARITY.md` y `review/2/`). Puntuación
+> honesta: **8 / 20 must-haves (40 %)**, porque 12 must-haves de comportamiento no son
+> verificables sin ejecutar la app en este teléfono.
 
 ## Qué incluye
 
 - **Inicio**: crear diseño por tamaño (redes, presentación, impresión, cuadrado/logo), 11
   plantillas originales editables, diseños guardados en el dispositivo (miniaturas), importar
   proyecto JSON y Diagnóstico.
-- **Editor**: paneles **Editar / Añadir / Diseño / Capas / Páginas**.
+- **Editor (interfaz clara)**: barra superior con degradado azul→violeta (inicio, nombre,
+  deshacer, rehacer, **Más**, Compartir), escenario gris claro con página blanca y sombra suave,
+  zoom + indicador de páginas, y un **rail inferior blanco deslizable** con icono y etiqueta:
+  **Editar** (aparece al seleccionar), Plantillas, Elementos, Texto, Subidos, Fondo,
+  Herramientas, Gráficas, Capas y Páginas. Toca la pestaña activa o la X de la hoja para
+  cerrarla; el botón Atrás de Android cierra primero la hoja.
   - Texto: 8 familias tipográficas del sistema, tamaño, negrita, cursiva, subrayado, MAYÚSCULAS,
     color, contorno, sombra, altura de línea, espaciado entre letras, alineación; ajuste de línea
     automático con redistribución de alto.
@@ -25,8 +30,14 @@ un envoltorio Android mínimo en Kotlin (WebView).
   - Emojis: 64 emojis insertables como texto.
   - Capas: seleccionar, ocultar, bloquear, subir/bajar, al frente/al fondo, duplicar, eliminar.
   - Páginas: múltiples páginas con miniaturas, añadir, duplicar, eliminar y reordenar.
-  - Diseño: tamaño de página, fondo sólido/degradado/radial/ninguno, aplicar tamaño y fondo a
-    todas las páginas, paleta de colores propia.
+  - Diseño: fondos listos (8 presets), fondo sólido/degradado/radial/ninguno, aplicar tamaño y
+    fondo a todas las páginas, paleta de colores propia, cuadrícula.
+  - Plantillas en el editor: se aplican a la página vacía o se añaden como páginas nuevas.
+  - Subidos: biblioteca de imágenes del proyecto para reinsertarlas con un toque.
+  - Gráficas: generador vectorial SVG sin red (barras, líneas, circular, progreso) con título,
+    datos y paleta; se inserta como imagen incrustada.
+  - Herramientas: duplicar, eliminar, bloquear, ordenar, alinear/centrar, opacidad y rotación.
+  - Más: Guardar ahora, Exportar imagen, Exportar proyecto, Nueva página, Diagnóstico y Acerca de.
   - Historial: deshacer/rehacer, autoguardado local y atajos de teclado (Ctrl/Cmd+Z, Y, D, C, V,
     S, flechas, Supr, Esc).
 - **Exportar**: PNG, JPG o WebP a resolución completa con factor 1×/2×/3×, una página o todas;
@@ -61,12 +72,12 @@ activa Settings > Pages > Source: **GitHub Actions**.
 
 ## Probar y diagnosticar
 
-Abre **Inicio > Diagnóstico**: ejecuta 15 comprobaciones dentro de la app (ids únicos, ida y
-vuelta JSON, ajuste de texto, geometría de formas, rotación mundo↔local, límites, manijas,
-filtros, construcción y dibujo de las 11 plantillas, saltos de línea/mayúsculas, exportación con
-transparencia y tamaño, blob↔base64, almacenamiento guardar/leer/listar, almacenamiento eliminar
-y utilidades de color). Debe salir todo en verde; si algo falla, copia el detalle para
-corregirlo.
+Abre **Inicio > Diagnóstico** (o **Más > Diagnóstico**): ejecuta 16 comprobaciones dentro de la
+app (ids únicos, ida y vuelta JSON, ajuste de texto, geometría de formas, rotación mundo↔local,
+límites, manijas, filtros, construcción y dibujo de las 11 plantillas, saltos de línea/mayúsculas,
+exportación con transparencia y tamaño, blob↔base64, almacenamiento guardar/leer/listar,
+almacenamiento eliminar, utilidades de color y gráficas SVG con assets incrustados). Debe salir
+todo en verde; si algo falla, copia el detalle para corregirlo.
 
 ## Estructura
 
@@ -77,7 +88,7 @@ lienzo/
     js/model.js     proyecto, plantillas, saneado, almacenamiento
     js/editor.js    inicio, modales, importar/exportar, arranque
     js/workspace.js lienzo, gestos, historial, autoguardado
-    js/panels.js    controles de los 5 paneles
+    js/panels.js    rail inferior, hoja de herramientas y generador de gráficas
     js/actions.js   acciones y atajos
     js/selftest.js  Diagnóstico
   app/            envoltorio Android (MainActivity.kt, WebView + puente de guardado)
