@@ -1,0 +1,16 @@
+{
+  "name": "Lienzo — Diseño gráfico libre",
+  "short_name": "Lienzo",
+  "description": "Editor de diseño gráfico gratuito, offline, sin cuentas y sin marcas de agua.",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0c12",
+  "theme_color": "#0b0c12",
+  "orientation": "any",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
