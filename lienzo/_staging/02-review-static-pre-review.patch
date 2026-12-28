@@ -1,0 +1,13 @@
+--- a/references/review.md
++++ b/references/review.md
+@@ -75,6 +75,10 @@
+ the fresh-eyes candidates and disputed passes; and one line on what the next
+ iteration should attack first.
+ 
++## Static pre-review when no device or browser is available
++
++When the review host cannot run the build, run a static pre-review and say so in the gap report. For every screen, list the interactive chrome controls in the markup, then confirm each has visible content and a bound handler; a control that only gets content from a failed lookup is a dead control. Diff an offline precache list against the shipped files. Record structural passes with their command, mark every behavioural item `not testable` with what would make it testable, and leave the score below 100%.
++
+ ## What a review is not
+ 
+ - Not a code review of the build: that follows the organisation's normal
