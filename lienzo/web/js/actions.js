@@ -154,6 +154,73 @@
     ws.pushHistory(); ws.scheduleSave(); ws.requestDraw();
   }
 
+  function addAssetImage(assetId) {
+    var page = ws.activePage();
+    var src = st.project.assets && st.project.assets[assetId];
+    if (!src) { app.toast('Imagen no disponible', 'error'); return; }
+    LZ.loadAssetImage(assetId, src).then(function (img) {
+      var nw = (img && (img.naturalWidth || img.width)) || 600;
+      var nh = (img && (img.naturalHeight || img.height)) || 600;
+      var sc = Math.min(page.width * 0.65 / nw, page.height * 0.65 / nh, 1);
+      var w = Math.max(40, Math.round(nw * sc)), h = Math.max(40, Math.round(nh * sc));
+      var el = LZ.newImage({
+        assetId: assetId, name: 'Imagen',
+        x: Math.round((page.width - w) / 2), y: Math.round((page.height - h) / 2), w: w, h: h
+      });
+      page.elements.push(el);
+      ws.selectElement(el.id);
+      ws.pushHistory(); ws.scheduleSave(); ws.requestDraw();
+    });
+  }
+
+  function addChartEl() {
+    var type = ($('ch-type') && $('ch-type').value) || 'bars';
+    var title = ($('ch-title') && $('ch-title').value) || '';
+    var data = ($('ch-data') && $('ch-data').value) || '35,60,45,80,55';
+    var palette = ($('ch-palette') && $('ch-palette').value) || '0';
+    var svg = ws.buildChartSvg(type, { title: title, data: data, palette: palette });
+    var page = ws.activePage();
+    var assetId = LZ.uid('a');
+    st.project.assets[assetId] = svg;
+    var w = Math.round(page.width * 0.8), h = Math.round(w * 600 / 900);
+    var el = LZ.newImage({
+      assetId: assetId, name: 'Gráfica',
+      x: Math.round((page.width - w) / 2), y: Math.round((page.height - h) / 2), w: w, h: h
+    });
+    page.elements.push(el);
+    LZ.loadAssetImage(assetId, svg).then(function () { ws.requestDraw(); });
+    ws.selectElement(el.id);
+    ws.pushHistory(); ws.scheduleSave(); ws.requestDraw();
+    app.toast('Gráfica insertada', 'ok');
+  }
+
+  function applyTemplate(id) {
+    var rec = LZ.buildTemplate(id);
+    if (!rec) { app.toast('Plantilla no encontrada', 'error'); return; }
+    var p = st.project;
+    var pages = LZ.clone(rec.pages);
+    pages.forEach(function (pg) {
+      pg.id = LZ.uid('pg');
+      pg.elements.forEach(function (e) {
+        e.id = LZ.uid(e.type === 'text' ? 't' : (e.type === 'shape' ? 's' : 'i'));
+      });
+    });
+    var old = ws.activePage();
+    var blank = p.pages.length === 1 && old.elements.length === 0;
+    if (blank) { p.pages = pages; st.pageIndex = 0; }
+    else {
+      var start = p.pages.length;
+      p.pages = p.pages.concat(pages);
+      st.pageIndex = start;
+    }
+    st.selectedId = null; st.guides = []; st.manualZoom = false;
+    ws.reflowAllPages();
+    ws.fitAndDraw(); ws.renderTabs(); ws.renderPanel(); ws.updatePagePill();
+    LZ.preloadPageImages(ws.activePage(), p.assets);
+    ws.pushHistory(); ws.scheduleSave();
+    app.toast('Plantilla aplicada', 'ok');
+  }
+
   /* ============ operaciones con el elemento ============ */
   function duplicateEl(el) {
     var page = ws.activePage();
@@ -170,7 +237,7 @@
     var page = ws.activePage();
     page.elements = page.elements.filter(function (e) { return e.id !== el.id; });
     st.selectedId = null;
-    if (st.tab === 'edit') st.tab = 'add';
+    if (st.tab === 'edit') st.tab = 'elements';
     ws.renderTabs(); ws.renderPanel();
     ws.pushHistory(); ws.scheduleSave(); ws.requestDraw();
   }
@@ -357,7 +424,13 @@
       case 'addShape': addShapeEl(b.dataset.shape); return;
       case 'addEmoji': addEmojiEl(b.dataset.emoji); return;
       case 'addImage': st.imageTarget = null; $('file-image').click(); return;
+      case 'addAssetImage': addAssetImage(b.dataset.asset); return;
+      case 'addChart': addChartEl(); return;
+      case 'applyTemplate': applyTemplate(b.dataset.tpl); return;
       case 'replaceImage': if (el && el.type === 'image') { st.imageTarget = el.id; $('file-image').click(); } return;
+      case 'saveNow': ws.saveNow().then(function () { app.toast('Diseño guardado', 'ok'); }); return;
+      case 'openExport': app.openExportModal(); return;
+      case 'centerEl': if (el) { alignEl(el, 'centerX'); alignEl(el, 'middleY'); } return;
       case 'duplicate': if (el) duplicateEl(el); return;
       case 'deleteEl': if (el) deleteEl(el); return;
       case 'toggleLock': if (el) { el.locked = true; ws.pushHistory(); ws.scheduleSave(); ws.selectElement(null); app.toast('Elemento bloqueado. Desbloquéalo desde Capas.'); } return;
@@ -409,6 +482,14 @@
       case 'layerMove': {
         var e3 = findEl(b.dataset.id); if (!e3) return;
         moveLayer(e3, Number(b.dataset.dir) || 1);
+        return;
+      }
+      case 'bgPreset': {
+        var preset = null;
+        (ws.BG_PRESETS || []).forEach(function (p) { if (p.id === b.dataset.preset) preset = p; });
+        if (!preset) return;
+        page.background = LZ.clone(preset.bg);
+        commit(); ws.renderPanel();
         return;
       }
       case 'setBgType': {
@@ -535,11 +616,7 @@
     tabs.addEventListener('click', function (ev) {
       var tb = ev.target.closest('[data-tab]');
       if (!tb || tb.disabled) return;
-      var t = tb.dataset.tab;
-      if (t === 'edit' && !ws.selectedEl()) return;
-      st.tab = t;
-      ws.renderTabs();
-      ws.renderPanel();
+      ws.setTab(tb.dataset.tab);
     });
     body.addEventListener('click', onPanelClick);
     body.addEventListener('input', onPanelInput);
@@ -581,5 +658,10 @@
     });
 
     document.addEventListener('keydown', onKeyDown);
+  };
+
+  LZ.actions = {
+    newPage: addPage, dupPage: dupPage, addChart: addChartEl,
+    applyTemplate: applyTemplate, addAssetImage: addAssetImage
   };
 })();
