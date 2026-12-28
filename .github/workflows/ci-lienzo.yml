@@ -1,0 +1,56 @@
+name: Lienzo tests
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'lienzo/**'
+      - '.github/workflows/ci-lienzo.yml'
+  pull_request:
+    paths:
+      - 'lienzo/**'
+      - '.github/workflows/ci-lienzo.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: lienzo
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install test dependencies
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Build and browser (end-to-end) tests
+        env:
+          LIENZO_SITE_URL: https://example.invalid/lienzo/
+        run: |
+          npm run build
+          npm run test:e2e
+
+      - name: Upload test output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lienzo-web-and-test-results
+          path: |
+            lienzo/web/lienzo.html
+            lienzo/test-results/

@@ -1,0 +1,26 @@
+# build check (default env, sin LIENZO_SITE_URL)
+# fecha: 2026-12-28T09:00:05Z
+$ bun scripts/build.mjs
+Bundled 90 modules. web/lienzo.html is 6506 KB.
+rc=0
+
+## Tamaños (bytes)
+2331709  web/index.html
+6661728  web/lienzo.html
+6685  web/sw.js
+540  web/manifest.webmanifest
+59132  web/og.png
+
+## Recuentos
+woff2 en web/fonts: 152
+licencias .LICENSE.txt en web/fonts: 92
+archivos totales en web/: 255
+módulos en web/index.html (__m[]): 90
+fuentes embebidas en web/lienzo.html ("data:font/woff2;base64,): 152
+
+## SHA-256
+924f77aa9e64417fcbc964ed9b7ea55e3bece7db0817118ba680136ec944b84c  web/index.html
+074278df0133bc3c3ebb55b69623dd56f6d3f4d4b400bdd011b0af40675728b7  web/lienzo.html
+e7e15a5a9197ddcd669a55a8edca1e77aa05fbee196ff7c3b89cdc402182ddef  web/sw.js
+746d6c2503f2ae4b9ef543673119fabd64d9d01ba7cfbe8295ce9468b11c7a79  web/manifest.webmanifest
+43f357b012da02c77e072c1dcf02e1d684509dce05658bf75b32ed2abd8c817f  web/og.png

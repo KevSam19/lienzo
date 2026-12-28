@@ -1,64 +1,93 @@
-# Parity checklist: Lienzo (versión 2, borrador sin firmar)
+# Lista de paridad — Lienzo v3 (derivado MIT de Paperwall 0.8.1)
 
-Signed by: **[pendiente de firma del operador]**, 2026-12-28 (redactado por el agente; el operador
-debe firmar o corregir la lista). Cambios posteriores a la firma: nueva versión, una línea por
-cambio en el registro inferior.
+Aprobada por el operador en el chat el **2026-12-28**: enfoque **base MIT + paridad total**,
+destino `lienzo/web`, marca **Lienzo**. La lista v2 (recreación a ciegas, 8/20) queda
+archivada en `review/2/PARITY-v2.md`; esta v3 la sustituye para la iteración 3.
 
-Original: **sin artefacto original**. Referencia = comportamiento público observado de editores
-de diseño en línea (tipo Canva), sin examinar código, recursos ni marcas. Build: `lienzo/`
-(sin repositorio git; digests de la iteración 2 en `review/2/static-checks.txt`).
-Alcance dentro: inicio, plantillas, editor (texto, formas, imágenes, capas, páginas, diseño),
-historial, almacenamiento local, exportación PNG/JPG/WebP, proyecto JSON, APK Android, PWA,
-Diagnóstico. Alcance fuera: los puntos `X-*`.
+- **Objetivo examinado:** Paperwall 0.8.1 (rama `main`), archivo
+  `paperwall-main.tar.gz`, SHA-256 `3d094911afdcaac9bab695012339d3dcf827ad5831af19ae9f0a5019498f083c`,
+  sitio https://manoharys.github.io/paperwall/ (mismo `index.html` de 2.331.452 bytes).
+- **Autoridad:** licencia MIT de Paperwall (© 2026 Manohar) y CC0 de plantillas/iconos
+  propios/pegatinas; fuentes OFL/Apache y Lucide ISC/MIT. El operador pidió recrearlo y
+  aprobó usar la base MIT con atribución.
+- **Modo:** examen estático del código y los datos públicos; sin backend del original.
+- **Build:** `lienzo/` (sin repositorio git en el teléfono); `$W` =
+  `/data/user/0/com.androidcode.app/cache/tmp/pw-work` (fuera del workspace).
+- **Hecho (done):** todos los `must` pasan en dos revisiones consecutivas (hecho en
+  `review/3/review-1.md` y `review/3/review-2.md`) y el operador acepta el residual.
+  Los `should` no bloquean; los `not testable` no se cuentan como `pass`.
 
-Done = todos los `must` pasan en dos revisiones consecutivas y el operador acepta el residual.
+## Must-haves (delta de Lienzo y paridad estructural)
 
-| id | area | behaviour | input → expected | verified by | evidence | tier | result |
-|---|---|---|---|---|---|---|---|
-| LIC-01 | licencia | La app no contiene código, recursos, plantillas, fuentes ni marcas de Canva | `grep` de la palabra `canva` como token en `lienzo/web` y `lienzo/app` → 0 coincidencias; plantillas/formas/iconos definidos en el proyecto | `grep -rniE "(^|[^a-z])canva([^a-z]|$)" web app` + inspección | `review/1/static-checks.txt`, `DESIGN.md` | must | pass |
-| OFF-01 | offline | La app funciona sin red y no llama a servicios externos | URLs `http(s)://` en runtime web → 0; `fetch(`/XHR/WebSocket en `web/js` → 0; sin `<link>`/`<script>` externos en `index.html` | grep + inspección de `index.html` y `sw.js` | `review/1/static-checks.txt` | must | pass |
-| FREE-01 | gratis | Sin cuentas, suscripción, marca de agua ni cuota de exportación | grep de login/premium/watermark en `web` → 0; `openExportModal` no muestra cuota ni marca; `renderPage` no dibuja marca; solo hay un tope técnico de tamaño (12000 px / 64 MP) | inspección estática de `editor.js`, `core.js` | `review/1/static-review.md` | must | pass |
-| PRIV-01 | datos | Los proyectos se guardan solo en el dispositivo | `LZ.storage` usa IndexedDB con reserva en localStorage; sin envío de datos | inspección de `model.js` (`storage`) | `review/1/static-review.md` | must | pass |
-| SAFE-01 | importación | Un JSON importado se sanea antes de cargarse | `normalizeProject` valida tipos de fondo, colores hex (con reserva segura), paleta, tamaños 16–8000, ≤100 páginas, ≤2000 elementos/página, `assets` solo `data:image/` ≤20 MB, miniaturas ≤2 MB | inspección de `model.js` | `review/1/static-review.md` | must | pass |
-| BLD-01 | empaquetado | El APK empaqueta la misma web de `lienzo/web` | `syncWeb` copia `rootProject.file("web")` → `app/src/main/assets/www`; `preBuild` depende de `syncWeb`; namespace/package `com.androidcode.lienzo` coinciden | inspección de `app/build.gradle.kts`, `MainActivity.kt`, `AndroidManifest.xml` | `review/1/static-checks.txt` | must | pass |
-| CI-01 | CI | Los flujos de GitHub Actions apuntan a rutas reales | build sube `lienzo/app/build/outputs/apk/debug/app-debug.apk` como `lienzo-apk`; Pages sube `lienzo/web`; ambos usan `gradle -p lienzo` / `path` existentes | inspección de los dos YAML + existencia de rutas | `review/1/static-checks.txt` | must | pass |
-| SW-01 | PWA | La caché offline lista todos los archivos de la app | lista `ASSETS` de `sw.js` → 12 rutas, todas existen en `lienzo/web` | bucle `[ -f ]` sobre la lista | `review/1/static-checks.txt` | must | pass |
-| HOME-01 | inicio | Crear diseño, elegir tamaño, ver/abrir/borrar diseños guardados e importar | tocar "Nuevo diseño" → modal con 16 tamaños; elegir uno → editor vacío; diseños guardados aparecen con miniatura; Importar abre selector JSON | ejecución en navegador/APK + Diagnóstico | pendiente (requiere runtime) | must | not testable (sin navegador/APK) |
-| TPL-01 | inicio | Las 11 plantillas se construyen y se dibujan | tocar cada plantilla → proyecto con páginas y elementos; `Diagnóstico` prueba 9 dibuja cada una | Diagnóstico en dispositivo | pendiente (requiere runtime) | must | not testable (sin navegador/APK) |
-| TXT-01 | edición | Añadir y editar texto con ajuste de línea, estilos y contorno | texto largo en caja de 220 px → varias líneas y alto mayor; negrita/cursiva/MAYÚSCULAS/color/contorno/sombra se reflejan y persisten | Diagnóstico (checks 3 y 10) + prueba manual | pendiente (requiere runtime) | must | not testable (sin navegador/APK) |
-| SHP-01 | edición | Formas con relleno, borde, esquinas, rotación, alineación, orden y bloqueo | añadir forma → seleccionable; cambiar color/grosor/esquinas/rotación → se dibuja; alinear/ordenar/bloquear → efecto visible | Diagnóstico (checks 4–7) + prueba manual | pendiente (requiere runtime) | must | not testable (sin navegador/APK) |
-| IMG-01 | edición | Insertar imagen y aplicar filtros, esquinas y volteo | subir imagen → aparece en página y en Capas; mover sliders de filtros → cambia el dibujo y la exportación | prueba manual en dispositivo | pendiente (requiere runtime) | must | not testable (sin navegador/APK) |
-| LAY-01 | edición | Capas: seleccionar, ocultar, bloquear, reordenar, duplicar, eliminar | tocar capa → se selecciona; ocultar → desaparece del lienzo; subir/bajar → cambia el orden de dibujo | prueba manual | pendiente (requiere runtime) | must | not testable (sin navegador/APK) |
-| PAGE-01 | edición | Varias páginas: añadir, duplicar, eliminar, reordenar y miniaturas | Añadir página → nueva miniatura; duplicar copia elementos; eliminar quita la página; subir/bajar reordena | prueba manual + Diagnóstico (check 2) | pendiente (requiere runtime) | must | not testable (sin navegador/APK) |
-| HIST-01 | edición | Deshacer/rehacer, autoguardado y atajos | cambiar un elemento → Deshacer lo revierte y Rehacer lo restaura; salir y volver → cambios guardados; Ctrl+Z/Y/D/S y flechas funcionan | prueba manual + Diagnóstico (check 13) | pendiente (requiere runtime) | must | not testable (sin navegador/APK) |
-| EXP-01 | exportación | Exportar PNG/JPG/WebP a 1×/2×/3×, todas las páginas, transparencia solo PNG | exportar página 200×100 a 2× → archivo 400×200; PNG con fondo "Ninguno" y transparente → alfa 0 fuera; JPG/WebP → fondo blanco; archivo guardado o descargado | Diagnóstico (check 11) + exportación real | pendiente (requiere runtime) | must | not testable (sin navegador/APK) |
-| EXP-02 | proyecto | Exportar e importar proyecto JSON conserva páginas, elementos y recursos | exportar `.json` → reimportar → mismo número de páginas/elementos y se puede seguir editando; formato inválido muestra error | Diagnóstico (check 2) + ida y vuelta real | pendiente (requiere runtime) | must | not testable (sin navegador/APK) |
-| AND-01 | Android | El APK compila, abre y guarda en Pictures/Lienzo y Downloads/Lienzo | CI `lienzo-apk` genera APK; instalar → abre Inicio; exportar PNG → `Pictures/Lienzo/<nombre>.png`; exportar JSON → `Downloads/Lienzo/<nombre>.json`; Atrás vuelve a Inicio | build CI + prueba en teléfono | pendiente (CI y dispositivo) | must | not testable (sin Gradle/CI ni dispositivo con APK) |
-| DIA-01 | calidad | El Diagnóstico ejecuta sus 16 comprobaciones y todas pasan | Inicio > Diagnóstico → 16 resultados `ok: true` | pantalla de Diagnóstico en dispositivo | pendiente (requiere runtime) | must | not testable (sin navegador/APK) |
-| SH-01 | compartir | Compartir imagen por la hoja del sistema | pulsar Compartir → hoja nativa con el archivo; si el archivo supera el límite, mensaje | prueba manual | pendiente | should | not testable |
-| SH-02 | PWA | Instalable y usable sin conexión tras primera carga | publicar en Pages → instalar; modo avión → recarga y edita | prueba manual en navegador | pendiente | should | not testable |
-| SH-03 | entrada | Arrastrar y soltar o pegar imágenes | soltar/pegar imagen → se añade a la página | prueba manual | pendiente | should | not testable |
-| SH-04 | diseño | Paleta de colores propia por proyecto | añadir color → aparece en muestras; quitarlo → desaparece | prueba manual | pendiente | should | not testable |
-| SH-05 | accesibilidad | Controles icónicos con nombre accesible | `aria-label`/`title` presentes en botones sin texto; toasts con `aria-live` | grep + inspección de `index.html`, `panels.js` | `review/1/static-review.md` | should | pass |
-| X-01 | colaboración | Edición en tiempo real y cuentas | — | — | — | out | — |
-| X-02 | recursos | Banco de fotos, fuentes web y quitar fondos con IA | — | — | — | out | — |
-| X-03 | formatos | Importar archivos de Canva, vídeo, animación o PDF editable | — | — | — | out | — |
-| X-04 | distribución | Publicación en Play Store y sincronización en nube | — | — | — | out | — |
-| X-05 | edición | Recorte libre de imagen y herramientas de dibujo a mano alzada | — | — | — | out | — |
+Cada uno se verifica con `node tools/verify.mjs` (o su equivalente Bun) salvo los indicados.
 
-Score: **8 / 20 must-haves (40 %)** (8 estructurales verificados estáticamente; 12 de
-comportamiento no testables sin runtime). Should-haves: **1 / 5**. No testables: HOME-01, TPL-01,
-TXT-01, SHP-01, IMG-01, LAY-01, PAGE-01, HIST-01, EXP-01, EXP-02, AND-01, DIA-01 (todas requieren
-ejecutar la app en navegador/APK; el entorno del agente no tiene navegador, motor JS, Java, Gradle
-ni puente a Termux/ADB).
+| id | área | comportamiento | verificación | evidencia | resultado |
+|---|---|---|---|---|---|
+| LIC-01 | licencia | Se conserva el aviso MIT original y la atribución a Paperwall en LICENSE, CREDITS y en el HTML compilado | `tools/verify.mjs` LIC-01 | `review/3/static-checks.txt` | pass |
+| LIC-02 | licencia | Las 92 licencias de fuentes y la de Lucide están en el repo y en `web/` | verify LIC-02 | `review/3/static-checks.txt` | pass |
+| BLD-01 | build | `web/` contiene hosted, un-archivo, sw, manifest, iconos, 152 woff2, licencias y manifiesto Lienzo | verify BLD-01 | `review/3/static-checks.txt` | pass |
+| BLD-02 | build | `scripts/build.mjs` compila 90 módulos desde `src/` a `web/` sin restos de la v2 | verify BLD-02 + build | `review/3/static-checks.txt`, `review/3/build.txt` | pass |
+| BND-01 | seguridad | `web/index.html` lleva CSP `default-src 'none'` con hashes SHA-256 que casan con sus 2 scripts, sin `/src/` y con JS parseable | verify BND-01 | `review/3/static-checks.txt` | pass |
+| BND-02 | offline | `web/lienzo.html` es autocontenido: 152 fuentes embebidas, sin `fonts/`, JS parseable | verify BND-02 | `review/3/static-checks.txt` | pass |
+| SITE-01 | publicación | `og:url` y `og:image` son absolutas y derivan de `LIENZO_SITE_URL`; Pages lo define | verify SITE-01 + override | `review/3/static-checks.txt`, `review/3/site-url-check.txt` | pass |
+| BRD-01 | marca | Título, boot, manifest, SW y textos dicen Lienzo; Paperwall solo queda en banner y URLs de atribución | verify BRD-01 | `review/3/static-checks.txt` | pass |
+| BRD-02 | i18n | Los 9 idiomas tienen Lienzo y `src/` no contiene «Paperwall» | verify BRD-02 + test i18n | `review/3/static-checks.txt`, `review/3/unit-tests.txt` | pass |
+| PRT-01 | paridad | `features.json`: 185 funciones en 17 áreas, todas con id en `test/e2e` | verify PRT-01 | `review/3/static-checks.txt` | pass |
+| PRT-02 | paridad | Suite E2E conservada: 17 archivos `.test.js` (222 `test()`) | verify PRT-02 | `review/3/static-checks.txt` | pass |
+| WEB-01 | offline | El SW precachea FILES existentes y las 152 fuentes listadas | verify WEB-01 | `review/3/static-checks.txt` | pass |
+| WEB-02 | servidor | `scripts/serve.mjs` sirve `/`, `/lienzo.html`, fuentes woff2 y manifest (200) | verify WEB-02 | `review/3/static-checks.txt` | pass |
+| CI-01 | CI | `ci-lienzo.yml` ejecuta unit + Playwright E2E; Pages compila y sube `lienzo/web`; APK usa `gradle -p lienzo` | verify CI-01 | `review/3/static-checks.txt` | pass |
+| AND-01 | Android | `syncWeb` copia `web/` → `assets/www`; MainActivity guarda con `saveBase64`; `ui.js` usa el puente y el bundle lo incluye | verify AND-01 | `review/3/static-checks.txt` | pass |
+| MOD-01 | entrega | README, DESIGN, PARITY, RUN-LEDGER, CREDITS y `review/3/` documentan la iteración | verify MOD-01 | `review/3/static-checks.txt` | pass |
+| UNIT-01 | calidad | Pruebas unitarias: 244 pasan, 0 fallan, 3 omitidas (247) | `test test/unit` (Bun 1.4.4 / Node) | `review/3/unit-tests.txt` | pass |
+
+**Puntuación must-haves: 17 / 17 (100 %)** en las dos revisiones consecutivas
+(`review/3/review-1.md`, `review/3/review-2.md`). **Estado de cierre:** el operador
+**aceptó el residual** (los 5 should-haves `not testable` aquí) en el chat el 2026-12-28;
+run **done** (ver `RUN-LEDGER.md` Entry 7). No se declara paridad funcional verificada en
+navegador real: SH-01–SH-05 siguen `not testable` hasta ejecutar CI/escritorio/Android.
+
+## Should-haves (paridad funcional heredada; requieren navegador/CI)
+
+| id | área | comportamiento | verificación | resultado |
+|---|---|---|---|---|
+| SH-01 | paridad funcional | Las 185 funciones de `features.json` pasan en Chromium real (185/185) con la suite E2E heredada | `npm run test:e2e` o CI `Lienzo tests` | not testable aquí (sin Chromium en Android; flujo CI listo) |
+| SH-02 | PWA | Instalable y funciona sin conexión tras la primera visita | test E2E `APP-06` en Chromium | not testable aquí |
+| SH-03 | accesibilidad | Auditoría WCAG/teclado/contraste y prueba de aspecto (`look.test.js`) | `test/e2e/access.test.js`, `look.test.js` | not testable aquí |
+| SH-04 | Android | El APK compila en CI y guarda en Galería/Descargas | `Build Lienzo APK` + prueba en teléfono | not testable aquí (sin JDK/Gradle/CI) |
+| SH-05 | comparación visual | Capturas lado a lado Paperwall vs Lienzo (solo cambia la marca) | revisión manual en escritorio/CI | not testable aquí |
+
+Resultado should-haves: **0 / 5 verificados aquí; 5 / 5 not testable** (no se cuentan
+como pass ni bloquean el hecho según la lista).
+
+## Out of scope
+
+| id | comportamiento | motivo |
+|---|---|---|
+| X-01 | Añadir o cambiar funciones respecto a Paperwall 0.8.1 | El encargo es recrear con paridad, no extender |
+| X-02 | Publicar en un GitHub Pages real o dominio propio | Requiere credenciales/repositorio del operador |
+| X-03 | Cambios posteriores de Paperwall | Fuera del artefacto examinado (0.8.1) |
+| X-04 | Play Store / iOS / firma de release | Sin herramientas ni cuentas en el teléfono |
+
+## Residual y decisiones de alcance
+
+- **SH-01 a SH-05 no son ejecutables en este teléfono** (no hay Chromium compatible con
+  Android, JDK/Gradle ni ADB/Termux operativo). La suite E2E y los flujos CI quedaron
+  listos; el operador debe subir el repo a GitHub para obtener la verificación en
+  navegador real. No se declara 100 % de paridad funcional verificada localmente.
+- `share.js` conserva el host de Paperwall solo como destino de enlaces cuando
+  `lienzo.html` se abre desde `file:` (el formato de enlace es compatible); al publicar
+  Lienzo por HTTPS se usa el origen propio.
+- El pie de inicio enlaza al repositorio original como atribución; el APK conserva la
+  marca Lienzo y el puente de guardado nativo.
+- `features.json` tiene 185 funciones (el README de Paperwall mostraba una tabla
+  desactualizada de 181).
 
 ## Registro de versiones
 
-- v1, 2026-12-28: borrador inicial (20 must, 5 should, 5 out). **Sin firmar por el operador.**
-  Nota de proceso: se redactó al cerrar la primera construcción, no antes de empezar; se corrige
-  en la próxima iteración firmando antes de construir.
-- v2, 2026-12-28: rediseño a interfaz clara solicitada por el operador (barra superior con
-  degradado, escenario claro, rail inferior blanco deslizable, hoja cerrable, menú Más,
-  fondos listos, plantillas en el editor, biblioteca de subidos, gráficas SVG, indicador de
-  páginas). Sin cambios en la puntuación: los 12 must de comportamiento siguen sin ser
-  ejecutables en este entorno. **Sin firmar por el operador.**
+- v1 (2026-12-28): borrador de la recreación a ciegas (20 must, 5 should, 5 out), sin firmar.
+  Archivada en `review/1/..` y `review/2/PARITY-v2.md`.
+- v2 (2026-12-28): rediseño de interfaz clara de la recreación a ciegas; 8/20 must.
+  Archivada en `review/2/PARITY-v2.md`.
+- v3 (2026-12-28): **aprobada por el operador en el chat**; 17 must, 5 should, 4 out;
+  objetivo = Paperwall 0.8.1 (MIT); build = Lienzo sobre base MIT con atribución.

@@ -1,0 +1,10 @@
+--- a/references/fix-recipes.md
++++ b/references/fix-recipes.md
+@@ -69,3 +69,7 @@
+   before fixing the code.
+ - **Batches that mix areas hide which change moved the score.** Keep a batch
+   to one or two areas so the iteration log says what worked.
++
++## Rebranding a licensed base
++
++- **Make a rebrand a scoped, tested transformation, not a global find-and-replace.** List the files that hold attribution the licence requires (copyright headers, credit banners, source URLs, footer links) and exclude them from the replacement, keeping each notice byte-for-byte and asserting its expected count in the built artifact. Also exclude fixture files whose literal strings are test inputs (golden outputs, sample documents): renaming a golden input makes the oracle fail or tempts regenerating expected output from the renamed build; restore such fixtures from the original and treat a failing golden test as evidence the rename reached a file it should not have touched.

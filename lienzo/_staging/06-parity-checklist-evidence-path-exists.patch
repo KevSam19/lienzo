@@ -1,0 +1,8 @@
+--- a/references/parity-checklist.md
++++ b/references/parity-checklist.md
+@@ -117,3 +117,5 @@
+ Should-haves get their own line. Not-testable items count as not passing and
+ are listed with their reason. A run is **done** when every must-have passes in
+ two consecutive reviews and the operator accepts the residual list.
++
++- **An evidence path is a file that exists, not a promise.** Before an item is marked `pass`, open the evidence file named for it and confirm it is non-empty and shows the stated result; a checklist or report that cites a revision or hand-over file that has not been written yet is a disputed pass and reverts to fail until the file exists and is re-checked.

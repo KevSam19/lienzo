@@ -1,0 +1,22 @@
+# site-url override check
+$ LIENZO_SITE_URL=https://lienzo.example/es/ bun scripts/build.mjs
+Bundled 90 modules. web/lienzo.html is 6506 KB.
+rc=0
+og:url / og:image en web/index.html con override:
+<meta property="og:url" content="https://lienzo.example/es/">
+<meta property="og:image" content="https://lienzo.example/es/og.png">
+
+SHA-256 con override:
+b927b49ee88f779a2f0446c386498c14c82d97512655e2f20cf1365cb677b33b  web/index.html
+
+$ bun scripts/build.mjs   # sin LIENZO_SITE_URL (restaura el valor por defecto)
+Bundled 90 modules. web/lienzo.html is 6506 KB.
+rc=0
+og:url / og:image tras recompilar por defecto:
+<meta property="og:url" content="https://example.invalid/lienzo/">
+<meta property="og:image" content="https://example.invalid/lienzo/og.png">
+
+SHA-256 de web/index.html tras recompilar por defecto:
+924f77aa9e64417fcbc964ed9b7ea55e3bece7db0817118ba680136ec944b84c  web/index.html
+SHA-256 de web/lienzo.html tras recompilar por defecto:
+074278df0133bc3c3ebb55b69623dd56f6d3f4d4b400bdd011b0af40675728b7  web/lienzo.html

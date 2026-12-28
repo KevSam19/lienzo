@@ -1,0 +1,22 @@
+{
+  "name": "lienzo",
+  "version": "0.8.1",
+  "description": "Lienzo: editor de diseño gratuito, sin conexión y de código abierto. Derivado de Paperwall (MIT).",
+  "license": "MIT",
+  "author": "Manohar (Paperwall); Lienzo contributors",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/unit/*.test.js",
+    "test:e2e": "node scripts/build.mjs && node --test --test-concurrency=1 test/e2e/*.test.js",
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/serve.mjs",
+    "scoreboard": "node scripts/scoreboard.mjs",
+    "video": "node scripts/build.mjs && node scripts/record-demo.mjs && node scripts/make-images.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.56.1"
+  }
+}

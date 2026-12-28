@@ -4,7 +4,7 @@ on:
   push:
     branches: [ main, master ]
     paths:
-      - 'lienzo/web/**'
+      - 'lienzo/**'
       - '.github/workflows/deploy-lienzo-pages.yml'
   workflow_dispatch:
 
@@ -26,6 +26,19 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build web from source
+        working-directory: lienzo
+        env:
+          LIENZO_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: |
+          npm ci
+          npm run build
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

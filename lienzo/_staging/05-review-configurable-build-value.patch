@@ -1,0 +1,10 @@
+--- a/references/review.md
++++ b/references/review.md
+@@ -85,3 +85,7 @@
+ - Not a reason to touch the original or `$W`: the review runs on fixtures and
+   the build; if it needs a new observation, that is an examination step under
+   the gate.
++
++## Configuration values that reach the artifact
++
++- **Verify a configurable build value by building twice: override, then default.** Build once with the variable set and assert the emitted artifact actually contains the overridden value (an absolute URL, a flag, a version); then rebuild with the variable unset and assert the default value is restored and the artifact digest matches the default baseline. Leave the default build in the deliverable, and never score the override from reading the build script alone.

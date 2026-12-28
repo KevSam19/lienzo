@@ -5,3 +5,7 @@ local.properties
 *.iml
 .idea/
 .DS_Store
+node_modules/
+test-results/
+playwright-report/
+_archive/
