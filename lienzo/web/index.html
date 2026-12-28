@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#0b0c12">
+  <meta name="theme-color" content="#5b6cf2">
   <meta name="description" content="Lienzo: editor de diseño gráfico gratuito, sin cuentas, sin marcas de agua y funciona sin conexión.">
   <title>Lienzo — Diseño gráfico libre</title>
   <link rel="manifest" href="manifest.webmanifest">
@@ -19,35 +19,47 @@
     <!-- ============ INICIO ============ -->
     <section id="view-home" class="view">
       <header class="home-head">
-        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
-          <defs>
-            <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#ff5c8a"/>
-            </linearGradient>
-          </defs>
-          <rect x="6" y="6" width="52" height="52" rx="16" fill="url(#lg1)"/>
-          <rect x="17" y="17" width="22" height="22" rx="6" fill="#fff" opacity=".95"/>
-          <circle cx="41" cy="41" r="11" fill="#ffd166" opacity=".95"/>
-          <path d="M17 47 L39 25" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
-        </svg>
-        <div class="brand">
-          <h1>Lienzo</h1>
-          <p>Diseño gráfico libre, sin cuentas ni marcas de agua.</p>
+        <div class="home-brand">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#5b7cff"/><stop offset="1" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+            <rect x="6" y="6" width="52" height="52" rx="16" fill="url(#lg1)"/>
+            <rect x="17" y="17" width="22" height="22" rx="6" fill="#fff" opacity=".96"/>
+            <circle cx="41" cy="41" r="11" fill="#ffd166" opacity=".96"/>
+            <path d="M17 47 L39 25" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".92"/>
+          </svg>
+          <div class="brand">
+            <h1>Lienzo</h1>
+            <p>Diseños bonitos, gratis y sin conexión.</p>
+          </div>
         </div>
+        <button id="btn-diag" class="home-link" type="button">Diagnóstico</button>
       </header>
       <main class="home-main">
-        <div class="home-actions">
-          <button id="btn-new" class="btn primary" type="button">Nuevo diseño</button>
-          <button id="btn-import" class="btn ghost" type="button">Importar proyecto</button>
+        <div class="home-hero">
+          <div class="home-hero-copy">
+            <span class="eyebrow">Tu espacio creativo</span>
+            <h2>Crea algo increíble</h2>
+            <p>Sin cuentas, sin marcas de agua y sin internet. Todo se guarda en tu dispositivo.</p>
+            <div class="home-actions">
+              <button id="btn-new" class="btn primary" type="button"><span class="btn-plus">+</span> Crear diseño</button>
+              <button id="btn-import" class="btn ghost" type="button">Importar</button>
+            </div>
+          </div>
         </div>
-        <div class="sec-title"><h2>Plantillas</h2><span>Toca una para empezar</span></div>
-        <div id="tpl-grid" class="grid"></div>
-        <div class="sec-title"><h2>Tus diseños</h2><span id="proj-count"></span></div>
-        <div id="proj-grid" class="grid"></div>
-        <div id="proj-empty" class="empty">Aún no tienes diseños guardados.<br>Todo lo que crees se guarda en este dispositivo.</div>
-        <div class="home-foot">
-          <span>Tus archivos no salen de tu dispositivo. Sin cuentas. Sin marcas de agua.</span>
-          <span><button id="btn-diag" type="button">Diagnóstico</button> · v1.0</span>
+
+        <div class="sec-title"><div><h2>Plantillas</h2><p>Empieza con una base lista para editar</p></div></div>
+        <div id="tpl-grid" class="grid tpl-grid"></div>
+
+        <div class="sec-title"><div><h2>Tus diseños</h2><p id="proj-count">Guardados en este dispositivo</p></div></div>
+        <div id="proj-grid" class="grid proj-grid"></div>
+        <div id="proj-empty" class="empty">
+          <div class="empty-icon">✦</div>
+          <strong>Aún no tienes diseños</strong>
+          <span>Toca “Crear diseño” o elige una plantilla.</span>
         </div>
       </main>
     </section>
@@ -55,14 +67,18 @@
     <!-- ============ EDITOR ============ -->
     <section id="view-editor" class="view hidden">
       <header class="topbar">
-        <button id="btn-back" class="icon-btn" type="button" aria-label="Volver al inicio" title="Volver al inicio"></button>
-        <input id="proj-name" class="proj-name" type="text" maxlength="80" aria-label="Nombre del diseño" autocomplete="off" spellcheck="false">
+        <button id="btn-back" class="icon-btn top-btn" type="button" aria-label="Volver al inicio" title="Inicio"></button>
+        <div class="top-title">
+          <input id="proj-name" class="proj-name" type="text" maxlength="80" aria-label="Nombre del diseño" autocomplete="off" spellcheck="false" placeholder="Mi diseño">
+        </div>
         <div class="top-actions">
-          <button id="btn-undo" class="icon-btn" type="button" aria-label="Deshacer" title="Deshacer"></button>
-          <button id="btn-redo" class="icon-btn" type="button" aria-label="Rehacer" title="Rehacer"></button>
-          <button id="btn-export" class="btn primary" type="button">Exportar</button>
+          <button id="btn-undo" class="icon-btn top-btn" type="button" aria-label="Deshacer" title="Deshacer"></button>
+          <button id="btn-redo" class="icon-btn top-btn" type="button" aria-label="Rehacer" title="Rehacer"></button>
+          <button id="btn-more" class="icon-btn top-btn" type="button" aria-label="Más opciones" title="Más"></button>
+          <button id="btn-export" class="btn share-btn" type="button">Compartir</button>
         </div>
       </header>
+
       <div class="editor-body">
         <div class="stage-wrap">
           <div id="stage-scroll" class="stage-scroll">
@@ -71,16 +87,33 @@
               <canvas id="overlay-canvas"></canvas>
             </div>
           </div>
-          <div class="zoom-bar" role="group" aria-label="Zoom">
-            <button id="btn-zoom-out" type="button" aria-label="Reducir zoom" title="Reducir zoom">−</button>
-            <span id="zoom-label" class="zoom-label">100%</span>
-            <button id="btn-zoom-in" type="button" aria-label="Aumentar zoom" title="Aumentar zoom">+</button>
-            <button id="btn-zoom-fit" type="button" aria-label="Ajustar a pantalla" title="Ajustar a pantalla">⤢</button>
+          <div class="stage-float">
+            <div class="zoom-bar" role="group" aria-label="Zoom">
+              <button id="btn-zoom-out" type="button" aria-label="Reducir zoom" title="Reducir">−</button>
+              <button id="zoom-label" class="zoom-label" type="button" title="Ajustar a pantalla">100%</button>
+              <button id="btn-zoom-in" type="button" aria-label="Aumentar zoom" title="Aumentar">+</button>
+              <button id="btn-zoom-fit" type="button" aria-label="Ajustar a pantalla" title="Ajustar">⤢</button>
+            </div>
+            <div id="page-dots" class="page-dots" aria-hidden="true"></div>
+            <button id="btn-page-pill" class="page-pill" type="button" aria-label="Páginas" title="Páginas">
+              <span id="page-pill-label">1 / 1</span>
+              <span class="page-pill-plus">+</span>
+            </button>
           </div>
         </div>
+
         <aside id="panel" class="panel" aria-label="Panel de edición">
-          <nav id="tabs" class="tabs"></nav>
-          <div id="panel-body" class="panel-body"></div>
+          <div id="sheet" class="sheet">
+            <div class="sheet-head">
+              <div class="sheet-handle" id="sheet-handle" aria-hidden="true"><span></span></div>
+              <div class="sheet-title-row">
+                <strong id="sheet-title">Herramientas</strong>
+                <button id="btn-sheet-close" class="icon-btn sheet-close" type="button" aria-label="Cerrar panel" title="Cerrar"></button>
+              </div>
+            </div>
+            <div id="panel-body" class="panel-body"></div>
+          </div>
+          <nav id="tabs" class="tabs rail" aria-label="Herramientas"></nav>
         </aside>
       </div>
     </section>
