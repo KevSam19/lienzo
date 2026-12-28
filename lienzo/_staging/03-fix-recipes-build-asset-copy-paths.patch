@@ -1,0 +1,11 @@
+--- a/references/fix-recipes.md
++++ b/references/fix-recipes.md
+@@ -61,6 +61,8 @@
+ 
+ ## Process
+ 
++- **Resolve build-time copy paths from different bases explicitly.** A wrapper that copies a shared web folder into module assets must resolve the source from the root project (`rootProject.file("web")`) and the destination from the module layout, and the build task must depend on the copy before `preBuild`; a module-relative source silently copies nothing when the folder sits at the repository root.
++
+ - **A fix that does not flip its named items is aimed at the wrong cause.**
+   Re-read the evidence, reproduce the failure by hand, and only then change
+   code again; two blind fixes in a row is a stop-and-ask signal.
