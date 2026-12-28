@@ -2,8 +2,10 @@ Iteración 3 — Lienzo v3 (base MIT de Paperwall 0.8.1)
 fecha: 2026-12-28
 checklist: v3 (17 must, 5 should, 4 out), aprobada por el operador en el chat
 must-haves: 17 / 17 (100 %)
-should-haves: 0 / 5 verificados aquí; 5 / 5 not testable (SH-01..SH-05)
+should-haves: 3 / 5 pass en CI (SH-01, SH-02, SH-03); SH-04 parcial (APK compila en CI, falta prueba en teléfono); SH-05 pendiente (comparación visual manual)
 revisiones: review/3/review-1.md, review/3/review-2.md
 unitarias: 244 pass, 3 skip, 0 fail (247 pruebas, 14 archivos)
+e2e: 222 pass, 0 fail, 0 skip en Chromium real (GitHub Actions run 52266171753)
 estáticas: 16 / 16 PASS (tools/verify.mjs)
-done: sí — 17/17 must-haves en dos revisiones consecutivas y residual aceptado por el operador en el chat el 2026-12-28 (ver RUN-LEDGER Entry 7)
+publicado: https://github.com/KevSam19/lienzo + https://kevsam19.github.io/lienzo/ (2026-12-28)
+done: sí — 17/17 must-haves en dos revisiones consecutivas y residual aceptado por el operador en el chat el 2026-12-28 (ver RUN-LEDGER Entry 7; publicación y CI en Entry 8)

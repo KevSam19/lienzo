@@ -44,37 +44,42 @@ Cada uno se verifica con `node tools/verify.mjs` (o su equivalente Bun) salvo lo
 **Puntuación must-haves: 17 / 17 (100 %)** en las dos revisiones consecutivas
 (`review/3/review-1.md`, `review/3/review-2.md`). **Estado de cierre:** el operador
 **aceptó el residual** (los 5 should-haves `not testable` aquí) en el chat el 2026-12-28;
-run **done** (ver `RUN-LEDGER.md` Entry 7). No se declara paridad funcional verificada en
-navegador real: SH-01–SH-05 siguen `not testable` hasta ejecutar CI/escritorio/Android.
+run **done** (ver `RUN-LEDGER.md` Entry 7). **Publicación:** subido a
+<https://github.com/KevSam19/lienzo> y <https://kevsam19.github.io/lienzo/> el 2026-12-28;
+CI en Chromium real ejecutada (`Lienzo tests`, run 52266171753), además de
+`Publicar Lienzo (PWA)` y `Build Lienzo APK` (ver `review/3/github-publish.txt` y Entry 8).
 
 ## Should-haves (paridad funcional heredada; requieren navegador/CI)
 
 | id | área | comportamiento | verificación | resultado |
 |---|---|---|---|---|
-| SH-01 | paridad funcional | Las 185 funciones de `features.json` pasan en Chromium real (185/185) con la suite E2E heredada | `npm run test:e2e` o CI `Lienzo tests` | not testable aquí (sin Chromium en Android; flujo CI listo) |
-| SH-02 | PWA | Instalable y funciona sin conexión tras la primera visita | test E2E `APP-06` en Chromium | not testable aquí |
-| SH-03 | accesibilidad | Auditoría WCAG/teclado/contraste y prueba de aspecto (`look.test.js`) | `test/e2e/access.test.js`, `look.test.js` | not testable aquí |
-| SH-04 | Android | El APK compila en CI y guarda en Galería/Descargas | `Build Lienzo APK` + prueba en teléfono | not testable aquí (sin JDK/Gradle/CI) |
-| SH-05 | comparación visual | Capturas lado a lado Paperwall vs Lienzo (solo cambia la marca) | revisión manual en escritorio/CI | not testable aquí |
+| SH-01 | paridad funcional | Las 185 funciones de `features.json` pasan en Chromium real (185/185) con la suite E2E heredada | `npm run test:e2e` o CI `Lienzo tests` | pass en CI — 222/222 pruebas E2E, 0 fallos, 0 omitidas (run 52266171753); 185 funciones cubiertas según PRT-01 |
+| SH-02 | PWA | Instalable y funciona sin conexión tras la primera visita | test E2E `APP-06` en Chromium | pass en CI — `[APP-01] [APP-06] installable, and works offline after the first visit` en verde (run 52266171753) |
+| SH-03 | accesibilidad | Auditoría WCAG/teclado/contraste y prueba de aspecto (`look.test.js`) | `test/e2e/access.test.js`, `look.test.js` | pass en CI — 12 pruebas de accesibilidad + prueba de aspecto en verde (run 52266171753) |
+| SH-04 | Android | El APK compila en CI y guarda en Galería/Descargas | `Build Lienzo APK` + prueba en teléfono | parcial — APK compila en CI (`run 52265776712`, artifact `lienzo-apk` 10.673.287 B); falta probar el guardado en Galería/Descargas en teléfono |
+| SH-05 | comparación visual | Capturas lado a lado Paperwall vs Lienzo (solo cambia la marca) | revisión manual en escritorio/CI | pendiente — no realizada; requiere revisión visual manual |
 
-Resultado should-haves: **0 / 5 verificados aquí; 5 / 5 not testable** (no se cuentan
-como pass ni bloquean el hecho según la lista).
+Resultado should-haves: **3 / 5 pass verificados en CI (SH-01, SH-02, SH-03);
+SH-04 parcial; SH-05 pendiente**. No bloquean el hecho según la lista y el residual
+original fue aceptado por el operador.
 
 ## Out of scope
 
 | id | comportamiento | motivo |
 |---|---|---|
 | X-01 | Añadir o cambiar funciones respecto a Paperwall 0.8.1 | El encargo es recrear con paridad, no extender |
-| X-02 | Publicar en un GitHub Pages real o dominio propio | Requiere credenciales/repositorio del operador |
+| X-02 | Publicar en un GitHub Pages real o dominio propio | Fuera del alcance cerrado; realizado después a petición del operador en https://kevsam19.github.io/lienzo/ (ver Entry 8) |
 | X-03 | Cambios posteriores de Paperwall | Fuera del artefacto examinado (0.8.1) |
 | X-04 | Play Store / iOS / firma de release | Sin herramientas ni cuentas en el teléfono |
 
 ## Residual y decisiones de alcance
 
-- **SH-01 a SH-05 no son ejecutables en este teléfono** (no hay Chromium compatible con
-  Android, JDK/Gradle ni ADB/Termux operativo). La suite E2E y los flujos CI quedaron
-  listos; el operador debe subir el repo a GitHub para obtener la verificación en
-  navegador real. No se declara 100 % de paridad funcional verificada localmente.
+- **SH-01 a SH-05 no eran ejecutables en este teléfono** (no hay Chromium compatible con
+  Android, JDK/Gradle ni ADB/Termux operativo). Tras publicar el repo, GitHub Actions
+  ejecutó la suite E2E en Chromium real y pasó 222/222 (SH-01, SH-02 y SH-03 verificados
+  en CI) y compiló el APK (SH-04 parcial: falta probar el guardado en un teléfono). SH-05
+  (comparación visual lado a lado) sigue pendiente. No se declara 100 % de paridad
+  visual verificada localmente.
 - `share.js` conserva el host de Paperwall solo como destino de enlaces cuando
   `lienzo.html` se abre desde `file:` (el formato de enlace es compatible); al publicar
   Lienzo por HTTPS se usa el origen propio.

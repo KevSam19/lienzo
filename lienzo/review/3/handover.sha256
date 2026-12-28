@@ -1,14 +1,14 @@
 # Lienzo iteración 3 — hand-over set (SHA-256)
-# Fecha: 2026-12-28 (cierre tras Entry 7: residual aceptado por el operador)
+# Fecha: 2026-12-28 (cierre tras Entry 7: residual aceptado; Entry 8: publicación en GitHub y CI)
 # Método árbol: sha256 de la salida ordenada (LC_ALL=C) de `sha256sum` de todos los archivos del árbol, ejecutado desde lienzo/.
-# RUN-LEDGER.md se incluye aquí con su hash final tras Entry 7; no se lista dentro del ledger para evitar circularidad.
+# RUN-LEDGER.md se incluye aquí con su hash final tras Entry 8; no se lista dentro del ledger para evitar circularidad.
 
 ce29a62030ea871e47835ba5426b25acb1976229fb4ad5d2a5343a9bc3a5f8f2  LICENSE
 ab0062e4efacdd2d76dabb07fb68649a8a6f6323545ca5b59c8a3eb168866001  CREDITS.md
-7cb78dbf3ffed7117822480d148ec2315fc4fe1a747471f3696f529e67aca704  README.md
+2c78a41f2ca45b63bdfa99c9b2eb8d8402b98aacba33b9f983e9c6cbb0e55e7c  README.md
 29fcd4d5b95bbbae22a5a92209b7f233cd849e8d14168d77329823f6dce3e64c  DESIGN.md
-a1fe583903215c49dae5b9c6981208ed0354a7dad1f704f4c6a12614d3905558  PARITY.md
-dd7ea1bc0253399c357fd44485a8ca341d4436da98a1a181374a5998f0f73d0d  RUN-LEDGER.md
+9c94ab8a2f2448567766e6a33b65979a46ae6d4ec33a038b32d4c20f9706a717  PARITY.md
+4008d87421461d790fe5ebbb2dde447026b5f8e41ff6b632ec6d822cd3d2f78b  RUN-LEDGER.md
 56b249649d33775299b2fde5ac103593f27ffd9b3a94bc2552d0e19ba99b8cda  features.json
 d872c49d8bcd0531d9c178f2f5c5c536446d6c1db92173ba0b0e2cb86a38f5a5  package.json
 22591faf4c8f8bc3bd67b45ded83d393f50042f13e72afc61a681eca0b4a0494  package-lock.json
@@ -21,11 +21,12 @@ b50f9c8b1e9fc0df01aa65f67d560ae32f0c346556cd9c946c673095181604df  review/3/itera
 6f15ab7591921333e66c58fae8938f2cc57ba2a0deab3484177e1bf1babe9aa4  review/3/gap-report.md
 6cff78821e293679a810ce34434d6a732838c3700ddf6e46e3b3884b05c7d7dd  review/3/review-1.md
 1bf272a6b536f2615b4184d4382cb4ef01523558c746084b40604941f3d559dc  review/3/review-2.md
-bee92156cf73efd9f416b764660b8f4d1b120367e0a1bc3ffa191f019c9c4be7  review/3/score.txt
-ac4b7be5291caf5340c03874ee0f34f6a8fbbf18d55bc9419fb2a22d0ed65577  review/3/static-checks.txt
+09823d9d62bf2d8f90b9f7651c6f4230d68cea7931d46bc14fbf76cb8e73be80  review/3/score.txt
+b2c0d42591ddd68552f840879d0826ac6be0c7599aa1901342311f3576e834f5  review/3/static-checks.txt
 13458812dacc4e1e0720b3538eb58b759591764d98c81ccef77b99f20c68a9af  review/3/unit-tests.txt
 0936b36ef47b2cb5268c8522163e0e9272e51fd99f888a39512a07ca208707a0  review/3/build.txt
 bc169f59d3eb60d3bfb469d1f5020f940b10defdeb6b675d333ab2ebc68e3c31  review/3/site-url-check.txt
+2ff38a0f2860ed72d3c2d43c2997fea47a34f5b1d72d22c5a540d648575c6aef  review/3/github-publish.txt
 aeab144a73c4b441d777c946ce76110cd4098b1fd6ff8f7c1cc2972155d190bd  _staging/README.md
 fca158e06adc367d2fc5360fb5114945cdf814023cb6be805694715623d223eb  _staging/01-parity-checklist-static-vs-runtime.patch
 3afb5eeb2d9ec7c9101fdaaba0f8c949e8f8a792c72e1bce41302d870acefd40  _staging/02-review-static-pre-review.patch
@@ -39,4 +40,4 @@ dd153b111e3ac68b1a981dbe004174702ca0c99510327abc93bc6fa1c7bf991e  src/ (árbol, 
 7b88b3d95585a7f9bdc1c8d59b08cb6721fb678505d374db6550ccd6464b6b51  test/ (árbol, 38 archivos)
 f2fae223f88e803f4c9eff95f329e4c6ee2e1310ca1dd65655631c5f5de0a95c  assets/ (árbol, 250 archivos)
 85e91d85f7e16656b05437531db8598191b06bca774f06b81932369738c64ea6  app/ (árbol, 9 archivos)
-4a8ae80a1a0a47d4af293e4eb8a4bb34fea25c1917b34bffc7439a3f85e1c152  ../.github/workflows/ (árbol, 4 archivos)
+d0dff04350551b4739e8af1e83471bea3832fd1548f959053848c4ec1a507739  ../.github/workflows/ (árbol, 4 archivos)

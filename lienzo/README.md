@@ -6,11 +6,12 @@ HTML/CSS/JS sin dependencias, con un envoltorio Android mínimo (WebView) y publ
 GitHub Pages.
 
 > **Estado (iteración 3, 2026-12-28):** reconstruido sobre la **base MIT autorizada de
-> Paperwall 0.8.1** (paridad funcional total, marca Lienzo y atribución conservada). Las
-> **244 pruebas unitarias** pasan y 3 se omiten (requieren `ffmpeg`). Las **pruebas de navegador (E2E)**
-> no se pudieron ejecutar en este teléfono (no hay Chromium/Playwright para Android); quedan
-> listas para CI en `.github/workflows/ci-lienzo.yml`. Detalles en `PARITY.md`,
-> `review/3/` y `RUN-LEDGER.md`.
+> Paperwall 0.8.1** (paridad funcional total, marca Lienzo y atribución conservada),
+> publicado en <https://kevsam19.github.io/lienzo/> y <https://github.com/KevSam19/lienzo>.
+> Las **244 pruebas unitarias** pasan (3 omitidas por falta de `ffmpeg`) y la suite
+> **E2E de 222 pruebas pasa en Chromium real** en GitHub Actions (`Lienzo tests`), igual que
+> la compilación del APK y la publicación de Pages. Detalles en `PARITY.md`,
+> `review/3/` (incluido `github-publish.txt`) y `RUN-LEDGER.md`.
 
 ## Qué incluye
 

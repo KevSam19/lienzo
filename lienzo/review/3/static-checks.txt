@@ -1,5 +1,5 @@
 # Comprobaciones de Lienzo (tools/verify.mjs)
-# fecha: 2026-12-28T09:12:20.502Z
+# fecha: 2026-12-28T09:53:27.453Z
 # resultado: 16/16 comprobaciones OK
 
 PASS LIC-01 — Aviso MIT original y atribución a Paperwall en LICENSE, CREDITS y HTML
@@ -27,7 +27,7 @@ PASS PRT-02 — Suite E2E conservada: 17 archivos .test.js de navegador (no se e
 PASS WEB-01 — SW precachea index/manifest/iconos y 152 fuentes existentes; FILES existen
       FILES=5 ok; FONTS=152 ok
 PASS WEB-02 — Servidor estático sirve index, lienzo.html, fuentes y manifest
-      http://127.0.0.1:43349 → 200 en /, /lienzo.html, /fonts/inter-400.woff2, /manifest.webmanifest
+      http://127.0.0.1:33497 → 200 en /, /lienzo.html, /fonts/inter-400.woff2, /manifest.webmanifest
 PASS CI-01 — Flujos: CI ejecuta unit+E2E con Chromium; Pages compila y publica web; APK usa gradle -p lienzo
       ci-lienzo.yml + deploy-lienzo-pages.yml + build-lienzo-apk.yml revisados
 PASS AND-01 — APK: syncWeb copia web/, MainActivity carga assets/www y el bundle usa LienzoAndroid.saveBase64

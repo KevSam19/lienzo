@@ -1,0 +1,47 @@
+# Lienzo v3 — publicación en GitHub y verificación en CI
+# Fecha: 2026-12-28
+# Repositorio: https://github.com/KevSam19/lienzo (público, rama main)
+# Pages: https://kevsam19.github.io/lienzo/
+
+## Commits publicados (sin force-push; v3 sobre el historial de v2)
+- c4fd0db325d90d1af7b764fede6f2a2079692e91 — Lienzo v3: base MIT de Paperwall 0.8.1, paridad total y marca Lienzo
+- 58eda0712a7b53094da2860fc72d46b131ce17c4 — CI: fijar runner ubuntu-24.04 para Playwright 1.56
+
+## Flujos de GitHub Actions (commit c4fd0db / 58eda07)
+- Publicar Lienzo (PWA): run 52265776699 — completed / success
+  https://github.com/KevSam19/lienzo/actions/runs/52265776699
+  artifact github-pages: 8.097.111 bytes
+- Build Lienzo APK: run 52265776712 — completed / success
+  https://github.com/KevSam19/lienzo/actions/runs/52265776712
+  artifact lienzo-apk: 10.673.287 bytes
+- Lienzo tests (primer intento, c4fd0db): run 52265776652 — completed / failure
+  Falló «Install test dependencies»: Playwright 1.56.1 no soporta ubuntu26.04-x64
+  (el runner ubuntu-latest resolvió a 26.04). Corregido fijando runs-on: ubuntu-24.04
+  en .github/workflows/ci-lienzo.yml (commit 58eda07).
+- Lienzo tests (reintento, 58eda07): run 52266171753 — completed / success
+  https://github.com/KevSam19/lienzo/actions/runs/52266171753
+  Pasos: Unit tests success; Build and browser (end-to-end) tests success;
+  Upload test output success. Artifact lienzo-web-and-test-results: 3.946.163 bytes.
+  Resumen del log:
+    Unitarias: # tests 247 / # pass 244 / # fail 0 / # skipped 3 (ffmpeg no instalado)
+    E2E:       # tests 222 / # pass 222 / # fail 0 / # skipped 0
+  Incluye APP-06 (instalable y funciona sin conexión tras la primera visita) y
+  las 12 pruebas de accesibilidad de access.test.js + look.test.js, todas en verde.
+
+## Comprobación del sitio publicado (2026-12-28)
+- GET https://kevsam19.github.io/lienzo/ → 200, 2.331.715 bytes,
+  SHA-256 4195058395823cba22755ff852f4f0448cdcb55f119b135b83d5d6854c9d7842
+  <title>Lienzo: design without the paywall</title>; 213 menciones «Lienzo» y 1 «Paperwall»
+  (solo atribución). El HTML servido lo compila Pages con
+  LIENZO_SITE_URL=https://kevsam19.github.io/lienzo/; el build local por defecto
+  (2.331.709 bytes, SHA-256 924f77aa9e64417fcbc964ed9b7ea55e3bece7db0817118ba680136ec944b84c)
+  difiere solo por la URL del sitio.
+- GET https://kevsam19.github.io/lienzo/lienzo.html → 200, 6.661.728 bytes,
+  SHA-256 074278df0133bc3c3ebb55b69623dd56f6d3f4d4b400bdd011b0af40675728b7
+  (idéntico al archivo local).
+- GET https://kevsam19.github.io/lienzo/sw.js → 200, 6.685 bytes,
+  SHA-256 e7e15a5a9197ddcd669a55a8edca1e77aa05fbee196ff7c3b89cdc402182ddef
+  (idéntico al archivo local).
+- GET https://kevsam19.github.io/lienzo/manifest.webmanifest → 200, 540 bytes,
+  SHA-256 746d6c2503f2ae4b9ef543673119fabd64d9d01ba7cfbe8295ce9468b11c7a79
+  (idéntico al archivo local); name y short_name = «Lienzo».
