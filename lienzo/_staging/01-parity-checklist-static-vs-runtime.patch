@@ -1,0 +1,10 @@
+--- a/references/parity-checklist.md
++++ b/references/parity-checklist.md
+@@ -37,6 +37,7 @@
+   failures behind one pass.
+ - **Every must-have is testable now**, with fixtures the operator has already
+   supplied. An item waiting on a fixture is `should` until the fixture exists.
++- **Separate structural from behavioural items, and never pass behaviour by reading code.** An item that a grep, file listing or diff can prove (no external URLs, sanitizer present, packaging paths, precache list) is structural; an item about what a user sees or does (render, edit, export, save, install) stays `not testable` when no runtime exists, however clear the source looks. Record the exact static command as evidence for structural passes.
+ - **Expected outputs come from the original or from the evidence, never from
+   the build.** If the build is the only source of the expected value, the item
+   tests nothing.
