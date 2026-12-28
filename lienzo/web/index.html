@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c12">
+  <meta name="description" content="Lienzo: editor de diseño gráfico gratuito, sin cuentas, sin marcas de agua y funciona sin conexión.">
+  <title>Lienzo — Diseño gráfico libre</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="app">
+    <!-- ============ INICIO ============ -->
+    <section id="view-home" class="view">
+      <header class="home-head">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#ff5c8a"/>
+            </linearGradient>
+          </defs>
+          <rect x="6" y="6" width="52" height="52" rx="16" fill="url(#lg1)"/>
+          <rect x="17" y="17" width="22" height="22" rx="6" fill="#fff" opacity=".95"/>
+          <circle cx="41" cy="41" r="11" fill="#ffd166" opacity=".95"/>
+          <path d="M17 47 L39 25" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+        </svg>
+        <div class="brand">
+          <h1>Lienzo</h1>
+          <p>Diseño gráfico libre, sin cuentas ni marcas de agua.</p>
+        </div>
+      </header>
+      <main class="home-main">
+        <div class="home-actions">
+          <button id="btn-new" class="btn primary" type="button">Nuevo diseño</button>
+          <button id="btn-import" class="btn ghost" type="button">Importar proyecto</button>
+        </div>
+        <div class="sec-title"><h2>Plantillas</h2><span>Toca una para empezar</span></div>
+        <div id="tpl-grid" class="grid"></div>
+        <div class="sec-title"><h2>Tus diseños</h2><span id="proj-count"></span></div>
+        <div id="proj-grid" class="grid"></div>
+        <div id="proj-empty" class="empty">Aún no tienes diseños guardados.<br>Todo lo que crees se guarda en este dispositivo.</div>
+        <div class="home-foot">
+          <span>Tus archivos no salen de tu dispositivo. Sin cuentas. Sin marcas de agua.</span>
+          <span><button id="btn-diag" type="button">Diagnóstico</button> · v1.0</span>
+        </div>
+      </main>
+    </section>
+
+    <!-- ============ EDITOR ============ -->
+    <section id="view-editor" class="view hidden">
+      <header class="topbar">
+        <button id="btn-back" class="icon-btn" type="button" aria-label="Volver al inicio" title="Volver al inicio"></button>
+        <input id="proj-name" class="proj-name" type="text" maxlength="80" aria-label="Nombre del diseño" autocomplete="off" spellcheck="false">
+        <div class="top-actions">
+          <button id="btn-undo" class="icon-btn" type="button" aria-label="Deshacer" title="Deshacer"></button>
+          <button id="btn-redo" class="icon-btn" type="button" aria-label="Rehacer" title="Rehacer"></button>
+          <button id="btn-export" class="btn primary" type="button">Exportar</button>
+        </div>
+      </header>
+      <div class="editor-body">
+        <div class="stage-wrap">
+          <div id="stage-scroll" class="stage-scroll">
+            <div id="canvas-holder" class="canvas-holder">
+              <canvas id="content-canvas"></canvas>
+              <canvas id="overlay-canvas"></canvas>
+            </div>
+          </div>
+          <div class="zoom-bar" role="group" aria-label="Zoom">
+            <button id="btn-zoom-out" type="button" aria-label="Reducir zoom" title="Reducir zoom">−</button>
+            <span id="zoom-label" class="zoom-label">100%</span>
+            <button id="btn-zoom-in" type="button" aria-label="Aumentar zoom" title="Aumentar zoom">+</button>
+            <button id="btn-zoom-fit" type="button" aria-label="Ajustar a pantalla" title="Ajustar a pantalla">⤢</button>
+          </div>
+        </div>
+        <aside id="panel" class="panel" aria-label="Panel de edición">
+          <nav id="tabs" class="tabs"></nav>
+          <div id="panel-body" class="panel-body"></div>
+        </aside>
+      </div>
+    </section>
+
+    <div id="modal-root" aria-live="polite"></div>
+    <div id="toast-root" aria-live="polite"></div>
+    <input type="file" id="file-image" accept="image/*" hidden>
+    <input type="file" id="file-project" accept=".json,.lienzo,application/json" hidden>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/workspace.js"></script>
+  <script src="js/panels.js"></script>
+  <script src="js/actions.js"></script>
+  <script src="js/selftest.js"></script>
+</body>
+</html>
