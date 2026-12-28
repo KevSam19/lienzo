@@ -1,0 +1,6 @@
+must passing: 8
+must total: 20
+score: 0.40
+should passing: 1
+should total: 5
+iteration: 1
