@@ -1,12 +1,12 @@
-# Parity checklist: Lienzo (versión 1, borrador sin firmar)
+# Parity checklist: Lienzo (versión 2, borrador sin firmar)
 
 Signed by: **[pendiente de firma del operador]**, 2026-12-28 (redactado por el agente; el operador
 debe firmar o corregir la lista). Cambios posteriores a la firma: nueva versión, una línea por
 cambio en el registro inferior.
 
 Original: **sin artefacto original**. Referencia = comportamiento público observado de editores
-de diseño en línea (tipo Canva), sin examinar código, recursos ni marcas. Build: `lienzo/` (sin
-repositorio git; digests en `review/1/static-checks.txt`).
+de diseño en línea (tipo Canva), sin examinar código, recursos ni marcas. Build: `lienzo/`
+(sin repositorio git; digests de la iteración 2 en `review/2/static-checks.txt`).
 Alcance dentro: inicio, plantillas, editor (texto, formas, imágenes, capas, páginas, diseño),
 historial, almacenamiento local, exportación PNG/JPG/WebP, proyecto JSON, APK Android, PWA,
 Diagnóstico. Alcance fuera: los puntos `X-*`.
@@ -34,7 +34,7 @@ Done = todos los `must` pasan en dos revisiones consecutivas y el operador acept
 | EXP-01 | exportación | Exportar PNG/JPG/WebP a 1×/2×/3×, todas las páginas, transparencia solo PNG | exportar página 200×100 a 2× → archivo 400×200; PNG con fondo "Ninguno" y transparente → alfa 0 fuera; JPG/WebP → fondo blanco; archivo guardado o descargado | Diagnóstico (check 11) + exportación real | pendiente (requiere runtime) | must | not testable (sin navegador/APK) |
 | EXP-02 | proyecto | Exportar e importar proyecto JSON conserva páginas, elementos y recursos | exportar `.json` → reimportar → mismo número de páginas/elementos y se puede seguir editando; formato inválido muestra error | Diagnóstico (check 2) + ida y vuelta real | pendiente (requiere runtime) | must | not testable (sin navegador/APK) |
 | AND-01 | Android | El APK compila, abre y guarda en Pictures/Lienzo y Downloads/Lienzo | CI `lienzo-apk` genera APK; instalar → abre Inicio; exportar PNG → `Pictures/Lienzo/<nombre>.png`; exportar JSON → `Downloads/Lienzo/<nombre>.json`; Atrás vuelve a Inicio | build CI + prueba en teléfono | pendiente (CI y dispositivo) | must | not testable (sin Gradle/CI ni dispositivo con APK) |
-| DIA-01 | calidad | El Diagnóstico ejecuta sus 15 comprobaciones y todas pasan | Inicio > Diagnóstico → 15 resultados `ok: true` | pantalla de Diagnóstico en dispositivo | pendiente (requiere runtime) | must | not testable (sin navegador/APK) |
+| DIA-01 | calidad | El Diagnóstico ejecuta sus 16 comprobaciones y todas pasan | Inicio > Diagnóstico → 16 resultados `ok: true` | pantalla de Diagnóstico en dispositivo | pendiente (requiere runtime) | must | not testable (sin navegador/APK) |
 | SH-01 | compartir | Compartir imagen por la hoja del sistema | pulsar Compartir → hoja nativa con el archivo; si el archivo supera el límite, mensaje | prueba manual | pendiente | should | not testable |
 | SH-02 | PWA | Instalable y usable sin conexión tras primera carga | publicar en Pages → instalar; modo avión → recarga y edita | prueba manual en navegador | pendiente | should | not testable |
 | SH-03 | entrada | Arrastrar y soltar o pegar imágenes | soltar/pegar imagen → se añade a la página | prueba manual | pendiente | should | not testable |
@@ -57,3 +57,8 @@ ni puente a Termux/ADB).
 - v1, 2026-12-28: borrador inicial (20 must, 5 should, 5 out). **Sin firmar por el operador.**
   Nota de proceso: se redactó al cerrar la primera construcción, no antes de empezar; se corrige
   en la próxima iteración firmando antes de construir.
+- v2, 2026-12-28: rediseño a interfaz clara solicitada por el operador (barra superior con
+  degradado, escenario claro, rail inferior blanco deslizable, hoja cerrable, menú Más,
+  fondos listos, plantillas en el editor, biblioteca de subidos, gráficas SVG, indicador de
+  páginas). Sin cambios en la puntuación: los 12 must de comportamiento siguen sin ser
+  ejecutables en este entorno. **Sin firmar por el operador.**
