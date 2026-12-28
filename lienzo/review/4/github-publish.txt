@@ -1,0 +1,70 @@
+# Lienzo v4 — publicación en GitHub y verificación en CI
+# Fecha: 2026-12-28
+# Repositorio: https://github.com/KevSam19/lienzo (público, rama main)
+# Pages: https://kevsam19.github.io/lienzo/
+
+## Commits publicados (sin force-push)
+- dba1caf5755c707486a9ef9e0de3379ffff681cb — Lienzo v4 (0.9.0): identidad Studio indigo,
+  icono propio, acentos, paleta de comandos e Inspírame
+  (padre: 016534e2f98c144b7df2285303c2d97894ad44ff)
+  52 blobs subidos por la API de Git Data (15 nuevos + 37 modificados en `lienzo/`),
+  sin borrados; root del repo (`README.md`, `LICENSE`, `.gitignore`, `.github/workflows`)
+  sin cambios.
+
+## Flujos de GitHub Actions (commit dba1caf)
+- Lienzo tests: run 52280624957 — completed / success
+  https://github.com/KevSam19/lienzo/actions/runs/52280624957
+  Pasos: Install test dependencies success; Unit tests success; Build and browser
+  (end-to-end) tests success; Upload test output success.
+  Resumen del log:
+    Unitarias: # tests 257 / # pass 254 / # fail 0 / # skipped 3 (ffmpeg no instalado)
+    E2E:       # tests 222 / # pass 222 / # fail 0 / # skipped 0
+  Incluye APP-06 (instalable y offline tras la primera visita), las 12 pruebas de
+  accesibilidad de access.test.js, look.test.js y las pruebas de las funciones nuevas.
+  Artifact lienzo-web-and-test-results: 3.956.126 bytes (id 18042259805).
+- Publicar Lienzo (PWA): run 52280625069 — completed / success
+  https://github.com/KevSam19/lienzo/actions/runs/52280625069
+  Pasos: Build web from source success; Configure Pages success; Upload web folder
+  success; Deploy to GitHub Pages success.
+  Artifact github-pages: 8.213.675 bytes (id 18044955254).
+- Build Lienzo APK: run 52280625009 — completed / success
+  https://github.com/KevSam19/lienzo/actions/runs/52280625009
+  Pasos: Build Lienzo debug APK success; Upload APK as artifact success.
+  Artifact lienzo-apk: 10.794.845 bytes (id 18043781741); incluye el icono/tema v4.
+
+## Comprobación del sitio publicado (2026-12-28)
+- GET https://kevsam19.github.io/lienzo/ → 200, 2.370.569 bytes,
+  SHA-256 fab38cd778ed94725479e8ca34067e8ce797a721a9b658db48be65dd8e8241cd;
+  <title>Lienzo: design without the paywall</title>; 214 menciones «Lienzo» y 1 «Paperwall»
+  (solo atribución); og:url=https://KevSam19.github.io/lienzo/ y
+  og:image=https://KevSam19.github.io/lienzo/og.png. El HTML servido lo compila Pages con
+  LIENZO_SITE_URL a partir del repo; el build local por defecto (2.370.563 bytes,
+  c7ac1ba56343c5272c1126d89adf8970c84b252e67c57c6fcde25f0da19d942d) difiere solo por la
+  URL del sitio.
+- GET https://kevsam19.github.io/lienzo/lienzo.html → 200, 6.700.582 bytes,
+  SHA-256 9f9afe0c9ed6fdb7d467c53e1db032c829f551846a2664a831eaa7a936a3d56f
+  (idéntico al archivo local).
+- GET https://kevsam19.github.io/lienzo/sw.js → 200, 6.685 bytes,
+  SHA-256 ddbf2a567ba9dd20749d26cc01972225f2401e44d4bf575e8d93aaa6620cc4a9
+  (idéntico al local); CACHE = 'lienzo-0.9.0'.
+- GET https://kevsam19.github.io/lienzo/manifest.webmanifest → 200, 540 bytes,
+  SHA-256 b817c624a4c7b7d57ef83e23ee6b417eb2ebceef636174151e86631e569d21ac
+  (idéntico al local); name/short_name «Lienzo», background_color #f4f6fc,
+  theme_color #4338ca.
+- GET https://kevsam19.github.io/lienzo/og.png → 200, 95.508 bytes,
+  SHA-256 7dd45b0a2745eb9a74832f52ec6b5119753a5be29416eccb7424238491d334ea
+  (idéntico al local).
+- GET https://kevsam19.github.io/lienzo/icons/icon-192.png → 200, 17.379 bytes,
+  SHA-256 df42a9ff1393bb1bf6934841a925b8a829d2b68a068e1dd219e4eaf6de3f19c1
+  (idéntico al local).
+- GET https://kevsam19.github.io/lienzo/icons/icon-512.png → 200, 49.946 bytes,
+  SHA-256 4763c62a83879d89004f11ec1af3c1ce7d71804bafe7c6fb21f6f1502692a2c5
+  (idéntico al local).
+
+## Resultado
+- SH-01 pass en CI (185 funciones / 222 pruebas E2E en Chromium real, 222/222).
+- SH-02 pass en CI (APP-06, PWA instalable y offline tras la primera visita).
+- SH-03 pass en CI (access.test.js + look.test.js en verde con la interfaz v4).
+- SH-04 parcial: el APK v4 compila en CI con el icono/tema nuevos y sube el artefacto
+  `lienzo-apk`; falta probar la instalación y el guardado en Galería/Descargas en teléfono.
+- SH-05 pendiente: comparación visual lado a lado manual/escritorio.

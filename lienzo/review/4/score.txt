@@ -2,10 +2,10 @@ Iteración 4 — Lienzo v4 (0.9.0) «Studio indigo»
 fecha: 2026-12-28
 checklist: v4 (19 must, 5 should, 4 out), extensión de la v3 aprobada en el chat
 must-haves: 19 / 19 (100 %) tras corregir los hallazgos documentales de la revisión 2
-should-haves: 0 / 5 verificados aquí; 5 / 5 pendientes de CI/escritorio (SH-01..SH-05)
+should-haves: 3 / 5 pass en CI (SH-01, SH-02, SH-03); SH-04 parcial (APK v4 compila en CI, falta prueba en teléfono); SH-05 pendiente (comparación visual manual)
 revisiones: review/4/review-1.md, review/4/review-2.md (ojos frescos: 18/19, MOD-01 falló por README sin «iteración 3»; corregido y re-verificado)
 unitarias: 254 pass, 3 skip, 0 fail (257 pruebas, 16 archivos)
-e2e: no ejecutadas aquí (222 pruebas heredadas; pendientes de CI al publicar v4)
+e2e: 222 pass, 0 fail, 0 skip en Chromium real (GitHub Actions run 52280624957)
 estáticas: 18 / 18 PASS (tools/verify.mjs; salida en review/4/static-checks.txt)
-publicado: v4 pendiente de reautorizar GitHub y publicar; v3 en https://kevsam19.github.io/lienzo/
-done: local sí — 19/19 must-haves en dos revisiones consecutivas (con correcciones documentales registradas en RUN-LEDGER Entry 11); residual de CI pendiente al publicar
+publicado: https://github.com/KevSam19/lienzo commit dba1caf5755c707486a9ef9e0de3379ffff681cb + https://kevsam19.github.io/lienzo/ (2026-12-28, run 52280625069; APK run 52280625009)
+done: sí — 19/19 must-haves en dos revisiones consecutivas (correcciones documentales en Entry 11); should-haves verificados en CI hasta donde es posible (SH-04 parcial, SH-05 pendiente; ver review/4/github-publish.txt y Entry 12)

@@ -68,8 +68,18 @@ paridad de 185 funciones, los 9 idiomas, las plantillas, fuentes y la atribució
   `languages.test.js` (`.block h2` sigue siendo `home.create`, sin claves crudas),
   `designs.test.js` (boot/manifest/OG y precache compatible).
 
+## Publicación y CI
+
+Tras reautorizar GitHub por OAuth se publicó la v4 en el commit `dba1caf5755c707486a9ef9e0de3379ffff681cb`
+(52 blobs: 15 nuevos + 37 modificados, sin borrados). Los tres flujos pasaron:
+`Lienzo tests` run 52280624957 (unitarias 257/254/0/3; E2E 222/222/0/0), `Publicar Lienzo
+(PWA)` run 52280625069 y `Build Lienzo APK` run 52280625009 (artifact `lienzo-apk`
+10.794.845 B). Pages sirve `lienzo-0.9.0` con los hashes v4 (ver `github-publish.txt`).
+SH-01, SH-02 y SH-03 pasan en CI; SH-04 queda parcial (falta probar el APK en teléfono) y
+SH-05 pendiente (comparación visual manual).
+
 ## Límites de esta iteración
 
-No hay Chromium/Playwright, JDK/Gradle ni ADB en el teléfono: SH-01–SH-05 quedan pendientes
-de CI/escritorio. No hay token de GitHub guardado; publicar v4 requiere reautorizar OAuth
-como en v3. El APK actual publicado aún incrusta el `web/` de v3 hasta recompilarlo en CI.
+No hay Chromium/Playwright, JDK/Gradle ni ADB en el teléfono, así que la ejecución real se
+hizo en CI tras publicar. SH-04 (prueba del APK en teléfono) y SH-05 (comparación visual)
+siguen fuera de este entorno.

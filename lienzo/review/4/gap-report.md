@@ -3,7 +3,7 @@
 **Score: 19 / 19 must-haves (100 %)** en la checklist v4 (18 checks estáticos de
 `tools/verify.mjs` + UNIT-01 con 257 pruebas unitarias). Δ vs iteración 3: 17/17 must → 19/19
 (se añaden V4-01 identidad y V4-02 funciones; UNIT-01 pasa de 247 a 257 pruebas).
-**Should-haves: 0 / 5 verificados aquí; 5 / 5 pendientes de CI/escritorio**. Checklist: v4
+**Should-haves: 3 / 5 pass en CI (SH-01, SH-02, SH-03); SH-04 parcial; SH-05 pendiente**. Checklist: v4
 (19 must, 5 should, 4 out), extensión de la v3 aprobada el 2026-12-28. Build: árbol
 `lienzo/` sin commit git; hashes en `review/4/build.txt` y `review/4/static-checks.txt`.
 Evidencia: `review/4/`.
@@ -29,14 +29,14 @@ con `tools/verify.mjs` y la suite unitaria.
 
 | id | resultado | evidencia |
 |---|---|---|
-| SH-01 | pendiente de CI | 185 funciones / 17 archivos E2E (222 tests) requieren Chromium real; no hay Chromium Android aquí. |
-| SH-02 | pendiente de CI | PWA v4 offline/instalable con manifest e icono nuevos requiere navegador real. |
-| SH-03 | pendiente de CI | `access.test.js` y `look.test.js` (IBM Plex Sans, sin mayúsculas, `.preset-shape` sin fondo) requieren navegador; compatibilidad revisada por inspección. |
-| SH-04 | pendiente de CI | Recompilar el APK con icono/tema v4 y probar guardado en Galería/Descargas requiere JDK/Gradle/Android. |
-| SH-05 | pendiente | Captura lado a lado para confirmar que la identidad v4 ya no parece Paperwall; requiere revisión visual manual/CI. |
+| SH-01 | pass en CI | 222/222 E2E en Chromium real, 0 fallos, 0 omitidas (run 52280624957); unitarias 254/3/0 (257) |
+| SH-02 | pass en CI | APP-06 (PWA instalable y offline tras la primera visita) en verde (run 52280624957) |
+| SH-03 | pass en CI | access.test.js + look.test.js en verde con la interfaz v4 (run 52280624957) |
+| SH-04 | parcial | APK v4 compila en CI (run 52280625009, artifact lienzo-apk 10.794.845 B); falta probar el guardado en Galería/Descargas en teléfono |
+| SH-05 | pendiente | comparación visual lado a lado manual/escritorio; no realizada |
 
-Los `pendientes` no se cuentan como `pass`; el operador decide si acepta el residual o pide
-publicar y ejecutar CI (ver `PARITY.md`).
+Los `parcial`/`pendiente` no se cuentan como `pass`; evidencia en `review/4/github-publish.txt`.
+El operador decide si acepta el residual (ver `PARITY.md`).
 
 ## Revisión de ojos frescos
 
@@ -59,10 +59,9 @@ publicar y ejecutar CI (ver `PARITY.md`).
 
 ## Candidatos (riesgos que la checklist v4 no nombra; decide el operador)
 
-- El APK publicado sigue incrustando `web/` v3 hasta que CI lo recompile al publicar v4.
-- El popover de acento en portada y el diálogo de paleta de comandos son nuevos; su
-  contraste/nombres accesibles y foco se verifican en `access.test.js` al publicar (más
-  allá de la revisión por inspección).
+- El APK v4 compila en CI; falta instalarlo y probar el guardado en un teléfono real.
+- El popover de acento y el diálogo de paleta de comandos pasaron `access.test.js` y
+  `look.test.js` en CI (run 52280624957); la revisión visual manual (SH-05) sigue pendiente.
 - Los iconos PNG se rasterizan con SDF propio; conviene revisarlos a ojo en CI/escritorio.
 - El acento y el idioma se aplican con `localStorage` rápido + IndexedDB; un navegador con
   almacenamiento bloqueado cae al valor por defecto sin romper.
@@ -71,5 +70,5 @@ publicar y ejecutar CI (ver `PARITY.md`).
 
 ## Atacar primero en la próxima iteración
 
-Reautorizar GitHub, publicar v4 y ejecutar `Lienzo tests`, `Publicar Lienzo (PWA)` y
-`Build Lienzo APK` para convertir SH-01–SH-05 en evidencia real de navegador, PWA y APK.
+Probar el APK v4 en un teléfono (instalar y guardar en Galería/Descargas) y hacer la
+comparación visual manual (SH-05); el resto de should-haves ya pasó en CI.

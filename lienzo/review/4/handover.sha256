@@ -1,14 +1,14 @@
 # Lienzo iteración 4 — hand-over set (SHA-256)
-# Fecha: 2026-12-28 (cierre local tras Entries 9–11; v4 pendiente de publicar)
+# Fecha: 2026-12-28 (cierre local tras Entries 9–11; publicación y CI en Entry 12)
 # Método árbol: sha256 de la salida ordenada de sha256sum de todos los archivos del árbol, ejecutado desde lienzo/.
-# RUN-LEDGER.md se incluye con su hash final tras Entry 11; handover.sha256 no se lista a sí mismo.
+# RUN-LEDGER.md se incluye con su hash final tras Entry 12; handover.sha256 no se lista a sí mismo.
 
 ce29a62030ea871e47835ba5426b25acb1976229fb4ad5d2a5343a9bc3a5f8f2  LICENSE
 ab0062e4efacdd2d76dabb07fb68649a8a6f6323545ca5b59c8a3eb168866001  CREDITS.md
 ea3167380335efedf2522eec92840acc55e3b75fbee5b2cc03c819222204a95f  README.md
 4d200848a4dccb003cdcc1224cc558bcab50f07603dff2d557383c18ee0ab302  DESIGN.md
-fd38b451de71391ed3e93fe055dd7f0842bb1d36861258b80873c3845d702a27  PARITY.md
-ac7525e4be8e76331e5b66ed5900b8f37db6aedb5e8c70a2d4d6a6c4886fd6ba  RUN-LEDGER.md
+7e1abfecaaf58e35a7505fd47ea734708f1aa87fe8df6f30208bcc9da5f84e13  PARITY.md
+364047c2d94981427249c675f8435ce1c20efaa7d95c828b4e94c269deda4f7b  RUN-LEDGER.md
 56b249649d33775299b2fde5ac103593f27ffd9b3a94bc2552d0e19ba99b8cda  features.json
 fb1927cc687161f3ed18afb288b96a3034e712a4447ce9d75bafc71a5ce32c19  package.json
 22591faf4c8f8bc3bd67b45ded83d393f50042f13e72afc61a681eca0b4a0494  package-lock.json
@@ -28,14 +28,15 @@ df42a9ff1393bb1bf6934841a925b8a829d2b68a068e1dd219e4eaf6de3f19c1  assets/icons/i
 4763c62a83879d89004f11ec1af3c1ce7d71804bafe7c6fb21f6f1502692a2c5  assets/icons/icon-512.png
 7dd45b0a2745eb9a74832f52ec6b5119753a5be29416eccb7424238491d334ea  assets/icons/og.png
 d5c41433ca9177271a5674bf8ada4866058af4b54d6528f0f237981125f400d7  review/4/iteration-plan-4.md
-e1ebe061f80d0342a445f0fb3979d52983dfd141a7246b085e775303da1374a4  review/4/iteration-notes.md
-5e10a9ca8236e615b0feea25ba39b4f3f21400fdd19b4eaeb10e62c74bcf10b4  review/4/gap-report.md
+2ed590fcd3c98ea4046869cd5e8d0ccc57476c59ace5c7125e3b8d58c878c473  review/4/iteration-notes.md
+790af9f6313bda23b41f6eb698434324963190350e732fedba02646ac2fa901a  review/4/gap-report.md
 ff05722ef89ba03d43e7bdac7c9e8fea0018f86236418db904f3599fb2d66f47  review/4/review-1.md
 d5127ef9f5ed55207934bb606941786d2eedb0cffc9b17e0aaebeb644e40dffb  review/4/review-2.md
-66507d94a66dcaa1552e584e25e28dc4fd4babe763a77f6b07b99a539cc0d6ee  review/4/score.txt
+dc3238e8aaaab75a3cf8501f396fb9fe5535bce4b4ccb35cf045a976c0836b03  review/4/score.txt
 c0c2b2b6604f2157eb3b663deba824c223cbaf357dd52f81afc90b5252f37b77  review/4/build.txt
 6346196880b110dded93067ea2f48b3ff8e66f954f4c060c6b7c46050cf4850a  review/4/unit-tests.txt
-88725aec79f6c7ea375983bf5f89abb4bdc91de539174944c10ea80a3a1275d5  review/4/static-checks.txt
+87ffa7e8fc255b28517041eb6bf4fee5db6a947080a6ec990a1501abda3e44d2  review/4/static-checks.txt
+932f4fc34bf4d2c6b6e8b09f5b418f08625ba26eb6680f4f90df1f3a112785a1  review/4/github-publish.txt
 c7ac1ba56343c5272c1126d89adf8970c84b252e67c57c6fcde25f0da19d942d  web/index.html
 9f9afe0c9ed6fdb7d467c53e1db032c829f551846a2664a831eaa7a936a3d56f  web/lienzo.html
 ddbf2a567ba9dd20749d26cc01972225f2401e44d4bf575e8d93aaa6620cc4a9  web/sw.js

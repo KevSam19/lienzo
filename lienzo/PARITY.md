@@ -149,13 +149,14 @@ Cada uno se verifica con `node tools/verify.mjs` (o su equivalente Bun) y la sui
 
 | id | área | comportamiento | verificación | resultado |
 |---|---|---|---|---|
-| SH-01 | paridad funcional | Las 185 funciones y los 222 tests E2E heredados pasan en Chromium real con la interfaz v4 | CI `Lienzo tests` | pendiente de CI al publicar v4 (v3 pasó 222/222 en run 52266171753) |
-| SH-02 | PWA | PWA v4 instalable y offline con el nuevo icono/manifest | test E2E `APP-06` en CI | pendiente de CI al publicar v4 |
-| SH-03 | accesibilidad y aspecto | Auditoría WCAG/teclado/contraste, `access.test.js` y `look.test.js` (IBM Plex Sans, sin mayúsculas forzadas, `.preset-shape` sin fondo) siguen en verde con v4 | CI `Lienzo tests` | pendiente de CI al publicar v4 (compatibilidad revisada por inspección) |
-| SH-04 | Android | APK v4 compila en CI con el icono/tema nuevos y guarda en Galería/Descargas | `Build Lienzo APK` + prueba en teléfono | pendiente de recompilar en CI al publicar v4 |
-| SH-05 | comparación visual | Captura lado a lado para confirmar que la identidad v4 ya no parece Paperwall | revisión visual manual/CI | pendiente |
+| SH-01 | paridad funcional | Las 185 funciones y los 222 tests E2E heredados pasan en Chromium real con la interfaz v4 | CI `Lienzo tests` | pass en CI — 222/222 E2E, 0 fallos, 0 omitidas (run 52280624957); unitarias 254 pass / 3 skip / 0 fail (257) |
+| SH-02 | PWA | PWA v4 instalable y offline con el nuevo icono/manifest | test E2E `APP-06` en CI | pass en CI — `[APP-01] [APP-06] installable, and works offline after the first visit` en verde (run 52280624957) |
+| SH-03 | accesibilidad y aspecto | Auditoría WCAG/teclado/contraste, `access.test.js` y `look.test.js` (IBM Plex Sans, sin mayúsculas forzadas, `.preset-shape` sin fondo) siguen en verde con v4 | CI `Lienzo tests` | pass en CI — access.test.js + look.test.js en verde con la interfaz v4 (run 52280624957) |
+| SH-04 | Android | APK v4 compila en CI con el icono/tema nuevos y guarda en Galería/Descargas | `Build Lienzo APK` + prueba en teléfono | parcial — APK v4 compila en CI (run 52280625009, artifact `lienzo-apk` 10.794.845 B); falta probar el guardado en Galería/Descargas en teléfono |
+| SH-05 | comparación visual | Captura lado a lado para confirmar que la identidad v4 ya no parece Paperwall | revisión visual manual/CI | pendiente — no realizada; requiere revisión visual manual |
 
-Resultado should-haves v4: **0 / 5 verificados aquí; 5 / 5 pendientes de CI/escritorio**.
+Resultado should-haves v4: **3 / 5 pass verificados en CI (SH-01, SH-02, SH-03);
+SH-04 parcial; SH-05 pendiente**.
 
 ## Out of scope v4
 
@@ -168,8 +169,12 @@ Resultado should-haves v4: **0 / 5 verificados aquí; 5 / 5 pendientes de CI/esc
 
 ## Cierre v4
 
-El operador pidió una mejora integral y un icono distinto; la entrega v4 es local y está
-lista para publicar. La verificación en navegador real, PWA offline, accesibilidad y APK v4
-requiere reautorizar GitHub y ejecutar los flujos de CI (como se hizo con v3 en Entry 8).
-Los must-haves v4 (19/19) se verificaron localmente con `tools/verify.mjs` y la suite
-unitaria; el residual de should-haves v4 queda a la espera de CI.
+El operador pidió una mejora integral y un icono distinto. Los must-haves v4 (19/19) se
+verificaron localmente con `tools/verify.mjs` y la suite unitaria; tras reautorizar GitHub,
+la v4 se publicó en el commit `dba1caf5755c707486a9ef9e0de3379ffff681cb` (run `Lienzo tests`
+52280624957 con 257 unitarias 254/3/0 y E2E 222/222; `Publicar Lienzo (PWA)` 52280625069;
+`Build Lienzo APK` 52280625009). El sitio publicado sirve `lienzo-0.9.0` con el icono y el
+manifest v4 (detalle en `review/4/github-publish.txt` y Entry 12). SH-01, SH-02 y SH-03
+quedan en pass en CI; SH-04 parcial (falta probar el APK en un teléfono) y SH-05 pendiente
+(comparación visual manual). El operador puede aceptar el residual o pedir una nueva
+iteración.
