@@ -19,7 +19,7 @@
   ws.cacheEls = function () {
     els.scroll = $('stage-scroll'); els.holder = $('canvas-holder');
     els.content = $('content-canvas'); els.overlay = $('overlay-canvas');
-    els.panelBody = $('panel-body'); els.tabs = $('tabs'); els.projName = $('proj-name');
+    els.panelBody = $('panel-body'); els.tabs = $('tabs'); els.projName = $('proj-name'); els.panel = $('panel'); els.sheet = $('sheet'); els.sheetTitle = $('sheet-title');
     els.holder.style.transform = '';
   };
 
@@ -28,14 +28,18 @@
     ws.cacheEls();
     ws.bind();
     if (ws.bindPanel) ws.bindPanel();
+    if (!st.tab) st.tab = 'elements';
+    if (st.sheetOpen === undefined) st.sheetOpen = false;
     var page = ws.activePage();
     LZ.preloadPageImages(page, st.project.assets).then(function () { ws.requestDraw(); });
     ws.reflowAllPages();
     ws.pushHistory(true);
     if (ws.renderTabs) ws.renderTabs();
     if (ws.renderPanel) ws.renderPanel();
+    ws.setSheetOpen(!!st.sheetOpen);
     st.manualZoom = false;
     ws.fitAndDraw();
+    ws.updatePagePill();
   };
 
   /* ---------- zoom ---------- */
@@ -77,6 +81,48 @@
     sc.scrollTop += (nr.top + dy / page.height * nr.height) - ay;
     ws.requestDraw();
   };
+  ws.updatePagePill = function () {
+    var label = document.getElementById('page-pill-label');
+    if (!label || !st.project) return;
+    label.textContent = (st.pageIndex + 1) + ' / ' + st.project.pages.length;
+    var dots = document.getElementById('page-dots');
+    if (dots) {
+      var n = st.project.pages.length;
+      var html = '';
+      for (var i = 0; i < n; i++) html += '<i' + (i === st.pageIndex ? ' class="on"' : '') + '></i>';
+      dots.innerHTML = html;
+    }
+  };
+
+  ws.relayoutStage = function () {
+    if (st.view !== 'editor' || !st.project) return;
+    if (!st.manualZoom) ws.fitAndDraw();
+    else { ws.applyZoomLayout(); ws.requestDraw(); }
+    ws.updatePagePill();
+  };
+
+  ws.setTab = function (tab, open) {
+    if (tab === 'edit' && !ws.selectedEl()) tab = 'elements';
+    if (open === undefined) open = !(st.tab === tab && st.sheetOpen);
+    st.tab = tab;
+    st.sheetOpen = !!open;
+    if (ws.setSheetOpen) ws.setSheetOpen(st.sheetOpen);
+    if (ws.renderTabs) ws.renderTabs();
+    if (ws.renderPanel) ws.renderPanel();
+    ws.relayoutStage();
+    var active = els.tabs && els.tabs.querySelector('.tab.on');
+    if (active && active.scrollIntoView) {
+      try { active.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); } catch (e) {}
+    }
+  };
+
+  ws.closePanel = function () {
+    if (!st.sheetOpen) return;
+    st.sheetOpen = false;
+    if (ws.setSheetOpen) ws.setSheetOpen(false);
+    ws.relayoutStage();
+  };
+
   ws.onResize = function () {
     if (st.view !== 'editor' || !st.project) return;
     if (st.resizeT) clearTimeout(st.resizeT);
@@ -184,6 +230,7 @@
     paintContent(page);
     paintOverlay(page);
     if ($('zoom-label')) $('zoom-label').textContent = Math.round(st.zoom * 100) + '%';
+    ws.updatePagePill();
     ws.updateUndoButtons();
     if (ws.refreshControlValues) ws.refreshControlValues();
     if (st.tab === 'pages' && ws.paintPageThumbsDebounced) ws.paintPageThumbsDebounced();
@@ -226,7 +273,7 @@
       for (var i = 0; i < page.elements.length; i++) if (page.elements[i].id === st.selectedId) sel = page.elements[i];
       if (!sel || sel.locked) st.selectedId = null;
     }
-    if (!st.selectedId && st.tab === 'edit') st.tab = 'add';
+    if (!st.selectedId && st.tab === 'edit') st.tab = 'elements';
     els.projName.value = p.name;
     LZ.preloadPageImages(page, p.assets).then(function () { ws.requestDraw(); });
     ws.reflowAllPages();
@@ -273,10 +320,11 @@
   /* ---------- selección y páginas ---------- */
   ws.selectElement = function (id) {
     st.selectedId = id || null;
-    if (id) st.tab = 'edit';
-    else if (st.tab === 'edit') st.tab = 'add';
+    if (id) { st.tab = 'edit'; st.sheetOpen = true; if (ws.setSheetOpen) ws.setSheetOpen(true); }
+    else if (st.tab === 'edit') st.tab = 'elements';
     if (ws.renderTabs) ws.renderTabs();
     if (ws.renderPanel) ws.renderPanel();
+    if (id && ws.relayoutStage) ws.relayoutStage();
     ws.requestDraw();
   };
   ws.switchPage = function (idx) {
@@ -285,20 +333,22 @@
     if (idx === st.pageIndex) return;
     st.pageIndex = idx;
     st.selectedId = null; st.guides = [];
-    if (st.tab === 'edit') st.tab = 'add';
+    if (st.tab === 'edit') st.tab = 'elements';
     var page = ws.activePage();
     LZ.preloadPageImages(page, p.assets).then(function () { ws.requestDraw(); });
     st.manualZoom = false;
     ws.fitAndDraw();
     if (ws.renderTabs) ws.renderTabs();
     if (ws.renderPanel) ws.renderPanel();
+    ws.updatePagePill();
     ws.scheduleSave();
   };
   ws.openEditFor = function (id) {
     st.selectedId = id;
-    st.tab = 'edit';
+    st.tab = 'edit'; st.sheetOpen = true; if (ws.setSheetOpen) ws.setSheetOpen(true);
     if (ws.renderTabs) ws.renderTabs();
     if (ws.renderPanel) ws.renderPanel();
+    if (ws.relayoutStage) ws.relayoutStage();
     ws.requestDraw();
   };
 
@@ -587,6 +637,8 @@
     $('btn-back').innerHTML = app.icon('back');
     $('btn-undo').innerHTML = app.icon('undo');
     $('btn-redo').innerHTML = app.icon('redo');
+    $('btn-more').innerHTML = app.icon('more');
+    $('btn-sheet-close').innerHTML = app.icon('close');
     var c = els.content;
     c.addEventListener('pointerdown', onPointerDown);
     c.addEventListener('pointermove', onPointerMove);
@@ -604,7 +656,11 @@
     $('btn-undo').addEventListener('click', ws.undo);
     $('btn-redo').addEventListener('click', ws.redo);
     $('btn-back').addEventListener('click', function () { app.showHome(); });
+    $('btn-more').addEventListener('click', function () { app.openMoreMenu(); });
     $('btn-export').addEventListener('click', function () { app.openExportModal(); });
+    $('btn-sheet-close').addEventListener('click', ws.closePanel);
+    $('sheet-handle').addEventListener('click', ws.closePanel);
+    $('btn-page-pill').addEventListener('click', function () { ws.setTab('pages', true); });
     $('btn-zoom-in').addEventListener('click', function () {
       var r = els.scroll.getBoundingClientRect();
       ws.setZoomAnchored(st.zoom * 1.25, r.left + r.width / 2, r.top + r.height / 2);
@@ -641,6 +697,7 @@
       return true;
     }
     if (app.state.view === 'editor') {
+      if (st.sheetOpen) { ws.closePanel(); return true; }
       if (st.selectedId) { ws.selectElement(null); return true; }
       app.showHome();
       return true;
